@@ -224,36 +224,8 @@
     outline-offset: 2px;
     border-radius: 3px;
   }
-  /* ===== 3.2 Mobile Roster Card View ===== */
+  /* ===== 3.2 Mobile Roster Responsive Styles ===== */
   @media (max-width: 600px) {
-    #masterRosterTable thead { display: none; }
-    #masterRosterTable tr {
-      display: block;
-      margin-bottom: 10px;
-      border: 1px solid var(--color-border, #e2e8f0);
-      border-radius: var(--radius-md, 8px);
-      padding: 8px;
-      background: var(--color-surface, #fff);
-      box-shadow: var(--shadow-sm);
-    }
-    #masterRosterTable td {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 4px 6px;
-      border: none;
-      font-size: 12px;
-    }
-    #masterRosterTable td::before {
-      content: attr(data-label);
-      font-weight: 700;
-      color: var(--color-text-muted, #64748b);
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      flex-shrink: 0;
-      margin-right: 8px;
-    }
     .tab-btn { font-size: 10px; padding: 5px 8px; }
     .ai-chat-window { width: 98vw !important; right: 1vw !important; }
   }
@@ -579,13 +551,13 @@
     align-items: center;
   }
   .subnav-group {
-    display: none;
+    display: none !important;
     align-items: center;
     gap: 6px;
     flex-wrap: wrap;
   }
   .subnav-group.active {
-    display: flex;
+    display: flex !important;
   }
   .subnav-group .tab-btn {
     padding: 5px 12px;
@@ -1195,10 +1167,11 @@
     width: 100vw;
     height: 100vh;
     background: rgba(15, 23, 42, 0.6);
-    z-index: 200;
+    z-index: 999992;
     align-items: center;
     justify-content: center;
     padding: 16px;
+    box-sizing: border-box;
   }
   .modal-box {
     background: #ffffff;
@@ -1827,16 +1800,31 @@
   }
 
 
-  /* 🍞 Non-blocking Toast Notification Bar */
+  /* 🍞 Non-blocking Toast Notification Bar (kept clear of bottom-right 💡/📝 FABs) */
   .toast-container {
     position: fixed;
-    bottom: 24px;
-    right: 24px;
-    z-index: 10000;
+    bottom: 20px;
+    left: 20px;
+    right: auto;
+    z-index: 999999;
     display: flex;
     flex-direction: column;
     gap: 8px;
     pointer-events: none;
+    max-width: calc(100vw - 104px);
+  }
+  @media (max-width: 600px) {
+    .toast-container {
+      bottom: 16px;
+      left: 10px;
+      right: 82px;
+      max-width: calc(100vw - 92px);
+    }
+    .toast-msg {
+      padding: 8px 10px !important;
+      font-size: 11.5px !important;
+      flex-wrap: wrap !important;
+    }
   }
   .toast-msg {
     pointer-events: auto;
@@ -2070,12 +2058,25 @@
     }
     .class-dropdown-menu {
       position: fixed !important;
-      top: 45px !important;
-      left: 8px !important;
+      top: 54px !important;
+      left: 50% !important;
       right: auto !important;
-      width: 220px !important;
-      max-width: calc(100vw - 16px) !important;
-      z-index: 100000 !important;
+      transform: translateX(-50%) !important;
+      width: min(340px, 92vw) !important;
+      max-width: 94vw !important;
+      max-height: 76vh !important;
+      z-index: 100001 !important;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.35) !important;
+    }
+    .class-dropdown-menu .class-list {
+      max-height: 48vh !important;
+      -webkit-overflow-scrolling: touch !important;
+    }
+    .class-dropdown-menu .class-item {
+      padding: 10px 12px !important;
+      font-size: 13.5px !important;
+      min-height: 42px !important;
+      box-sizing: border-box !important;
     }
     .save-status {
       font-size: 10px !important;
@@ -2421,18 +2422,25 @@
     }
     .dash-quick-links {
       width: 100% !important;
-      display: flex !important;
-      flex-wrap: nowrap !important;
-      overflow-x: auto !important;
-      -webkit-overflow-scrolling: touch !important;
-      scrollbar-width: none !important;
-      gap: 4px !important;
+      display: grid !important;
+      grid-template-columns: 1fr 1fr !important;
+      gap: 5px !important;
+      box-sizing: border-box !important;
     }
     .dash-link-btn {
-      flex-shrink: 0 !important;
+      width: 100% !important;
+      justify-content: center !important;
       white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
       font-size: 10.5px !important;
-      padding: 4px 6px !important;
+      padding: 5px 6px !important;
+      box-sizing: border-box !important;
+    }
+    .sheet-container, .tab-pane, .tab-pane .vault-card {
+      max-width: 100% !important;
+      overflow-x: auto !important;
+      -webkit-overflow-scrolling: touch !important;
     }
 
     /* Modal adjustments */
@@ -2537,25 +2545,21 @@
         <button type="button" class="tool-btn btn-settings" onclick="openStorageModal()" title="डिस्क स्टोरेज, इंक कलर व सेटिंग्स">
           ⚙️ सेटिंग्स
         </button>
+        <button type="button" class="tool-btn btn-share-universal" onclick="openShareModal()" style="background:#15803d; color:#ffffff; font-weight:800; border:1px solid #166534; padding:5px 12px; border-radius:5px; cursor:pointer;" title="पोर्टफोलियो, कक्षा रजिस्टर्स, Excel व रिपोर्ट्स शेयर पोर्टल">
+          📤 शेयर
+        </button>
       </div>
     </div>
 
     <!-- Sub-Navigation Row (Contextual to active workspace) -->
     <div class="subnav-container" id="subnavContainer">
       <!-- 1. Subnav: Class Workspace -->
-      <div class="subnav-group active" id="subnav_class" style="width:100%; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
-        <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
-          <button type="button" class="tab-btn active" data-tab="master_roster" onclick="switchTab('master_roster')"><span data-lk="📋 1. मास्टर छात्र रजिस्टर">📋 1. मास्टर छात्र रजिस्टर</span></button>
-          <button type="button" class="tab-btn" data-tab="fln_sheet" onclick="switchTab('fln_sheet')"><span data-lk="📊 2. FLN असेसमेंट शीट (20 तारीखें)">📊 2. FLN असेसमेंट शीट (20 तारीखें)</span></button>
-          <button type="button" class="tab-btn" data-tab="result_sheet" onclick="switchTab('result_sheet')"><span data-lk="🏆 3. परीक्षा एवं परिणाम (Exam &amp; Result)">🏆 3. परीक्षा एवं परिणाम (Exam &amp; Result)</span></button>
-          <button type="button" class="tab-btn" data-tab="attendance" onclick="switchTab('attendance')"><span data-lk="📅 4. छात्र उपस्थिति पंजिका (Attendance Register)">📅 4. छात्र उपस्थिति पंजिका (Attendance Register)</span></button>
-          <button type="button" class="tab-btn" data-tab="peer_groups" onclick="switchTab('peer_groups')"><span data-lk="🤝 5. सहपाठी समूह (Peer Groups)">🤝 5. सहपाठी समूह (Peer Groups)</span></button>
-        </div>
-        <div class="class-action-bar no-print" style="display:flex; align-items:center; gap:6px;">
-          <button type="button" class="action-btn" onclick="openShareModal()" style="background:#16a34a; color:#ffffff; font-weight:800; padding:4px 10px; font-size:11.5px; border-radius:5px;" title="कक्षा के सभी आधिकारिक रजिस्टर व रिपोर्ट्स शेयर करें">
-            📤 शेयर
-          </button>
-        </div>
+      <div class="subnav-group active" id="subnav_class">
+        <button type="button" class="tab-btn active" data-tab="master_roster" onclick="switchTab('master_roster')"><span data-lk="📋 1. मास्टर छात्र रजिस्टर">📋 1. मास्टर छात्र रजिस्टर</span></button>
+        <button type="button" class="tab-btn" data-tab="fln_sheet" onclick="switchTab('fln_sheet')"><span data-lk="📊 2. FLN असेसमेंट शीट (20 तारीखें)">📊 2. FLN असेसमेंट शीट (20 तारीखें)</span></button>
+        <button type="button" class="tab-btn" data-tab="result_sheet" onclick="switchTab('result_sheet')"><span data-lk="🏆 3. परीक्षा एवं परिणाम (Exam &amp; Result)">🏆 3. परीक्षा एवं परिणाम (Exam &amp; Result)</span></button>
+        <button type="button" class="tab-btn" data-tab="attendance" onclick="switchTab('attendance')"><span data-lk="📅 4. छात्र उपस्थिति पंजिका (Attendance Register)">📅 4. छात्र उपस्थिति पंजिका (Attendance Register)</span></button>
+        <button type="button" class="tab-btn" data-tab="peer_groups" onclick="switchTab('peer_groups')"><span data-lk="🤝 5. सहपाठी समूह (Peer Groups)">🤝 5. सहपाठी समूह (Peer Groups)</span></button>
       </div>
 
       <!-- 2. Subnav: Student Portfolio Workspace & Contextual Bar -->
@@ -2588,9 +2592,7 @@
           <button type="button" class="action-btn" onclick="printActivePage()" style="background:#1e293b; color:#ffffff; font-weight:800; padding:4px 9px; font-size:11.5px; border-radius:5px;" title="वर्तमान पेज को PDF में सेव या प्रिंट करें">
             📄 PDF
           </button>
-          <button type="button" class="action-btn" onclick="openShareModal()" style="background:#16a34a; color:#ffffff; font-weight:800; padding:4px 9px; font-size:11.5px; border-radius:5px;" title="इस विद्यार्थी के सभी दस्तावेज 1-क्लिक शेयर/डाउनलोड पोर्टल में खोलें">
-            📤 शेयर
-          </button>
+
           <button type="button" class="action-btn" onclick="openSingleStudentBooklet()" style="background:#7a1f2b; color:#ffffff; font-weight:800; padding:4px 10px; font-size:11.5px; border-radius:5px;" title="इस विद्यार्थी की 4-पेज कंबाइंड पोर्टफोलियो PDF बनाएं">
             📚 4-पेज बुकलेट
           </button>
@@ -2602,7 +2604,7 @@
         <button type="button" class="tab-btn" data-tab="f2" onclick="switchTab('f2')">📈 1. Annexure F2 (कक्षा FLN समरी)</button>
         <button type="button" class="tab-btn" data-tab="cb" onclick="switchTab('cb')">🏫 2. Class Board (CB 1-5)</button>
         <button type="button" class="action-btn-pill" style="background:#7c3aed; color:#fff;" onclick="openFlnAnalyticsModal()" title="FLN प्रोग्रेस एनालिटिक्स व रेमेडियल सूची">📊 3. FLN एनालिटिक्स व रेमेडियल</button>
-        <button type="button" class="action-btn-pill" style="background:#16a34a; color:#fff;" onclick="openShareModal()" title="आधिकारिक पोर्टफोलियो व दस्तावेज 1-क्लिक शेयर पोर्टल">📤 4. शेयर व डाउनलोड पोर्टल</button>
+        
       </div>
 
       <!-- 4. Subnav: Resources & Vault Workspace -->
@@ -2616,6 +2618,21 @@
 
   <!-- Main Forms Container -->
   <main class="workspace" id="workspace">
+    <!-- 🔒 Read-Only Banner (Shown when class is PIN/Owner protected: Viewing allowed, Editing triggers unlock) -->
+    <div id="readOnlyLockBanner" class="no-print" style="display:none; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; background:linear-gradient(90deg, #fffbeb, #fef3c7); border:1.5px solid #f59e0b; border-radius:8px; padding:8px 12px; margin:0 auto 10px auto; max-width:1250px; box-sizing:border-box; font-family:'Mukta','Segoe UI',Arial,sans-serif;">
+      <div style="display:flex; align-items:center; gap:8px; flex:1; min-width:200px;">
+        <span style="font-size:18px;">👁️</span>
+        <div>
+          <div style="font-size:13px; font-weight:900; color:#92400e;" id="roBannerTitle">केवल देखने का मोड (Read-Only View)</div>
+          <div style="font-size:11.5px; color:#78350f; font-weight:600;" id="roBannerDesc">आप पूरा डेटा देख व प्रिंट कर सकते हैं, लेकिन बदलाव करने पर पासवर्ड/PIN माँगा जाएगा।</div>
+        </div>
+      </div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button type="button" id="roBtnUnlockPin" onclick="promptUnlockClassPin()" style="padding:6px 12px; background:#0284c7; color:#fff; border:none; border-radius:6px; font-size:12px; font-weight:800; cursor:pointer;">🔓 बदलाव हेतु अनलॉक करें</button>
+        <button type="button" id="roBtnOwnerLogin" onclick="openFirebaseAuthModal()" style="display:none; padding:6px 12px; background:#15803d; color:#fff; border:none; border-radius:6px; font-size:12px; font-weight:800; cursor:pointer;">🔥 मालिक Gmail से लॉगिन करें</button>
+        <button type="button" id="roBtnForgotPin" onclick="openForgotClassPinView()" style="padding:6px 10px; background:#fff; color:#92400e; border:1px solid #f59e0b; border-radius:6px; font-size:11.5px; font-weight:800; cursor:pointer;">🔑 PIN भूल गए?</button>
+      </div>
+    </div>
 
     <!-- TAB 1: MASTER STUDENT EXCEL HUB & LIVE DATA CONTROL ROOM -->
     <div class="tab-pane active" id="tab_master_roster">
@@ -3030,9 +3047,7 @@
             <button type="button" class="action-btn" style="background:#059669; color:#ffffff; padding:5px 12px; font-size:12px; font-weight:800;" onclick="exportFlnSheetToExcel()" title="पूरी FLN असेसमेंट शीट (20 तारीखें) Excel (.csv) में डाउनलोड करें">
               📥 Excel डाउनलोड
             </button>
-            <button type="button" class="action-btn" style="background:#16a34a; color:#ffffff; padding:5px 12px; font-size:12px; font-weight:800;" onclick="openShareModal()" title="FLN असेसमेंट शीट व रिपोर्ट्स शेयर करें">
-              📤 शेयर
-            </button>
+
             <button class="action-btn btn-print" style="padding:5px 14px; font-size:12px;" onclick="window.print()" title="2 A4 Landscape पेजों में सटीक प्रिंट करें">
               🖨️ A4 लैंडस्केप प्रिंट करें
             </button>
@@ -4384,6 +4399,9 @@
         <button type="button" class="settings-tab-btn" id="btnSettingsTab_pref" onclick="switchSettingsTab('pref')" style="padding:6px 12px; font-size:12px; font-weight:800; border:none; background:transparent; color:#475569; border-radius:5px; cursor:pointer; white-space:nowrap;">
           🎨 प्राथमिकताएं
         </button>
+        <button type="button" class="settings-tab-btn" id="btnSettingsTab_security" onclick="switchSettingsTab('security')" style="padding:6px 12px; font-size:12px; font-weight:800; border:none; background:transparent; color:#475569; border-radius:5px; cursor:pointer; white-space:nowrap;">
+          🔐 सुरक्षा व Firebase
+        </button>
       </div>
 
       <div class="modal-body" style="font-size:13px; line-height:1.6; padding:16px;">
@@ -4611,6 +4629,9 @@
             <button type="button" class="action-btn btn-restore" style="padding:6px 12px; font-size:11.5px;" onclick="triggerRestoreBackup(); closeStorageModal();">
               📂 बैकअप फाइल लोड करें
             </button>
+            <button type="button" class="action-btn" style="padding:6px 12px; font-size:11.5px; background:#fef3c7; color:#92400e; border:1px solid #f59e0b; border-radius:6px; font-weight:800; cursor:pointer;" onclick="closeStorageModal(); openRestoreHubModal('trash');">
+              🗑️ Trash व ⏱️ Time-Machine
+            </button>
           </div>
         </div>
 
@@ -4625,6 +4646,50 @@
               <div class="color-dot" style="background:#7a1f2b;" onclick="setInkColor('#7a1f2b', this)" title="मैरून (Maroon)"></div>
               <div class="color-dot" style="background:#0d5c22;" onclick="setInkColor('#0d5c22', this)" title="डार्क ग्रीन (Dark Green)"></div>
               <input type="color" id="customColorInput" value="#111111" onchange="setInkColor(this.value, null)" style="width:28px; height:28px; border:none; padding:0; cursor:pointer;">
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: CLASS PIN SECURITY, ARCHIVE & FIREBASE CLOUD -->
+        <div id="settingsPane_security" style="display:none;">
+          <div id="securitySettingsPanelBody" style="display:flex; flex-direction:column; gap:12px;">
+            <div style="background:#f0f9ff; border:1.5px solid #38bdf8; border-radius:8px; padding:12px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                <div>
+                  <div style="font-weight:800; font-size:13.5px; color:#0369a1;">🔐 कक्षा ऑफ़लाइन PIN लॉक व रिकवरी</div>
+                  <div id="secClassPinStatusDesc" style="font-size:11.5px; color:#475569; margin-top:2px;">स्थिति जांची जा रही है...</div>
+                </div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                  <button type="button" onclick="closeStorageModal(); openSetClassPinModal();" style="background:#0284c7; color:#fff; border:none; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:800; cursor:pointer;">🔑 क्लास PIN सेट / बदलें</button>
+                  <button type="button" id="btnLockActiveClassNow" onclick="lockCurrentClassSession(); closeStorageModal();" style="background:#0f172a; color:#fff; border:none; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:800; cursor:pointer; display:none;">🔒 अभी लॉक करें</button>
+                </div>
+              </div>
+            </div>
+
+            <div style="background:#fefce8; border:1.5px solid #facc15; border-radius:8px; padding:12px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                <div>
+                  <div style="font-weight:800; font-size:13.5px; color:#854d0e;">👑 स्कूल Admin / Master PIN व सुरक्षित Archive</div>
+                  <div id="secAdminPinStatusDesc" style="font-size:11.5px; color:#713f12; margin-top:2px;">Master PIN से कोई भी भूला हुआ क्लास PIN रीसेट और सुरक्षित कक्षा Archive की जा सकती है।</div>
+                </div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                  <button type="button" onclick="closeStorageModal(); openAdminPinSetupModal();" style="background:#ca8a04; color:#fff; border:none; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:800; cursor:pointer;">👑 Admin PIN सेट करें</button>
+                  <button type="button" onclick="closeStorageModal(); openProtectedArchiveModal();" style="background:#fff; color:#b45309; border:1.5px solid #f59e0b; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:800; cursor:pointer;">📦 कक्षा Archive / Restore</button>
+                </div>
+              </div>
+            </div>
+
+            <div style="background:#f0fdf4; border:1.5px solid #4ade80; border-radius:8px; padding:12px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                <div>
+                  <div style="font-weight:800; font-size:13.5px; color:#15803d;">🔥 Firebase क्लाउड लॉगिन (Personal Gmail + Forgot Password)</div>
+                  <div id="secFirebaseStatusDesc" style="font-size:11.5px; color:#166534; margin-top:2px;">स्थिति: सेटअप जांचा जा रहा है...</div>
+                </div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                  <button type="button" onclick="closeStorageModal(); openFirebaseAuthModal();" style="background:#15803d; color:#fff; border:none; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:800; cursor:pointer;">🔥 Gmail लॉगिन / Sync</button>
+                  <button type="button" onclick="closeStorageModal(); openFirebaseSetupModal();" style="background:#fff; color:#15803d; border:1.5px solid #22c55e; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:800; cursor:pointer;">⚙️ Firebase Config</button>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -5069,7 +5134,7 @@
         </div>
 
         <!-- SECTION 2: CLASS LEVEL OFFICIAL DOCUMENTS -->
-        <div style="font-weight:900; font-size:13.5px; color:#1e293b; margin-bottom:10px; display:flex; align-items:center; gap:6px;">
+        <div id="shareModalSec2" style="font-weight:900; font-size:13.5px; color:#1e293b; margin-bottom:10px; display:flex; align-items:center; gap:6px;">
           🏫 <span>2. संपूर्ण कक्षा के आधिकारिक रजिस्टर व रिपोर्ट्स (Class Registers & Official Reports):</span>
         </div>
 
@@ -9171,6 +9236,11 @@ function isDeviceAuthorized() {
 window.isDeviceAuthorized = isDeviceAuthorized;
 
 function handleMasterFieldInput(studentIdx, fieldKey, rawVal) {
+  if (typeof isClassAccessBlocked === 'function' && isClassAccessBlocked(typeof getActiveClassId === 'function' ? getActiveClassId() : 'cls_default')) {
+    if (typeof enforceActiveClassLockState === 'function') enforceActiveClassLockState();
+    renderMasterRosterTable();
+    return;
+  }
   if (typeof isDeviceAuthorized === 'function' && !isDeviceAuthorized()) {
     if (typeof openLoginModal === 'function') openLoginModal();
     renderMasterRosterTable();
@@ -10111,6 +10181,9 @@ function handleMasterNameInput(studentIdx, newName) {
   if (st.ss) st.ss.studentName = newName;
   saveDB();
 }function deleteStudentByIndex(idx) {
+  if (typeof _requireActiveClassUnlocked === 'function' && !_requireActiveClassUnlocked('विद्यार्थी हटाने')) {
+    return;
+  }
   if (typeof isDeviceAuthorized === 'function' && !isDeviceAuthorized()) {
     if (typeof openLoginModal === 'function') openLoginModal();
     if (typeof showToast === 'function') {
@@ -10151,7 +10224,13 @@ function handleMasterNameInput(studentIdx, newName) {
     ? `क्या आप ${name} को हटाना चाहते हैं?` 
     : `क्या आप विद्यार्थी "${name}" का रिकॉर्ड पूरी तरह हटाना चाहते हैं?\n(यह सभी फॉर्म व रजिस्टरों से हट जाएगा)`;
 
-  showConfirm(confirmMsg, function() {
+  showConfirm(confirmMsg, async function() {
+    if (typeof captureTimeMachineSnapshot === 'function') {
+      try { await captureTimeMachineSnapshot('विद्यार्थी हटाने से पहले (' + name + ')', true); } catch(e){}
+    }
+    if (typeof _captureStudentForTrash === 'function') {
+      try { _captureStudentForTrash(idx, name); } catch(e){}
+    }
     pushHistory();
     shiftRowKeysOnDelete(idx);
     DB.students.splice(idx, 1);
@@ -10705,8 +10784,10 @@ function promptAddCustomPlanner() {
 }
 
 function deleteCustomPlannerCard(plannerId, monthName) {
-  showConfirm('क्या आप कस्टम प्लानर कार्ड "' + (monthName || 'Planner') + '" को पूरी तरह हटाना चाहते हैं?', function() {
+  showConfirm('क्या आप कस्टम प्लानर कार्ड "' + (monthName || 'Planner') + '" को हटाकर Trash में भेजना चाहते हैं?', function() {
     pushHistory();
+    const removed = (DB.planners || []).find(p => p.id === plannerId);
+    if (removed && typeof moveToTrash === 'function') moveToTrash('planner', monthName || removed.month || 'Planner', removed);
     DB.planners = DB.planners.filter(p => p.id !== plannerId);
     renderPlannerGrid();
     saveDBDirect();
@@ -10923,8 +11004,10 @@ function promptAddCustomDiary() {
 }
 
 function deleteCustomDiaryCard(diaryId, monthName) {
-  showConfirm('क्या आप कस्टम डायरी कार्ड "' + (monthName || 'Diary') + '" को पूरी तरह हटाना चाहते हैं?', function() {
+  showConfirm('क्या आप कस्टम डायरी कार्ड "' + (monthName || 'Diary') + '" को हटाकर Trash में भेजना चाहते हैं?', function() {
     pushHistory();
+    const removed = (DB.diaries || []).find(d => d.id === diaryId);
+    if (removed && typeof moveToTrash === 'function') moveToTrash('diary', monthName || removed.month || 'Diary', removed);
     DB.diaries = DB.diaries.filter(d => d.id !== diaryId);
     renderDiaryGrid();
     saveDBDirect();
@@ -11214,8 +11297,11 @@ function promptAddNewSubjectCard() {
 }
 
 function deleteSubjectGroup(subId, subTitle) {
-  showConfirm('क्या आप कस्टम विषय वर्ग "' + (subTitle || subId) + '" और इसके सभी टूल्स को हटाना चाहते हैं?', function() {
+  showConfirm('क्या आप कस्टम विषय वर्ग "' + (subTitle || subId) + '" और इसके सभी टूल्स को हटाकर Trash में भेजना चाहते हैं?', function() {
     pushHistory();
+    const sub = (DB.flnSubjects || []).find(s => s.id === subId);
+    const items = (DB.flnTools || []).filter(t => t.subject === subId);
+    if (sub && typeof moveToTrash === 'function') moveToTrash('flnSubject', subTitle || sub.title || subId, { subject: sub, items });
     DB.flnSubjects = DB.flnSubjects.filter(s => s.id !== subId);
     DB.flnTools = DB.flnTools.filter(t => t.subject !== subId);
     renderFlnToolsGrid();
@@ -11224,8 +11310,10 @@ function deleteSubjectGroup(subId, subTitle) {
 }
 
 function deleteCustomFlnToolCard(toolId, toolTitle) {
-  showConfirm('क्या आप असेसमेंट टूल कार्ड "' + (toolTitle || 'Tool') + '\" को हटाना चाहते हैं?', function() {
+  showConfirm('क्या आप असेसमेंट टूल कार्ड "' + (toolTitle || 'Tool') + '" को हटाकर Trash में भेजना चाहते हैं?', function() {
     pushHistory();
+    const removed = (DB.flnTools || []).find(t => t.id === toolId);
+    if (removed && typeof moveToTrash === 'function') moveToTrash('flnTool', toolTitle || removed.title || 'FLN Tool', removed);
     DB.flnTools = DB.flnTools.filter(t => t.id !== toolId);
     renderFlnToolsGrid();
     saveDBDirect();
@@ -11516,8 +11604,11 @@ function promptAddNewModuleSubjectCard() {
 }
 
 function deleteModuleSubjectGroup(subId, subTitle) {
-  showConfirm('क्या आप कस्टम विषय वर्ग "' + (subTitle || subId) + '" और इसके सभी मॉड्यूल को हटाना चाहते हैं?', function() {
+  showConfirm('क्या आप कस्टम विषय वर्ग "' + (subTitle || subId) + '" और इसके सभी मॉड्यूल को हटाकर Trash में भेजना चाहते हैं?', function() {
     pushHistory();
+    const sub = (DB.moduleSubjects || []).find(s => s.id === subId);
+    const items = (DB.modules || []).filter(m => m.subject === subId);
+    if (sub && typeof moveToTrash === 'function') moveToTrash('moduleSubject', subTitle || sub.title || subId, { subject: sub, items });
     DB.moduleSubjects = DB.moduleSubjects.filter(s => s.id !== subId);
     DB.modules = DB.modules.filter(m => m.subject !== subId);
     renderModulesGrid();
@@ -11526,8 +11617,10 @@ function deleteModuleSubjectGroup(subId, subTitle) {
 }
 
 function deleteCustomModuleCard(moduleId, modTitle) {
-  showConfirm('क्या आप मॉड्यूल कार्ड "' + (modTitle || 'Module') + '\" को हटाना चाहते हैं?', function() {
+  showConfirm('क्या आप मॉड्यूल कार्ड "' + (modTitle || 'Module') + '" को हटाकर Trash में भेजना चाहते हैं?', function() {
     pushHistory();
+    const removed = (DB.modules || []).find(m => m.id === moduleId);
+    if (removed && typeof moveToTrash === 'function') moveToTrash('module', modTitle || removed.title || 'Module', removed);
     DB.modules = DB.modules.filter(m => m.id !== moduleId);
     renderModulesGrid();
     saveDBDirect();
@@ -11818,8 +11911,11 @@ function promptAddNewWorksheetSubjectCard() {
 }
 
 function deleteWorksheetSubjectGroup(subId, subTitle) {
-  showConfirm('क्या आप कस्टम FLN विषय वर्ग "' + (subTitle || subId) + '" और इसकी सभी वर्कशीट्स को हटाना चाहते हैं?', function() {
+  showConfirm('क्या आप कस्टम FLN विषय वर्ग "' + (subTitle || subId) + '" और इसकी सभी वर्कशीट्स को हटाकर Trash में भेजना चाहते हैं?', function() {
     pushHistory();
+    const sub = (DB.worksheetSubjects || []).find(s => s.id === subId);
+    const items = (DB.worksheets || []).filter(w => w.subject === subId);
+    if (sub && typeof moveToTrash === 'function') moveToTrash('worksheetSubject', subTitle || sub.title || subId, { subject: sub, items });
     DB.worksheetSubjects = DB.worksheetSubjects.filter(s => s.id !== subId);
     DB.worksheets = DB.worksheets.filter(w => w.subject !== subId);
     renderWorksheetsGrid();
@@ -11828,8 +11924,10 @@ function deleteWorksheetSubjectGroup(subId, subTitle) {
 }
 
 function deleteCustomWorksheetCard(wsId, wsTitle) {
-  showConfirm('क्या आप वर्कशीट कार्ड "' + (wsTitle || 'Worksheet') + '\" को हटाना चाहते हैं?', function() {
+  showConfirm('क्या आप वर्कशीट कार्ड "' + (wsTitle || 'Worksheet') + '" को हटाकर Trash में भेजना चाहते हैं?', function() {
     pushHistory();
+    const removed = (DB.worksheets || []).find(w => w.id === wsId);
+    if (removed && typeof moveToTrash === 'function') moveToTrash('worksheet', wsTitle || removed.title || 'Worksheet', removed);
     DB.worksheets = DB.worksheets.filter(w => w.id !== wsId);
     renderWorksheetsGrid();
     saveDBDirect();
@@ -12260,8 +12358,11 @@ function promptAddNewUnitSubjectCard() {
 }
 
 function deleteUnitSubjectGroup(subId, subTitle) {
-  showConfirm('क्या आप कस्टम यूनिट विषय वर्ग "' + (subTitle || subId) + '" और इसके सभी टेस्ट पेपर्स को हटाना चाहते हैं?', function() {
+  showConfirm('क्या आप कस्टम यूनिट विषय वर्ग "' + (subTitle || subId) + '" और इसके सभी टेस्ट पेपर्स को हटाकर Trash में भेजना चाहते हैं?', function() {
     pushHistory();
+    const sub = (DB.unitSubjects || []).find(s => s.id === subId);
+    const items = (DB.unitTests || []).filter(t => t.subject === subId);
+    if (sub && typeof moveToTrash === 'function') moveToTrash('unitSubject', subTitle || sub.title || subId, { subject: sub, items });
     DB.unitSubjects = DB.unitSubjects.filter(s => s.id !== subId);
     DB.unitTests = DB.unitTests.filter(t => t.subject !== subId);
     renderUnitGrid();
@@ -12270,8 +12371,10 @@ function deleteUnitSubjectGroup(subId, subTitle) {
 }
 
 function deleteCustomUnitCard(testId, testTitle) {
-  showConfirm('क्या आप यूनिट टेस्ट कार्ड "' + (testTitle || 'Test') + '\" को हटाना चाहते हैं?', function() {
+  showConfirm('क्या आप यूनिट टेस्ट कार्ड "' + (testTitle || 'Test') + '" को हटाकर Trash में भेजना चाहते हैं?', function() {
     pushHistory();
+    const removed = (DB.unitTests || []).find(t => t.id === testId);
+    if (removed && typeof moveToTrash === 'function') moveToTrash('unitTest', testTitle || removed.title || 'Unit Test', removed);
     DB.unitTests = DB.unitTests.filter(t => t.id !== testId);
     renderUnitGrid();
     saveDBDirect();
@@ -12533,8 +12636,10 @@ function promptAddNewTimeTableCard() {
 }
 
 function deleteCustomTimeTableCard(ttId, ttTitle) {
-  showConfirm('क्या आप टाइम टेबल कार्ड "' + (ttTitle || 'Time Table') + '\" को हटाना चाहते हैं?', function() {
+  showConfirm('क्या आप टाइम टेबल कार्ड "' + (ttTitle || 'Time Table') + '" को हटाकर Trash में भेजना चाहते हैं?', function() {
     pushHistory();
+    const removed = (DB.timeTableCards || []).find(t => t.id === ttId);
+    if (removed && typeof moveToTrash === 'function') moveToTrash('timeTable', ttTitle || removed.title || 'Time Table', removed);
     DB.timeTableCards = DB.timeTableCards.filter(t => t.id !== ttId);
     renderTimeTableGrid();
     saveDBDirect();
@@ -14624,6 +14729,10 @@ var saveTimer = null;
 function handleFieldInput(e) {
   const path = e.target.getAttribute('data-path');
   if (!path) return;
+  if (typeof isClassAccessBlocked === 'function' && isClassAccessBlocked(typeof getActiveClassId === 'function' ? getActiveClassId() : 'cls_default')) {
+    if (typeof enforceActiveClassLockState === 'function') enforceActiveClassLockState();
+    return;
+  }
   let val = e.target.value;
 
   clearTimeout(debouncePushTimer);
@@ -14735,13 +14844,13 @@ function handleFieldInput(e) {
       if (s.ss) s.ss.classSec = fullClsSec;
     });
   } else if (path === 'classSettings.classSec') {
-    const m = val.match(/^([0-9IVXivx]+)[-\s/]+([A-Za-z])$/);
-    if (m) {
+    const parsedCls = (typeof parseClassAndSection === 'function') ? parseClassAndSection(val) : null;
+    if (parsedCls && parsedCls.classOnly) {
       if (!DB.classSettings) DB.classSettings = {};
-      DB.classSettings.classOnly = m[1];
-      DB.classSettings.sectionOnly = m[2].toUpperCase();
-      document.querySelectorAll('[data-path="classSettings.classOnly"]').forEach(inp => inp.value = m[1]);
-      document.querySelectorAll('[data-path="classSettings.sectionOnly"]').forEach(inp => inp.value = m[2].toUpperCase());
+      DB.classSettings.classOnly = parsedCls.classOnly;
+      DB.classSettings.sectionOnly = parsedCls.sectionOnly;
+      document.querySelectorAll('[data-path="classSettings.classOnly"]').forEach(inp => inp.value = parsedCls.classOnly);
+      document.querySelectorAll('[data-path="classSettings.sectionOnly"]').forEach(inp => inp.value = parsedCls.sectionOnly);
     }
   }
 
@@ -14765,11 +14874,13 @@ function handleFieldInput(e) {
     });
   } else if (path === 'classSettings.classSec') {
     document.querySelectorAll('[data-path="classSettings.classSec"]').forEach(inp => inp.value = val);
-    document.querySelectorAll('[data-path="classSettings.classSec"]').forEach(inp => inp.value = val);
     (DB.students || []).forEach(s => { 
       if (s.cs) s.cs.classSec = val; 
       if (s.ss) s.ss.classSec = val; 
     });
+    const pAttCls = document.getElementById('attPrintClassSec');
+    if (pAttCls) pAttCls.textContent = val || 'कक्षा -';
+    try { if (typeof renderLiveCalmDashboard === 'function') renderLiveCalmDashboard(); } catch(e){}
   }
   saveDB();
 }
@@ -15112,9 +15223,13 @@ function saveDBDirect() {
   try {
     // 1. High-Capacity IndexedDB Save (Primary 500 MB+ Engine)
     saveToIndexedDB(DB);
+    try { if (typeof syncCurrentClassProfileOnSave === 'function') syncCurrentClassProfileOnSave(); } catch(e){}
+    try { if (typeof scheduleAutoTimeMachineSnapshot === 'function') scheduleAutoTimeMachineSnapshot(); } catch(e){}
     try { queueCloudSync(); } catch(syncErr){}
     // 2. Apps Script Drive Auto-Sync
     try { _asAutoSync(); } catch(asErr){}
+    // 3. Firebase Cloud Auto-Sync (if signed in & online)
+    try { if (typeof scheduleFirebaseCloudSync === 'function') scheduleFirebaseCloudSync(); } catch(fbErr){}
 
     // 3. Secondary LocalStorage Save (Fallback)
     try {
@@ -15153,6 +15268,7 @@ function exportClassBackup() {
 }
 
 function triggerRestoreBackup() {
+  if (typeof _requireActiveClassUnlocked === 'function' && !_requireActiveClassUnlocked('बैकअप लोड करने')) return;
   const inp = document.getElementById('globalRestoreInput');
   inp.value = '';
   inp.click();
@@ -15393,7 +15509,7 @@ function switchTab(tabId) {
 
 function switchSettingsTab(tabKey) {
   activeSettingsTab = tabKey;
-  ['cloud', 'local', 'pref'].forEach(k => {
+  ['cloud', 'feedback', 'local', 'pref', 'security'].forEach(k => {
     const btn = document.getElementById('btnSettingsTab_' + k);
     const pane = document.getElementById('settingsPane_' + k);
     if (btn) {
@@ -15404,6 +15520,8 @@ function switchSettingsTab(tabKey) {
   });
   if (tabKey === 'cloud') {
     try { initAsScriptUI(); } catch(e){}
+  } else if (tabKey === 'security') {
+    try { if (typeof refreshSecuritySettingsUI === 'function') refreshSecuritySettingsUI(); } catch(e){}
   }
 }
 
@@ -16112,33 +16230,42 @@ function syncAttendanceToCB5(monthKey = null) {
 }
 
 /* ================= 🏛️ LIVE CALM CLASS DASHBOARD ================= */
+function _setAllDashText(id, val) {
+  let updated = false;
+  try {
+    const nodes = document.querySelectorAll('[id="' + id + '"]');
+    if (nodes && nodes.length > 0) {
+      nodes.forEach(el => { el.textContent = val; });
+      updated = true;
+    }
+  } catch(e){}
+  if (!updated) {
+    const single = document.getElementById(id);
+    if (single) single.textContent = val;
+  }
+}
+
 function renderLiveCalmDashboard() {
+  const dashList = document.querySelectorAll('.calm-dashboard-card');
   const dash = document.getElementById('liveCalmDashboard');
-  if (!dash) return;
+  if ((!dashList || dashList.length === 0) && !dash) return;
 
   const sName = (DB.classSettings && DB.classSettings.schoolName) ? DB.classSettings.schoolName.trim() : '';
   const sess = (DB.classSettings && DB.classSettings.session) ? DB.classSettings.session.trim() : '2026-27';
   const cls = (DB.classSettings && DB.classSettings.classSec) ? DB.classSettings.classSec.trim() : '';
   const tName = (DB.classSettings && DB.classSettings.f2 && DB.classSettings.f2.classTeacher) ? DB.classSettings.f2.classTeacher.trim() : '';
 
-  const schoolEl = document.getElementById('dashSchoolName');
-  const sessEl = document.getElementById('dashSessionYear');
-  const clsEl = document.getElementById('dashClassSec');
-  const teachEl = document.getElementById('dashTeacherName');
-
-  if (schoolEl) schoolEl.textContent = sName || 'प्राथमिक सह-शिक्षा विद्यालय';
-  if (sessEl) sessEl.textContent = sess;
-  if (clsEl) clsEl.textContent = cls || 'कक्षा -';
-  if (teachEl) teachEl.textContent = tName || '-';
+  _setAllDashText('dashSchoolName', sName || 'प्राथमिक सह-शिक्षा विद्यालय');
+  _setAllDashText('dashSessionYear', sess);
+  _setAllDashText('dashClassSec', cls || 'कक्षा -');
+  _setAllDashText('dashTeacherName', tName || '-');
 
   const validStudents = (DB.students || []).filter(s => s && s.studentName && s.studentName.trim().length > 0 && s.status !== 'slc');
   const activeCount = validStudents.length;
   const slcCount = (DB.students || []).filter(s => s && s.status === 'slc').length;
 
-  const activeEl = document.getElementById('dashActiveStudentsCount');
-  const slcEl = document.getElementById('dashSlcStudentsCount');
-  if (activeEl) activeEl.textContent = String(activeCount);
-  if (slcEl) slcEl.textContent = `🔒 ${slcCount} नाम कटा (SLC)`;
+  _setAllDashText('dashActiveStudentsCount', String(activeCount));
+  _setAllDashText('dashSlcStudentsCount', `🔒 ${slcCount} नाम कटा (SLC)`);
 
   let latestDateWithScores = 0;
   let totalAssessedOnLatest = 0;
@@ -16155,24 +16282,18 @@ function renderLiveCalmDashboard() {
     if (dAssessed > 0) { latestDateWithScores = d; totalAssessedOnLatest = dAssessed; }
   }
 
-  const flnCountEl = document.getElementById('dashFlnAssessedCount');
-  const flnLabelEl = document.getElementById('dashFlnDateLabel');
-  const flnDetailEl = document.getElementById('dashFlnStatusDetail');
-  const primaryCta = document.getElementById('dashPrimaryCtaBtn');
-
   if (latestDateWithScores === 0) {
-    if (flnCountEl) flnCountEl.textContent = `0 / ${activeCount}`;
-    if (flnLabelEl) flnLabelEl.textContent = 'पाक्षिक FLN मूल्यांकन स्थिति';
-    if (flnDetailEl) flnDetailEl.textContent = 'अभी कोई पाक्षिक FLN डेटा दर्ज नहीं है';
+    _setAllDashText('dashFlnAssessedCount', `0 / ${activeCount}`);
+    _setAllDashText('dashFlnDateLabel', 'पाक्षिक FLN मूल्यांकन स्थिति');
+    _setAllDashText('dashFlnStatusDetail', 'अभी कोई पाक्षिक FLN डेटा दर्ज नहीं है');
   } else {
-    if (flnCountEl) flnCountEl.textContent = `${totalAssessedOnLatest} / ${activeCount}`;
-    if (flnLabelEl) flnLabelEl.textContent = `पाक्षिक असेसमेंट (Date ${latestDateWithScores})`;
-    if (flnDetailEl) flnDetailEl.textContent = `मूल्यांकित: ${totalAssessedOnLatest} विद्यार्थी`;
+    _setAllDashText('dashFlnAssessedCount', `${totalAssessedOnLatest} / ${activeCount}`);
+    _setAllDashText('dashFlnDateLabel', `पाक्षिक असेसमेंट (Date ${latestDateWithScores})`);
+    _setAllDashText('dashFlnStatusDetail', `मूल्यांकित: ${totalAssessedOnLatest} विद्यार्थी`);
   }
 
   const nowStr = new Date().toLocaleTimeString('hi-IN', { hour: '2-digit', minute: '2-digit' });
-  const lastSaveEl = document.getElementById('dashLastSaveTime');
-  if (lastSaveEl) lastSaveEl.textContent = `अंतिम सुरक्षित: ${nowStr}`;
+  _setAllDashText('dashLastSaveTime', `अंतिम सुरक्षित: ${nowStr}`);
 }
 
 function handleDashboardPrimaryCta() {
@@ -16204,7 +16325,11 @@ function verifyTeacherLogin() {
 }
 
 function rollbackToLocalSafetySnapshot() {
-  if (typeof showAlert === 'function') showAlert('स्थानीय सुरक्षा स्नैपशॉट से डेटा सुरक्षित पुनर्स्थापित किया जा सकता है।', 'info');
+  if (typeof openRestoreHubModal === 'function') {
+    openRestoreHubModal('snapshots');
+  } else if (typeof showAlert === 'function') {
+    showAlert('स्थानीय सुरक्षा स्नैपशॉट से डेटा सुरक्षित पुनर्स्थापित किया जा सकता है।', 'info');
+  }
 }
 
 function _saveCBGradeCurrentFields(pageKey) {
@@ -16320,12 +16445,25 @@ window.addEventListener('DOMContentLoaded', async () => {
   compactStudentsRoster();
   recalcActiveRollNumbers();
   
+  // Ensure active class settings classSec / classOnly / sectionOnly are synced if empty
+  try {
+    if (typeof initClassSwitcher === 'function') initClassSwitcher();
+    if (typeof initHeaderHorizontalScrollSupport === 'function') initHeaderHorizontalScrollSupport();
+    const reg = (typeof getClassRegistry === 'function') ? getClassRegistry() : [];
+    const activeId = (typeof getActiveClassId === 'function') ? getActiveClassId() : 'cls_default';
+    const meta = reg.find(c => c.id === activeId);
+    if (meta && meta.name && typeof applyClassIdentityToDB === 'function') {
+      applyClassIdentityToDB(DB, meta.name, true);
+    }
+  } catch(eCls){}
+
   // Render views immediately with loaded data
   syncAllFlnAssessmentData();
   renderAllViews();
   renderMasterRosterTable();
   switchTab(DB.activeTab || 'master_roster');
   updateStorageMeter();
+  try { if (typeof initSecurityAndFirebaseModules === 'function') initSecurityAndFirebaseModules(); } catch(e){}
 });
 // ===== END LANGUAGE ENGINE =====
 
@@ -18026,6 +18164,16 @@ function openShareModal() {
   if (m) {
     m.style.display = 'flex';
     populateShareStudentSelect();
+    const isClassTab = ['master_roster', 'fln_sheet', 'result_sheet', 'attendance', 'peer_groups', 'f2', 'cb'].includes(DB.activeTab);
+    const sec2 = document.getElementById('shareModalSec2');
+    const modalBody = m.querySelector('.modal-body');
+    if (isClassTab && sec2 && modalBody) {
+      setTimeout(() => {
+        sec2.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 100);
+    } else if (modalBody) {
+      modalBody.scrollTop = 0;
+    }
   }
 }
 
@@ -23131,7 +23279,12 @@ function syncCurrentClassProfileOnSave() {
     if (item) {
       item.updatedAt = Date.now();
       if (DB.classSettings && DB.classSettings.classSec) item.name = DB.classSettings.classSec;
-      
+      if (typeof _fbAuth !== 'undefined' && _fbAuth && _fbAuth.currentUser) {
+        if (!item.ownerUid) {
+          item.ownerUid = _fbAuth.currentUser.uid;
+          item.ownerEmail = _fbAuth.currentUser.email || '';
+        }
+      }
       saveClassRegistry(reg);
       updateClassSwitcherLabel();
     }
@@ -23171,7 +23324,16 @@ function updateClassSwitcherUI() {
     nameSpan.style.overflow = 'hidden';
     nameSpan.style.textOverflow = 'ellipsis';
     nameSpan.style.whiteSpace = 'nowrap';
-    nameSpan.innerHTML = (isActive ? '<span style="color:#0284c7; font-weight:900;">✓</span> ' : '<span style="color:#94a3b8;">•</span> ') + (cls.name || 'कक्षा');
+    const isPinLocked = (typeof hasClassPin === 'function' && hasClassPin(cls.id));
+    const blkInfo = (typeof getClassBlockReason === 'function') ? getClassBlockReason(cls.id) : { blocked: false };
+    let lockTag = '';
+    if (blkInfo.blocked) {
+      lockTag = ' <span title="लॉक / सुरक्षित कक्षा">🔒</span>';
+    } else if (isPinLocked) {
+      lockTag = ' <span title="PIN अनलॉक">🔓</span>';
+    }
+    const ownerTag = (cls.ownerEmail && (!blkInfo || blkInfo.reason === 'owner')) ? ` <span style="font-size:10px; color:#64748b;">(${_escHtml(cls.ownerEmail.split('@')[0])})</span>` : '';
+    nameSpan.innerHTML = (isActive ? '<span style="color:#0284c7; font-weight:900;">✓</span> ' : '<span style="color:#94a3b8;">•</span> ') + _escHtml(cls.name || 'कक्षा') + lockTag + ownerTag;
     
     const rightBox = document.createElement('div');
     rightBox.style.display = 'flex';
@@ -23192,24 +23354,26 @@ function updateClassSwitcherUI() {
     };
     rightBox.appendChild(editBtn);
     
-    // ✕ Delete Button (allowed whenever there are 2 or more classes)
-    if (reg.length > 1) {
-      const delBtn = document.createElement('button');
-      delBtn.type = 'button';
-      delBtn.innerHTML = '✕';
-      delBtn.title = (cls.name || 'कक्षा') + ' हटाएं (Delete)';
-      delBtn.style.cssText = 'background:transparent; border:none; color:#ef4444; font-size:13px; font-weight:800; cursor:pointer; padding:2px 5px; border-radius:4px;';
-      delBtn.onclick = (e) => {
-        e.stopPropagation();
-        deleteClassProfile(cls.id, cls.name);
-      };
-      rightBox.appendChild(delBtn);
-    }
+    // Note: Direct class delete (✕) intentionally removed from dropdown to protect teachers' data.
+    // Safe Archive/Restore is available inside Settings -> Trash & Security.
     
     row.appendChild(nameSpan);
     row.appendChild(rightBox);
     listEl.appendChild(row);
   });
+}
+
+function _ensureClassDropdownBackdrop() {
+  let bd = document.getElementById('classDropdownBackdrop');
+  if (!bd && document.body && document.createElement) {
+    bd = document.createElement('div');
+    bd.id = 'classDropdownBackdrop';
+    bd.className = 'no-print';
+    bd.style.cssText = 'display:none; position:fixed; inset:0; background:rgba(15,23,42,0.45); z-index:100000; backdrop-filter:blur(2px);';
+    bd.onclick = () => closeClassSwitcherDropdown();
+    document.body.appendChild(bd);
+  }
+  return bd;
 }
 
 function toggleClassSwitcherDropdown(e) {
@@ -23219,20 +23383,35 @@ function toggleClassSwitcherDropdown(e) {
   const isHidden = (menu.style.display === 'none' || !menu.style.display);
   if (isHidden) {
     updateClassSwitcherUI();
+    const isMobileOrNarrow = (typeof window !== 'undefined' && window.innerWidth <= 1024);
+    if (isMobileOrNarrow && document.body && menu.parentNode !== document.body) {
+      document.body.appendChild(menu);
+      const bd = _ensureClassDropdownBackdrop();
+      if (bd) bd.style.display = 'block';
+    }
     menu.style.display = 'block';
   } else {
-    menu.style.display = 'none';
+    closeClassSwitcherDropdown();
   }
 }
 
 function closeClassSwitcherDropdown() {
   const menu = document.getElementById('classDropdownMenu');
-  if (menu) menu.style.display = 'none';
+  const container = document.getElementById('classSwitcherContainer');
+  const bd = document.getElementById('classDropdownBackdrop');
+  if (bd) bd.style.display = 'none';
+  if (menu) {
+    menu.style.display = 'none';
+    if (container && menu.parentNode === document.body) {
+      container.appendChild(menu);
+    }
+  }
 }
 
 document.addEventListener('click', function(e) {
   const container = document.getElementById('classSwitcherContainer');
-  if (container && !container.contains(e.target)) {
+  const menu = document.getElementById('classDropdownMenu');
+  if (container && !container.contains(e.target) && (!menu || !menu.contains(e.target))) {
     closeClassSwitcherDropdown();
   }
 });
@@ -23241,9 +23420,14 @@ function promptNewClassProfile() {
   closeClassSwitcherDropdown();
   const modal = document.getElementById('newClassModal');
   const inp = document.getElementById('newClassNameInput');
+  const pinInp = document.getElementById('newClassPinOptionalInput');
   if (inp) {
     inp.value = '';
     inp.style.borderColor = '#cbd5e1';
+  }
+  if (pinInp) {
+    pinInp.value = '';
+    pinInp.style.borderColor = '#cbd5e1';
   }
   if (modal) {
     modal.style.display = 'flex';
@@ -23256,7 +23440,7 @@ function closeNewClassModal() {
   if (modal) modal.style.display = 'none';
 }
 
-function confirmAddNewClass() {
+async function confirmAddNewClass() {
   if (typeof isDeviceAuthorized === 'function' && !isDeviceAuthorized()) {
     if (typeof openLoginModal === 'function') openLoginModal();
     if (typeof showToast === 'function') {
@@ -23266,10 +23450,17 @@ function confirmAddNewClass() {
   }
 
   const inp = document.getElementById('newClassNameInput');
+  const pinInp = document.getElementById('newClassPinOptionalInput');
   if (!inp) return;
   let val = inp.value.trim();
   if (!val) {
     inp.style.borderColor = '#ef4444';
+    return;
+  }
+  const optPin = pinInp ? pinInp.value.trim() : '';
+  if (optPin && !/^\d{4,6}$/.test(optPin)) {
+    if (pinInp) pinInp.style.borderColor = '#ef4444';
+    showAlert('⚠️ वैकल्पिक PIN केवल 4 से 6 अंकों की संख्या होना चाहिए (या खाली छोड़ दें)।', 'warning');
     return;
   }
   if (!val.toLowerCase().startsWith('class') && !val.startsWith('कक्षा')) {
@@ -23279,19 +23470,48 @@ function confirmAddNewClass() {
   
   const newId = 'cls_' + Date.now();
   const reg = getClassRegistry();
-  reg.push({
+  const newMeta = {
     id: newId,
     name: val,
-    
     updatedAt: Date.now()
-  });
+  };
+  if (typeof _fbAuth !== 'undefined' && _fbAuth && _fbAuth.currentUser) {
+    newMeta.ownerUid = _fbAuth.currentUser.uid;
+    newMeta.ownerEmail = _fbAuth.currentUser.email || '';
+  }
+  reg.push(newMeta);
   saveClassRegistry(reg);
+
+  if (optPin && typeof _hashSecret === 'function' && typeof getClassLocksMap === 'function' && typeof saveClassLocksMap === 'function') {
+    const locks = getClassLocksMap();
+    const recCode = (typeof _generateRecoveryCode === 'function') ? _generateRecoveryCode() : ('MCD-' + Math.floor(1000 + Math.random()*9000) + '-' + Math.floor(1000 + Math.random()*9000));
+    locks[newId] = {
+      pinHash: await _hashSecret(optPin),
+      recoveryCodeHash: await _hashSecret(recCode),
+      securityQuestion: 'मेरा गुप्त कोड / मोबाइल के अंतिम 4 अंक?',
+      securityAnswerHash: '',
+      ownerName: newMeta.ownerEmail || '',
+      lockedAt: Date.now()
+    };
+    saveClassLocksMap(locks);
+    if (typeof _unlockedClassSessions === 'object') _unlockedClassSessions[newId] = true;
+    if (typeof showToast === 'function') showToast('🔐 "' + val + '" पर PIN लॉक सेट हो गया! Recovery Code: ' + recCode, 'success');
+  }
   
   switchActiveClass(newId);
 }
 
 function openRenameClassModal(classId, currentName) {
   closeClassSwitcherDropdown();
+  if (typeof getClassBlockReason === 'function') {
+    const blk = getClassBlockReason(classId);
+    if (blk.blocked) {
+      if (blk.reason === 'pin' && typeof promptUnlockClassPin === 'function') promptUnlockClassPin(classId, currentName);
+      else if (blk.reason === 'owner' && typeof openFirebaseAuthModal === 'function') openFirebaseAuthModal();
+      if (typeof showToast === 'function') showToast('🔒 नाम बदलने के लिए पहले कक्षा को अनलॉक करें!', 'warning');
+      return;
+    }
+  }
   const modal = document.getElementById('renameClassModal');
   const inp = document.getElementById('renameClassNameInput');
   const hiddenId = document.getElementById('renameClassTargetId');
@@ -23309,6 +23529,43 @@ function openRenameClassModal(classId, currentName) {
 function closeRenameClassModal() {
   const modal = document.getElementById('renameClassModal');
   if (modal) modal.style.display = 'none';
+}
+
+function parseClassAndSection(rawLabel) {
+  const full = String(rawLabel || '').trim();
+  if (!full) return { full: '', classOnly: '', sectionOnly: '' };
+  const core = full.replace(/^(?:कक्षा|class|std|grade)\.?\s*/i, '').trim();
+  let m = core.match(/^([0-9]+|[IVXivx]+|kg|lkg|ukg|nursery|prep)\s*[-\s/]+\s*([A-Za-z0-9]+)$/i);
+  if (m) {
+    return { full, classOnly: m[1].trim(), sectionOnly: m[2].trim().toUpperCase() };
+  }
+  m = core.match(/^([0-9]+)\s*([A-Za-z])$/i);
+  if (m) {
+    return { full, classOnly: m[1].trim(), sectionOnly: m[2].trim().toUpperCase() };
+  }
+  return { full, classOnly: core, sectionOnly: '' };
+}
+
+function applyClassIdentityToDB(dbObj, className, onlyIfEmpty) {
+  if (!dbObj) return;
+  if (!dbObj.classSettings) dbObj.classSettings = {};
+  const targetName = String(className || '').trim();
+  if (!targetName) return;
+  if (!onlyIfEmpty || !dbObj.classSettings.classSec || !dbObj.classSettings.classSec.trim()) {
+    dbObj.classSettings.classSec = targetName;
+  }
+  const parsed = parseClassAndSection(dbObj.classSettings.classSec);
+  if (!onlyIfEmpty || !dbObj.classSettings.classOnly || !dbObj.classSettings.classOnly.trim()) {
+    if (parsed.classOnly) dbObj.classSettings.classOnly = parsed.classOnly;
+  }
+  if (!onlyIfEmpty || !dbObj.classSettings.sectionOnly || !dbObj.classSettings.sectionOnly.trim()) {
+    if (parsed.sectionOnly) dbObj.classSettings.sectionOnly = parsed.sectionOnly;
+  }
+  (dbObj.students || []).forEach(s => {
+    if (!s) return;
+    if (s.cs && (!onlyIfEmpty || !s.cs.classSec)) s.cs.classSec = dbObj.classSettings.classSec;
+    if (s.ss && (!onlyIfEmpty || !s.ss.classSec)) s.ss.classSec = dbObj.classSettings.classSec;
+  });
 }
 
 function submitRenameClassProfile() {
@@ -23332,8 +23589,9 @@ function submitRenameClassProfile() {
   // If active class is renamed, sync with DB and inputs immediately
   if (classId === getActiveClassId()) {
     if (window.DB && DB.classSettings) {
-      DB.classSettings.classSec = newName;
-      document.querySelectorAll('[data-path="classSettings.classSec"]').forEach(el => el.value = newName);
+      applyClassIdentityToDB(DB, newName, false);
+      renderAllViews();
+      try { renderAttendanceRegister(); } catch(e){}
       if (typeof saveDBDirect === 'function') saveDBDirect(true);
     }
   } else {
@@ -23343,7 +23601,7 @@ function submitRenameClassProfile() {
       if (raw) {
         const parsed = JSON.parse(raw);
         if (parsed && parsed.classSettings) {
-          parsed.classSettings.classSec = newName;
+          applyClassIdentityToDB(parsed, newName, false);
           localStorage.setItem(CLASS_DATA_PREFIX + classId, JSON.stringify(parsed));
         }
       }
@@ -23358,38 +23616,16 @@ function submitRenameClassProfile() {
 }
 
 async function deleteClassProfile(classId, className) {
-  const confirmMsg = 'क्या आप सचमुच "' + className + '" और इसका पूरा डेटा हटाना चाहते हैं?\nयह क्रिया पूर्ववत नहीं की जा सकती!';
-  showConfirm(confirmMsg, async function() {
-    let reg = getClassRegistry();
-    if (reg.length <= 1) {
-      showAlert('⚠️ कम से कम एक कक्षा रहना आवश्यक है!', 'warning');
-      return;
-    }
-    
-    const isActive = (classId === getActiveClassId());
-    
-    if (isActive) {
-      const nextCls = reg.find(c => c.id !== classId);
-      if (nextCls) {
-        await switchActiveClass(nextCls.id);
-        reg = getClassRegistry();
-      }
-    }
-    
-    try {
-      localStorage.removeItem(CLASS_DATA_PREFIX + classId);
-    } catch(e) {}
-    
-    reg = reg.filter(c => c.id !== classId);
-    saveClassRegistry(reg);
-    updateClassSwitcherUI();
-    if (typeof showToast === 'function') {
-      showToast('🗑️ ' + className + ' हटा दी गई', 'info');
-    }
-  });
+  // Direct hard delete disabled for safety: delegate to protected Archive & Trash
+  if (typeof archiveClassProfileProtected === 'function') {
+    await archiveClassProfileProtected(classId, className);
+  } else if (typeof showAlert === 'function') {
+    showAlert('⚠️ कक्षाओं को सुरक्षित रखने हेतु सीधा डिलीट बंद किया गया है। Settings → सुरक्षा में जाकर Archive करें।', 'warning');
+  }
 }
 
 function createFreshClassDB(className) {
+  const parsedCls = parseClassAndSection(className);
   const newDB = {
     inkColor: '#111111',
     activeTab: 'master_roster',
@@ -23400,8 +23636,8 @@ function createFreshClassDB(className) {
       sessYear1: '26',
       sessYear2: '27',
       schoolName: (DB.classSettings && DB.classSettings.schoolName) ? DB.classSettings.schoolName : '',
-      classOnly: '',
-      sectionOnly: '',
+      classOnly: parsedCls.classOnly || '',
+      sectionOnly: parsedCls.sectionOnly || '',
       classSec: className,
       hosName: (DB.classSettings && DB.classSettings.hosName) ? DB.classSettings.hosName : '',
       mentorName: (DB.classSettings && DB.classSettings.mentorName) ? DB.classSettings.mentorName : '',
@@ -23436,6 +23672,7 @@ function createFreshClassDB(className) {
   if (newDB.students.length > 0) {
     newDB.activeStudentId = newDB.students[0].id;
   }
+  applyClassIdentityToDB(newDB, className, false);
   return newDB;
 }
 
@@ -23446,12 +23683,15 @@ async function switchActiveClass(classId) {
     return;
   }
   
-  // 1. Immediately save current active class
+  // 1. Immediately save current active class & auto-lock it when switching away
   try {
     saveDBDirect(true);
     localStorage.setItem(CLASS_DATA_PREFIX + currentId, JSON.stringify(DB));
   } catch(e) {
     console.error('Error saving current class before switch:', e);
+  }
+  if (typeof _unlockedClassSessions === 'object' && _unlockedClassSessions) {
+    delete _unlockedClassSessions[currentId];
   }
   
   // 2. Load target class (Primary: IndexedDB, Secondary: LocalStorage)
@@ -23470,11 +23710,14 @@ async function switchActiveClass(classId) {
     }
   }
   
+  const reg = getClassRegistry();
+  const meta = reg.find(c => c.id === classId);
+  const clsName = meta ? meta.name : 'कक्षा';
+
   if (!targetData) {
-    const reg = getClassRegistry();
-    const meta = reg.find(c => c.id === classId);
-    const className = meta ? meta.name : 'नई कक्षा';
-    targetData = createFreshClassDB(className);
+    targetData = createFreshClassDB(clsName);
+  } else {
+    applyClassIdentityToDB(targetData, clsName, true);
   }
   
   // 3. Switch active pointer and DB
@@ -23492,13 +23735,23 @@ async function switchActiveClass(classId) {
     DB.activeStudentId = DB.students[0].id;
   }
   renderAllViews();
+  try { renderAttendanceRegister(); } catch(e){}
   try { syncAllFlnAssessmentData(); } catch(e){}
   updateClassSwitcherUI();
   closeClassSwitcherDropdown();
+  try {
+    if (typeof enforceActiveClassLockState === 'function') enforceActiveClassLockState();
+    if (typeof getClassBlockReason === 'function') {
+      const blk = getClassBlockReason(classId);
+      if (blk.blocked) {
+        if (typeof showToast === 'function') {
+          showToast('👁️ ' + clsName + ' (केवल देखने का मोड — बदलाव करने पर PIN/पासवर्ड माँगा जाएगा)', 'info');
+        }
+        return;
+      }
+    }
+  } catch(e){}
   
-  const reg = getClassRegistry();
-  const meta = reg.find(c => c.id === classId);
-  const clsName = meta ? meta.name : 'कक्षा';
   if (typeof showToast === 'function') {
     showToast('✓ ' + clsName + ' लोड हुई', 'success');
   }
@@ -23863,13 +24116,1489 @@ function connectGoogleDrive() {
       <p style="font-size:11.5px; color:#475569; margin:0 0 10px 0; font-weight:600;">
         कक्षा व सेक्शन दर्ज करें (उदा. <strong>कक्षा 5-B</strong> या <strong>Class 4-A</strong>):
       </p>
-      <input type="text" id="newClassNameInput" placeholder="उदा. कक्षा 5-B" style="width:100%; height:36px; padding:6px 10px; border:1.5px solid #cbd5e1; border-radius:6px; font-size:13px; font-weight:700; margin-bottom:14px; box-sizing:border-box; outline:none;" onkeydown="if(event.key==='Enter') confirmAddNewClass()">
+      <input type="text" id="newClassNameInput" placeholder="उदा. कक्षा 5-B" style="width:100%; height:36px; padding:6px 10px; border:1.5px solid #cbd5e1; border-radius:6px; font-size:13px; font-weight:700; margin-bottom:8px; box-sizing:border-box; outline:none;" onkeydown="if(event.key==='Enter') confirmAddNewClass()">
+      <input type="password" inputmode="numeric" maxlength="6" id="newClassPinOptionalInput" placeholder="🔒 वैकल्पिक 4–6 अंकों का PIN (खाली छोड़ सकते हैं)" style="width:100%; height:34px; padding:6px 10px; border:1.5px solid #cbd5e1; border-radius:6px; font-size:12px; font-weight:700; margin-bottom:14px; box-sizing:border-box; outline:none;" onkeydown="if(event.key==='Enter') confirmAddNewClass()">
       <div style="display:flex; justify-content:flex-end; gap:8px;">
         <button type="button" onclick="closeNewClassModal()" style="padding:6px 12px; border:1px solid #cbd5e1; background:#f8fafc; border-radius:6px; font-size:11.5px; font-weight:700; cursor:pointer;">Cancel</button>
         <button type="button" onclick="confirmAddNewClass()" style="padding:6px 14px; border:none; background:#0284c7; color:#ffffff; border-radius:6px; font-size:11.5px; font-weight:800; cursor:pointer; box-shadow:0 2px 6px rgba(2,132,199,0.3);">जोड़ें ✓</button>
       </div>
     </div>
   </div>
+
+  <!-- ================= 🔒 WORKSPACE CLASS PIN SHIELD ================= -->
+  <div id="classLockShield" class="no-print" style="display:none; position:fixed; top:112px; left:0; right:0; bottom:0; z-index:9990; background:rgba(15,23,42,0.92); backdrop-filter:blur(8px); align-items:center; justify-content:center; padding:16px;">
+    <div style="background:#ffffff; border-radius:12px; padding:22px; width:min(380px, 94vw); text-align:center; box-shadow:0 20px 45px rgba(0,0,0,0.4); border:2px solid #0284c7; font-family:'Mukta','Segoe UI',Arial,sans-serif;">
+      <div style="font-size:38px; margin-bottom:6px;">🔒</div>
+      <div style="font-size:17px; font-weight:900; color:#0f172a; margin-bottom:4px;">कक्षा सुरक्षित (PIN लॉक सक्रिय)</div>
+      <div id="shieldLockedClassLabel" style="font-size:13.5px; font-weight:800; color:#0284c7; margin-bottom:10px;">-</div>
+      <p style="font-size:12px; color:#475569; margin:0 0 14px 0; line-height:1.5;">
+        अन्य शिक्षकों या छात्रों से डेटा सुरक्षित रखने हेतु यह कक्षा लॉक है। खोलने के लिए कक्षा का PIN दर्ज करें या ऊपर से अपनी दूसरी कक्षा चुनें।
+      </p>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <button type="button" id="shieldBtnUnlockPin" onclick="promptUnlockClassPin()" style="padding:10px 14px; background:#0284c7; color:#ffffff; border:none; border-radius:8px; font-size:13.5px; font-weight:800; cursor:pointer;">🔓 PIN डालकर कक्षा खोलें</button>
+        <button type="button" id="shieldBtnOwnerLogin" onclick="openFirebaseAuthModal()" style="display:none; padding:10px 14px; background:#15803d; color:#ffffff; border:none; border-radius:8px; font-size:13.5px; font-weight:800; cursor:pointer;">🔥 मालिक Gmail से लॉगिन करें</button>
+        <button type="button" id="shieldBtnForgotPin" onclick="openForgotClassPinView()" style="padding:8px 12px; background:#fef3c7; color:#92400e; border:1px solid #f59e0b; border-radius:8px; font-size:12px; font-weight:800; cursor:pointer;">🔑 PIN भूल गए? (Reset करें)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 🗑️ TRASH & ⏱️ TIME-MACHINE RESTORE MODAL ================= -->
+  <div class="modal-backdrop" id="restoreHubModal" style="display:none; z-index:999998; background:rgba(15,23,42,0.7); backdrop-filter:blur(3px); align-items:center; justify-content:center;" onclick="if(event.target===this) closeRestoreHubModal()">
+    <div style="background:#ffffff; border-radius:12px; width:min(620px, 95vw); max-height:88vh; display:flex; flex-direction:column; overflow:hidden; box-shadow:0 24px 50px rgba(0,0,0,0.35); border:1.5px solid #0284c7; font-family:'Mukta','Segoe UI',Arial,sans-serif;">
+      <div style="background:#1e3a8a; color:#ffffff; padding:12px 16px; display:flex; align-items:center; justify-content:space-between;">
+        <span style="font-weight:800; font-size:15px;">🗑️ Trash Bin व ⏱️ Time-Machine Restore</span>
+        <button type="button" onclick="closeRestoreHubModal()" style="background:transparent; border:none; color:#ffffff; font-size:16px; font-weight:800; cursor:pointer;">✕</button>
+      </div>
+      <div style="display:flex; gap:6px; padding:8px 12px; background:#f1f5f9; border-bottom:1.5px solid #cbd5e1; overflow-x:auto;">
+        <button type="button" id="btnRestoreTab_trash" onclick="switchRestoreHubTab('trash')" style="padding:6px 12px; border:none; border-radius:6px; font-size:12px; font-weight:800; cursor:pointer; background:#ffffff; color:#0284c7;">🗑️ हटाए गए आइटम (Trash)</button>
+        <button type="button" id="btnRestoreTab_snapshots" onclick="switchRestoreHubTab('snapshots')" style="padding:6px 12px; border:none; border-radius:6px; font-size:12px; font-weight:800; cursor:pointer; background:transparent; color:#475569;">⏱️ Time-Machine स्नैपशॉट</button>
+        <button type="button" onclick="createManualTimeMachineSnapshot()" style="margin-left:auto; padding:6px 12px; border:none; border-radius:6px; font-size:11.5px; font-weight:800; cursor:pointer; background:#15803d; color:#ffffff; white-space:nowrap;">📸 अभी Snapshot सेव करें</button>
+      </div>
+      <div id="restoreHubBody" style="padding:14px; overflow-y:auto; flex:1; font-size:12.5px;"></div>
+    </div>
+  </div>
+
+  <!-- ================= 🔐 SET CLASS PIN & RECOVERY MODAL ================= -->
+  <div class="modal-backdrop" id="setClassPinModal" style="display:none; z-index:999998; background:rgba(15,23,42,0.7); backdrop-filter:blur(3px); align-items:center; justify-content:center;" onclick="if(event.target===this) closeSetClassPinModal()">
+    <div style="background:#ffffff; border-radius:12px; padding:18px; width:min(410px, 94vw); max-height:90vh; overflow-y:auto; box-shadow:0 24px 50px rgba(0,0,0,0.35); border:1.5px solid #0284c7; font-family:'Mukta','Segoe UI',Arial,sans-serif;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <div style="font-size:15px; font-weight:900; color:#0f172a;">🔑 कक्षा PIN व रिकवरी सेटअप</div>
+        <button type="button" onclick="closeSetClassPinModal()" style="background:transparent; border:none; font-size:16px; cursor:pointer;">✕</button>
+      </div>
+      <div id="setPinTargetClassLabel" style="font-size:12.5px; font-weight:800; color:#0284c7; margin-bottom:10px;"></div>
+      <label style="display:block; font-size:11.5px; font-weight:800; color:#334155; margin-bottom:4px;">शिक्षक का नाम (Owner Teacher)</label>
+      <input type="text" id="pinOwnerNameInput" placeholder="जैसे: श्री शर्मा जी" style="width:100%; padding:7px 10px; border:1.5px solid #cbd5e1; border-radius:6px; margin-bottom:10px; box-sizing:border-box; font-size:13px;">
+      <label style="display:block; font-size:11.5px; font-weight:800; color:#334155; margin-bottom:4px;">नया 4–6 अंकों का कक्षा PIN दर्ज करें</label>
+      <input type="password" inputmode="numeric" maxlength="6" id="newClassPinInput" placeholder="उदा. 1234" style="width:100%; padding:7px 10px; border:1.5px solid #cbd5e1; border-radius:6px; margin-bottom:10px; box-sizing:border-box; font-size:14px; font-weight:800; letter-spacing:3px;">
+      <label style="display:block; font-size:11.5px; font-weight:800; color:#334155; margin-bottom:4px;">सुरक्षा सवाल (PIN भूलने पर रीसेट के लिए)</label>
+      <input type="text" id="pinSecurityQInput" value="मेरा गुप्त कोड / मोबाइल के अंतिम 4 अंक?" style="width:100%; padding:7px 10px; border:1.5px solid #cbd5e1; border-radius:6px; margin-bottom:8px; box-sizing:border-box; font-size:12px;">
+      <input type="text" id="pinSecurityAInput" placeholder="गुप्त उत्तर लिखें (जैसे: 9876 या दिल्ली)" style="width:100%; padding:7px 10px; border:1.5px solid #cbd5e1; border-radius:6px; margin-bottom:10px; box-sizing:border-box; font-size:12.5px;">
+      <div id="pinRecoveryCodeBox" style="background:#f0fdf4; border:1.5px dashed #22c55e; border-radius:8px; padding:10px; margin-bottom:12px;">
+        <div style="font-size:11px; font-weight:800; color:#166534;">🛡️ आपका निजी Recovery Code (PIN भूलने पर काम आएगा):</div>
+        <div id="generatedRecoveryCodeText" style="font-size:16px; font-weight:900; color:#15803d; letter-spacing:1.5px; margin:4px 0;">MCD-0000-0000</div>
+        <button type="button" onclick="saveRecoveryCodeToWhatsApp()" style="padding:5px 10px; background:#16a34a; color:#ffffff; border:none; border-radius:6px; font-size:11.5px; font-weight:800; cursor:pointer;">📲 अपने WhatsApp में सेव करें</button>
+      </div>
+      <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+        <button type="button" id="btnRemoveClassPin" onclick="removeCurrentClassPin()" style="padding:7px 10px; background:#fee2e2; color:#dc2626; border:1px solid #fca5a5; border-radius:6px; font-size:11.5px; font-weight:800; cursor:pointer; display:none;">🔓 PIN हटाएँ</button>
+        <div style="display:flex; gap:8px; margin-left:auto;">
+          <button type="button" onclick="closeSetClassPinModal()" style="padding:7px 12px; background:#f1f5f9; border:none; border-radius:6px; font-size:12px; font-weight:700; cursor:pointer;">रद्द करें</button>
+          <button type="button" onclick="saveCurrentClassPinSetup()" style="padding:7px 14px; background:#0284c7; color:#ffffff; border:none; border-radius:6px; font-size:12px; font-weight:800; cursor:pointer;">🔒 PIN सुरक्षित करें</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 🔓 UNLOCK / FORGOT CLASS PIN MODAL ================= -->
+  <div class="modal-backdrop" id="classPinUnlockModal" style="display:none; z-index:999999; background:rgba(15,23,42,0.75); backdrop-filter:blur(4px); align-items:center; justify-content:center;" onclick="if(event.target===this) closeClassPinUnlockModal()">
+    <div style="background:#ffffff; border-radius:12px; padding:18px; width:min(380px, 94vw); box-shadow:0 24px 50px rgba(0,0,0,0.4); border:1.5px solid #0284c7; font-family:'Mukta','Segoe UI',Arial,sans-serif;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <div id="unlockPinModalTitle" style="font-size:15px; font-weight:900; color:#0f172a;">🔓 कक्षा अनलॉक करें</div>
+        <button type="button" onclick="closeClassPinUnlockModal()" style="background:transparent; border:none; font-size:16px; cursor:pointer;">✕</button>
+      </div>
+      <div id="unlockPinClassLabel" style="font-size:12.5px; font-weight:800; color:#0284c7; margin-bottom:10px;"></div>
+
+      <div id="unlockPinEntryPane">
+        <input type="password" inputmode="numeric" maxlength="6" id="unlockClassPinInput" placeholder="4–6 अंकों का PIN दर्ज करें" style="width:100%; padding:9px 12px; border:1.5px solid #cbd5e1; border-radius:7px; font-size:15px; font-weight:800; letter-spacing:3px; box-sizing:border-box; margin-bottom:8px;" onkeydown="if(event.key==='Enter') submitUnlockClassPin()">
+        <div id="unlockPinErrorMsg" style="display:none; color:#dc2626; font-size:11.5px; font-weight:800; margin-bottom:8px;"></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:8px;">
+          <button type="button" onclick="openForgotClassPinView()" style="background:transparent; border:none; color:#b45309; font-size:11.5px; font-weight:800; cursor:pointer; text-decoration:underline; padding:0;">🔑 PIN भूल गए?</button>
+          <button type="button" onclick="submitUnlockClassPin()" style="padding:8px 16px; background:#0284c7; color:#ffffff; border:none; border-radius:7px; font-size:13px; font-weight:800; cursor:pointer;">अनलॉक करें ✓</button>
+        </div>
+      </div>
+
+      <div id="forgotClassPinPane" style="display:none;">
+        <div style="font-size:12px; color:#475569; margin-bottom:8px;">नीचे से कोई भी एक सत्यापन विकल्प चुनें और नया PIN सेट करें:</div>
+        <select id="forgotPinMethodSelect" onchange="updateForgotPinMethodUI()" style="width:100%; padding:7px 10px; border:1.5px solid #cbd5e1; border-radius:6px; font-size:12px; font-weight:700; margin-bottom:8px; box-sizing:border-box;">
+          <option value="recovery">📲 WhatsApp-सेव Recovery Code से</option>
+          <option value="security">❓ सुरक्षा सवाल (Security Answer) से</option>
+          <option value="admin">👑 स्कूल Admin Master PIN से</option>
+        </select>
+        <div id="forgotPinQuestionHint" style="display:none; font-size:11.5px; font-weight:800; color:#0369a1; margin-bottom:6px;"></div>
+        <input type="text" id="forgotPinVerifyInput" placeholder="Recovery Code (जैसे MCD-1234-5678)" style="width:100%; padding:7px 10px; border:1.5px solid #cbd5e1; border-radius:6px; font-size:12.5px; font-weight:700; box-sizing:border-box; margin-bottom:8px;">
+        <input type="password" inputmode="numeric" maxlength="6" id="forgotPinNewPinInput" placeholder="नया 4–6 अंकों का PIN लिखें" style="width:100%; padding:7px 10px; border:1.5px solid #cbd5e1; border-radius:6px; font-size:13px; font-weight:800; box-sizing:border-box; margin-bottom:8px;">
+        <div id="forgotPinErrorMsg" style="display:none; color:#dc2626; font-size:11.5px; font-weight:800; margin-bottom:8px;"></div>
+        <div style="display:flex; justify-content:space-between; gap:8px;">
+          <button type="button" onclick="backToPinEntryView()" style="padding:7px 12px; background:#f1f5f9; border:none; border-radius:6px; font-size:12px; font-weight:700; cursor:pointer;">← वापस</button>
+          <button type="button" onclick="submitResetForgottenPin()" style="padding:7px 14px; background:#15803d; color:#ffffff; border:none; border-radius:6px; font-size:12px; font-weight:800; cursor:pointer;">नया PIN सेव करें ✓</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 👑 ADMIN MASTER PIN & PROTECTED ARCHIVE MODALS ================= -->
+  <div class="modal-backdrop" id="adminPinSetupModal" style="display:none; z-index:999998; background:rgba(15,23,42,0.7); align-items:center; justify-content:center;" onclick="if(event.target===this) closeAdminPinSetupModal()">
+    <div style="background:#ffffff; border-radius:12px; padding:18px; width:min(360px, 94vw); border:1.5px solid #ca8a04; font-family:'Mukta','Segoe UI',Arial,sans-serif;">
+      <div style="font-size:15px; font-weight:900; color:#854d0e; margin-bottom:8px;">👑 स्कूल Admin Master PIN</div>
+      <p style="font-size:11.5px; color:#475569; margin:0 0 10px 0;">यह Master PIN केवल मुख्य शिक्षक/प्रधानाध्यापक के पास रखें। इससे कोई भी भूला हुआ क्लास PIN रीसेट व सुरक्षित Archive किया जा सकेगा।</p>
+      <input type="password" inputmode="numeric" maxlength="8" id="existingAdminPinVerifyInput" placeholder="मौजूदा Master PIN (यदि पहले से सेट है)" style="display:none; width:100%; padding:7px 10px; border:1.5px solid #cbd5e1; border-radius:6px; margin-bottom:8px; box-sizing:border-box;">
+      <input type="password" inputmode="numeric" maxlength="8" id="newAdminPinInput" placeholder="नया Master PIN (4–8 अंक)" style="width:100%; padding:7px 10px; border:1.5px solid #cbd5e1; border-radius:6px; margin-bottom:12px; box-sizing:border-box; font-weight:800; letter-spacing:2px;">
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button type="button" onclick="closeAdminPinSetupModal()" style="padding:7px 12px; background:#f1f5f9; border:none; border-radius:6px; font-size:12px; font-weight:700; cursor:pointer;">रद्द करें</button>
+        <button type="button" onclick="saveAdminMasterPin()" style="padding:7px 14px; background:#ca8a04; color:#ffffff; border:none; border-radius:6px; font-size:12px; font-weight:800; cursor:pointer;">Master PIN सेव करें</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="protectedArchiveModal" style="display:none; z-index:999998; background:rgba(15,23,42,0.7); align-items:center; justify-content:center;" onclick="if(event.target===this) closeProtectedArchiveModal()">
+    <div style="background:#ffffff; border-radius:12px; padding:18px; width:min(460px, 95vw); max-height:86vh; overflow-y:auto; border:1.5px solid #f59e0b; font-family:'Mukta','Segoe UI',Arial,sans-serif;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <div style="font-size:15px; font-weight:900; color:#92400e;">📦 सुरक्षित कक्षा Archive / Restore</div>
+        <button type="button" onclick="closeProtectedArchiveModal()" style="background:transparent; border:none; font-size:16px; cursor:pointer;">✕</button>
+      </div>
+      <div style="font-size:11.5px; color:#475569; margin-bottom:10px;">
+        सीधा Delete बटन सुरक्षा के लिए हटा दिया गया है। यहाँ से कोई कक्षा Archive करने पर वह स्थायी रूप से नष्ट नहीं होगी — Trash/Archive से हमेशा वापस लाई जा सकेगी।
+      </div>
+      <div id="protectedArchiveListBody"></div>
+    </div>
+  </div>
+
+  <!-- ================= 🔥 FIREBASE CLOUD LOGIN & SETUP MODALS ================= -->
+  <div class="modal-backdrop" id="firebaseAuthModal" style="display:none; z-index:999998; background:rgba(15,23,42,0.72); backdrop-filter:blur(3px); align-items:center; justify-content:center;" onclick="if(event.target===this) closeFirebaseAuthModal()">
+    <div style="background:#ffffff; border-radius:12px; padding:18px; width:min(410px, 95vw); max-height:90vh; overflow-y:auto; box-shadow:0 24px 50px rgba(0,0,0,0.4); border:1.5px solid #15803d; font-family:'Mukta','Segoe UI',Arial,sans-serif;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <div style="font-size:15px; font-weight:900; color:#15803d;">🔥 शिक्षक क्लाउड लॉगिन (Personal Gmail)</div>
+        <button type="button" onclick="closeFirebaseAuthModal()" style="background:transparent; border:none; font-size:16px; cursor:pointer;">✕</button>
+      </div>
+      <div id="fbAuthConfigMissingBanner" style="display:none; background:#fefce8; border:1.5px solid #facc15; border-radius:8px; padding:10px; margin-bottom:10px; font-size:12px; color:#713f12;">
+        ⚠️ अभी Firebase Config सेट नहीं है। कृपया पहले मुफ्त Firebase प्रोजेक्ट की Config जोड़ें।
+        <div style="margin-top:6px;">
+          <button type="button" onclick="closeFirebaseAuthModal(); openFirebaseSetupModal();" style="padding:5px 10px; background:#ca8a04; color:#fff; border:none; border-radius:5px; font-size:11.5px; font-weight:800; cursor:pointer;">⚙️ Firebase Config जोड़ें</button>
+        </div>
+      </div>
+
+      <div id="fbSignedOutPane">
+        <div style="display:flex; gap:6px; margin-bottom:10px; background:#f1f5f9; padding:4px; border-radius:7px;">
+          <button type="button" id="btnFbModeLogin" onclick="setFirebaseAuthMode('login')" style="flex:1; padding:6px; border:none; border-radius:5px; font-size:12px; font-weight:800; cursor:pointer; background:#ffffff; color:#15803d;">लॉगिन करें</button>
+          <button type="button" id="btnFbModeSignup" onclick="setFirebaseAuthMode('signup')" style="flex:1; padding:6px; border:none; border-radius:5px; font-size:12px; font-weight:800; cursor:pointer; background:transparent; color:#475569;">नया अकाउंट बनाएँ</button>
+        </div>
+        <div id="fbSignupNameWrap" style="display:none; margin-bottom:8px;">
+          <label style="display:block; font-size:11.5px; font-weight:800; color:#334155; margin-bottom:3px;">शिक्षक का नाम</label>
+          <input type="text" id="fbTeacherNameInput" placeholder="जैसे: श्री शर्मा जी" style="width:100%; padding:7px 10px; border:1.5px solid #cbd5e1; border-radius:6px; box-sizing:border-box; font-size:13px;">
+        </div>
+        <label style="display:block; font-size:11.5px; font-weight:800; color:#334155; margin-bottom:3px;">अपनी निजी Gmail (Personal Email)</label>
+        <input type="email" id="fbEmailInput" placeholder="teacher@gmail.com" style="width:100%; padding:7px 10px; border:1.5px solid #cbd5e1; border-radius:6px; margin-bottom:8px; box-sizing:border-box; font-size:13px;">
+        <label style="display:block; font-size:11.5px; font-weight:800; color:#334155; margin-bottom:3px;">पासवर्ड (कम से कम 6 अक्षर)</label>
+        <input type="password" id="fbPasswordInput" placeholder="••••••••" style="width:100%; padding:7px 10px; border:1.5px solid #cbd5e1; border-radius:6px; margin-bottom:8px; box-sizing:border-box; font-size:13px;" onkeydown="if(event.key==='Enter') submitFirebaseAuthForm()">
+        <div id="fbAuthMsgBox" style="display:none; font-size:11.5px; font-weight:700; padding:7px 10px; border-radius:6px; margin-bottom:8px;"></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <button type="button" onclick="sendFirebaseForgotPassword()" style="background:transparent; border:none; color:#0284c7; font-size:11.5px; font-weight:800; cursor:pointer; text-decoration:underline; padding:0;">🔑 पासवर्ड भूल गए? (Gmail Reset)</button>
+          <button type="button" id="btnFbAuthSubmit" onclick="submitFirebaseAuthForm()" style="padding:8px 16px; background:#15803d; color:#ffffff; border:none; border-radius:7px; font-size:13px; font-weight:800; cursor:pointer;">लॉगिन करें ✓</button>
+        </div>
+      </div>
+
+      <div id="fbSignedInPane" style="display:none;">
+        <div style="background:#f0fdf4; border:1.5px solid #86efac; border-radius:8px; padding:10px; margin-bottom:10px;">
+          <div style="font-size:12px; font-weight:800; color:#15803d;">✅ लॉगिन सक्रिय है:</div>
+          <div id="fbCurrentUserEmail" style="font-size:13px; font-weight:900; color:#0f172a; margin-top:2px;">-</div>
+          <div id="fbCloudSyncInfo" style="font-size:11px; color:#475569; margin-top:4px;">क्लाउड से केवल आपकी अपनी कक्षाएँ दिखेंगी व सुरक्षित रहेंगी।</div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+          <button type="button" onclick="syncActiveClassToFirebaseNow()" style="flex:1; padding:7px 10px; background:#0284c7; color:#ffffff; border:none; border-radius:6px; font-size:12px; font-weight:800; cursor:pointer;">☁️ अभी क्लाउड पर सेव करें</button>
+          <button type="button" onclick="loadMyClassesFromFirebase()" style="flex:1; padding:7px 10px; background:#7c3aed; color:#ffffff; border:none; border-radius:6px; font-size:12px; font-weight:800; cursor:pointer;">📥 मेरी कक्षाएँ लोड करें</button>
+        </div>
+        <button type="button" onclick="firebaseLogout()" style="width:100%; padding:8px; background:#fee2e2; color:#dc2626; border:1px solid #fca5a5; border-radius:7px; font-size:12.5px; font-weight:800; cursor:pointer;">🚪 लॉगआउट करें (साझा कंप्यूटर से बाहर निकलें)</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="firebaseSetupModal" style="display:none; z-index:999999; background:rgba(15,23,42,0.72); align-items:center; justify-content:center;" onclick="if(event.target===this) closeFirebaseSetupModal()">
+    <div style="background:#ffffff; border-radius:12px; padding:18px; width:min(540px, 95vw); max-height:90vh; overflow-y:auto; border:1.5px solid #15803d; font-family:'Mukta','Segoe UI',Arial,sans-serif;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <div style="font-size:15px; font-weight:900; color:#15803d;">⚙️ Firebase क्लाउड सेटअप गाइड (मुफ्त)</div>
+        <button type="button" onclick="closeFirebaseSetupModal()" style="background:transparent; border:none; font-size:16px; cursor:pointer;">✕</button>
+      </div>
+      <ol style="margin:0 0 10px 0; padding-left:18px; font-size:11.5px; color:#334155; line-height:1.6;">
+        <li><strong>console.firebase.google.com</strong> पर जाकर अपने Google अकाउंट से <strong>Create Project</strong> (Free Spark Plan) चुनें।</li>
+        <li><strong>Authentication → Sign-in method</strong> में जाकर <strong>Email/Password</strong> चालू (Enable) करें।</li>
+        <li><strong>Firestore Database → Create database</strong> बनाएँ और <strong>Rules</strong> में नीचे दिया सुरक्षित नियम पेस्ट करें।</li>
+        <li><strong>Project Settings (⚙️) → Your apps → Web (&lt;/&gt;)</strong> में जाकर मिला हुआ <code>firebaseConfig</code> नीचे पेस्ट करके <strong>Save</strong> दबाएँ।</li>
+      </ol>
+      <div style="margin-bottom:8px;">
+        <button type="button" onclick="copyRecommendedFirestoreRules()" style="padding:5px 10px; background:#0f172a; color:#fff; border:none; border-radius:5px; font-size:11px; font-weight:800; cursor:pointer;">📋 Firestore Security Rules कॉपी करें</button>
+      </div>
+      <textarea id="firebaseConfigTextarea" rows="6" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}' style="width:100%; padding:8px; border:1.5px solid #cbd5e1; border-radius:6px; font-family:monospace; font-size:11px; box-sizing:border-box; margin-bottom:10px;"></textarea>
+      <div style="display:flex; justify-content:space-between; gap:8px;">
+        <button type="button" onclick="clearFirebaseConfig()" style="padding:7px 10px; background:#f1f5f9; color:#dc2626; border:1px solid #fca5a5; border-radius:6px; font-size:11.5px; font-weight:700; cursor:pointer;">हटाएँ</button>
+        <button type="button" onclick="saveFirebaseConfigFromUI()" style="padding:7px 14px; background:#15803d; color:#ffffff; border:none; border-radius:6px; font-size:12px; font-weight:800; cursor:pointer;">Config सेव व कनेक्ट करें ✓</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+/* ================= 🗑️ TRASH BIN & ⏱️ TIME-MACHINE ENGINE ================= */
+const TM_SNAPSHOT_PREFIX = 'mcd_tm_snapshots_';
+const ARCHIVED_CLASSES_KEY = 'mcd_archived_classes';
+let _lastTmAutoTs = 0;
+
+function _escHtml(str) {
+  return String(str == null ? '' : str)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+function moveToTrash(type, label, dataObj) {
+  if (!DB) return;
+  if (!Array.isArray(DB.trash)) DB.trash = [];
+  let cloned = dataObj;
+  try { cloned = JSON.parse(JSON.stringify(dataObj)); } catch(e){}
+  DB.trash.unshift({
+    id: 'tr_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+    type: type,
+    label: label || type,
+    deletedAt: new Date().toISOString(),
+    data: cloned
+  });
+  if (DB.trash.length > 50) DB.trash = DB.trash.slice(0, 50);
+}
+
+function _captureStudentForTrash(idx, label) {
+  if (!DB || !Array.isArray(DB.students) || !DB.students[idx]) return;
+  const st = DB.students[idx];
+  const attSlice = {};
+  if (DB.attendance && typeof DB.attendance === 'object') {
+    const prefix = 's_' + idx + '_';
+    Object.keys(DB.attendance).forEach(mKey => {
+      const mAtt = DB.attendance[mKey];
+      if (!mAtt || typeof mAtt !== 'object') return;
+      Object.keys(mAtt).forEach(k => {
+        if (k.startsWith(prefix)) {
+          if (!attSlice[mKey]) attSlice[mKey] = {};
+          attSlice[mKey][k.slice(prefix.length)] = mAtt[k];
+        }
+      });
+    });
+  }
+  const flnSlice = {};
+  if (DB.flnSheetScores && typeof DB.flnSheetScores === 'object') {
+    const prefix = 's_' + idx + '_';
+    Object.keys(DB.flnSheetScores).forEach(k => {
+      if (k.startsWith(prefix)) flnSlice[k.slice(prefix.length)] = DB.flnSheetScores[k];
+    });
+  }
+  const resSlice = [];
+  if (DB.resultScores && typeof DB.resultScores === 'object') {
+    const marker = '_s_' + idx + '_';
+    Object.keys(DB.resultScores).forEach(k => {
+      const pos = k.indexOf(marker);
+      if (pos !== -1 && k.startsWith('res_')) {
+        resSlice.push({ exam: k.slice(4, pos), sub: k.slice(pos + marker.length), val: DB.resultScores[k] });
+      }
+    });
+  }
+  moveToTrash('student', label || st.studentName || ('Roll ' + (st.rollNo || (idx + 1))), {
+    student: st, attendance: attSlice, flnScores: flnSlice, resultScores: resSlice
+  });
+}
+
+function _restoreArrayItem(arrKey, item, renderFnName) {
+  if (!item) return false;
+  if (!Array.isArray(DB[arrKey])) DB[arrKey] = [];
+  if (!DB[arrKey].some(x => x && x.id === item.id)) DB[arrKey].push(item);
+  if (typeof window[renderFnName] === 'function') window[renderFnName]();
+  return true;
+}
+
+function _restoreSubjectGroup(subArrKey, itemArrKey, payload, renderFnName) {
+  if (!payload || !payload.subject) return false;
+  if (!Array.isArray(DB[subArrKey])) DB[subArrKey] = [];
+  if (!Array.isArray(DB[itemArrKey])) DB[itemArrKey] = [];
+  if (!DB[subArrKey].some(s => s && s.id === payload.subject.id)) DB[subArrKey].push(payload.subject);
+  (payload.items || []).forEach(it => {
+    if (it && !DB[itemArrKey].some(x => x && x.id === it.id)) DB[itemArrKey].push(it);
+  });
+  if (typeof window[renderFnName] === 'function') window[renderFnName]();
+  return true;
+}
+
+function restoreTrashItem(trashId) {
+  if (!DB || !Array.isArray(DB.trash)) return;
+  const idx = DB.trash.findIndex(t => t && t.id === trashId);
+  if (idx === -1) return;
+  const entry = DB.trash[idx];
+  let ok = false;
+
+  if (entry.type === 'student' && entry.data && entry.data.student) {
+    if (!Array.isArray(DB.students)) DB.students = [];
+    const newIdx = DB.students.length;
+    DB.students.push(JSON.parse(JSON.stringify(entry.data.student)));
+    if (entry.data.attendance) {
+      if (!DB.attendance) DB.attendance = {};
+      Object.keys(entry.data.attendance).forEach(mKey => {
+        if (!DB.attendance[mKey]) DB.attendance[mKey] = {};
+        Object.keys(entry.data.attendance[mKey]).forEach(suffix => {
+          DB.attendance[mKey]['s_' + newIdx + '_' + suffix] = entry.data.attendance[mKey][suffix];
+        });
+      });
+    }
+    if (entry.data.flnScores) {
+      if (!DB.flnSheetScores) DB.flnSheetScores = {};
+      Object.keys(entry.data.flnScores).forEach(suffix => {
+        DB.flnSheetScores['s_' + newIdx + '_' + suffix] = entry.data.flnScores[suffix];
+      });
+    }
+    if (Array.isArray(entry.data.resultScores)) {
+      if (!DB.resultScores) DB.resultScores = {};
+      entry.data.resultScores.forEach(r => {
+        DB.resultScores['res_' + r.exam + '_s_' + newIdx + '_' + r.sub] = r.val;
+      });
+    }
+    try { recalcActiveRollNumbers(); } catch(e){}
+    try { renderMasterRosterTable(); } catch(e){}
+    try { renderAllViews(); } catch(e){}
+    ok = true;
+  } else if (entry.type === 'planner') {
+    ok = _restoreArrayItem('planners', entry.data, 'renderPlannerGrid');
+  } else if (entry.type === 'diary') {
+    ok = _restoreArrayItem('diaries', entry.data, 'renderDiaryGrid');
+  } else if (entry.type === 'flnTool') {
+    ok = _restoreArrayItem('flnTools', entry.data, 'renderFlnToolsGrid');
+  } else if (entry.type === 'module') {
+    ok = _restoreArrayItem('modules', entry.data, 'renderModulesGrid');
+  } else if (entry.type === 'worksheet') {
+    ok = _restoreArrayItem('worksheets', entry.data, 'renderWorksheetsGrid');
+  } else if (entry.type === 'unitTest') {
+    ok = _restoreArrayItem('unitTests', entry.data, 'renderUnitGrid');
+  } else if (entry.type === 'timeTable') {
+    ok = _restoreArrayItem('timeTableCards', entry.data, 'renderTimeTableGrid');
+  } else if (entry.type === 'flnSubject') {
+    ok = _restoreSubjectGroup('flnSubjects', 'flnTools', entry.data, 'renderFlnToolsGrid');
+  } else if (entry.type === 'moduleSubject') {
+    ok = _restoreSubjectGroup('moduleSubjects', 'modules', entry.data, 'renderModulesGrid');
+  } else if (entry.type === 'worksheetSubject') {
+    ok = _restoreSubjectGroup('worksheetSubjects', 'worksheets', entry.data, 'renderWorksheetsGrid');
+  } else if (entry.type === 'unitSubject') {
+    ok = _restoreSubjectGroup('unitSubjects', 'unitTests', entry.data, 'renderUnitGrid');
+  }
+
+  if (ok) {
+    DB.trash.splice(idx, 1);
+    saveDBDirect();
+    renderRestoreHubContent();
+    if (typeof showToast === 'function') showToast('✓ "' + entry.label + '" सफलतापूर्वक वापस (Restore) आ गया!', 'success');
+  }
+}
+
+async function captureTimeMachineSnapshot(reason, force) {
+  if (!DB || typeof dbInstance === 'undefined' || !dbInstance) return false;
+  const now = Date.now();
+  if (!force && (now - _lastTmAutoTs) < 120000) return false;
+  _lastTmAutoTs = now;
+  const classId = (typeof getActiveClassId === 'function') ? getActiveClassId() : 'cls_default';
+  const key = TM_SNAPSHOT_PREFIX + classId;
+  try {
+    const existing = await _idbGetRaw(key) || [];
+    const activeCount = (DB.students || []).filter(s => s && s.studentName && s.studentName.trim() && s.status !== 'slc').length;
+    const snap = {
+      id: 'snap_' + now,
+      ts: now,
+      reason: reason || 'ऑटो-स्नैपशॉट',
+      classSec: (DB.classSettings && DB.classSettings.classSec) || 'कक्षा',
+      studentCount: activeCount,
+      payload: JSON.parse(JSON.stringify(DB))
+    };
+    const nextList = [snap].concat(Array.isArray(existing) ? existing : []).slice(0, 12);
+    await _idbPutRaw(key, nextList);
+    return true;
+  } catch(e) { return false; }
+}
+
+function scheduleAutoTimeMachineSnapshot() {
+  if (!DB || !DB.students || DB.students.length === 0) return;
+  captureTimeMachineSnapshot('स्वचालित सुरक्षा बैकअप', false);
+}
+
+function _idbGetRaw(key) {
+  return new Promise(resolve => {
+    if (!dbInstance) { resolve(null); return; }
+    try {
+      const tx = dbInstance.transaction([IDB_STORE], 'readonly');
+      const req = tx.objectStore(IDB_STORE).get(key);
+      req.onsuccess = () => resolve(req.result || null);
+      req.onerror = () => resolve(null);
+    } catch(e) { resolve(null); }
+  });
+}
+
+function _idbPutRaw(key, val) {
+  return new Promise(resolve => {
+    if (!dbInstance) { resolve(false); return; }
+    try {
+      const tx = dbInstance.transaction([IDB_STORE], 'readwrite');
+      tx.objectStore(IDB_STORE).put(val, key);
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => resolve(false);
+    } catch(e) { resolve(false); }
+  });
+}
+
+let _activeRestoreHubTab = 'trash';
+function openRestoreHubModal(tab) {
+  if (typeof _requireActiveClassUnlocked === 'function' && !_requireActiveClassUnlocked('Trash व Restore खोलने')) return;
+  _activeRestoreHubTab = tab || 'trash';
+  const m = document.getElementById('restoreHubModal');
+  if (m) m.style.display = 'flex';
+  switchRestoreHubTab(_activeRestoreHubTab);
+}
+function closeRestoreHubModal() {
+  const m = document.getElementById('restoreHubModal');
+  if (m) m.style.display = 'none';
+}
+function switchRestoreHubTab(tab) {
+  _activeRestoreHubTab = tab;
+  ['trash', 'snapshots'].forEach(k => {
+    const b = document.getElementById('btnRestoreTab_' + k);
+    if (b) {
+      b.style.background = (k === tab) ? '#ffffff' : 'transparent';
+      b.style.color = (k === tab) ? '#0284c7' : '#475569';
+    }
+  });
+  renderRestoreHubContent();
+}
+
+async function createManualTimeMachineSnapshot() {
+  const ok = await captureTimeMachineSnapshot('शिक्षक द्वारा मैनुअल स्नैपशॉट', true);
+  if (typeof showToast === 'function') {
+    showToast(ok ? '📸 नया Time-Machine Snapshot सुरक्षित सेव हो गया!' : '⚠️ Snapshot केवल ब्राउज़र IndexedDB में सेव होता है', ok ? 'success' : 'warning');
+  }
+  switchRestoreHubTab('snapshots');
+}
+
+async function restoreTimeMachineSnapshot(snapId) {
+  const classId = (typeof getActiveClassId === 'function') ? getActiveClassId() : 'cls_default';
+  const list = await _idbGetRaw(TM_SNAPSHOT_PREFIX + classId) || [];
+  const snap = list.find(s => s && s.id === snapId);
+  if (!snap || !snap.payload) return;
+  showConfirm('क्या आप "' + new Date(snap.ts).toLocaleString('hi-IN') + '" वाले सुरक्षित स्नैपशॉट पर वापस जाना चाहते हैं? (वर्तमान स्थिति का भी सुरक्षा स्नैपशॉट पहले सेव कर लिया जाएगा)', async function() {
+    await captureTimeMachineSnapshot('Restore से ठीक पहले का बैकअप', true);
+    DB = Object.assign({}, JSON.parse(JSON.stringify(snap.payload)));
+    window.DB = DB;
+    if (typeof applyClassIdentityToDB === 'function') applyClassIdentityToDB(DB, snap.classSec || '', true);
+    try { recalcActiveRollNumbers(); } catch(e){}
+    renderAllViews();
+    try { renderAttendanceRegister(); } catch(e){}
+    saveDBDirect();
+    closeRestoreHubModal();
+    if (typeof showToast === 'function') showToast('⏱️ कक्षा उस पुराने समय के स्नैपशॉट पर सफलतापूर्वक वापस आ गई!', 'success');
+  });
+}
+
+async function renderRestoreHubContent() {
+  const body = document.getElementById('restoreHubBody');
+  if (!body) return;
+  if (_activeRestoreHubTab === 'trash') {
+    const items = Array.isArray(DB.trash) ? DB.trash : [];
+    const archived = getArchivedClassesList();
+    if (items.length === 0 && archived.length === 0) {
+      body.innerHTML = '<div style="text-align:center; padding:24px; color:#64748b;">🗑️ Trash Bin अभी बिल्कुल खाली है। जब भी कोई छात्र, कार्ड या कक्षा हटाई जाएगी, वह यहाँ सुरक्षित रहेगी।</div>';
+      return;
+    }
+    let html = '';
+    if (archived.length > 0) {
+      html += '<div style="font-weight:800; color:#92400e; margin-bottom:6px;">📦 Archive की गई कक्षाएँ:</div>';
+      archived.forEach(ac => {
+        html += `<div style="display:flex; justify-content:space-between; align-items:center; padding:8px 10px; border:1px solid #fde68a; background:#fffbeb; border-radius:8px; margin-bottom:6px;">
+          <div><strong>${_escHtml(ac.name)}</strong><div style="font-size:11px; color:#64748b;">Archive: ${new Date(ac.archivedAt).toLocaleString('hi-IN')}</div></div>
+          <button type="button" onclick="restoreArchivedClass('${_escHtml(ac.id)}')" style="padding:5px 10px; background:#15803d; color:#fff; border:none; border-radius:6px; font-size:11.5px; font-weight:800; cursor:pointer;">↩ कक्षा वापस लाएँ</button>
+        </div>`;
+      });
+    }
+    if (items.length > 0) {
+      html += '<div style="font-weight:800; color:#0f172a; margin:8px 0 6px 0;">हटाए गए छात्र व कार्ड्स:</div>';
+      items.forEach(it => {
+        html += `<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 10px; border:1px solid #e2e8f0; background:#f8fafc; border-radius:8px; margin-bottom:6px;">
+          <div><strong>${_escHtml(it.label)}</strong> <span style="font-size:10.5px; background:#e0f2fe; color:#0369a1; padding:1px 6px; border-radius:10px;">${_escHtml(it.type)}</span><div style="font-size:11px; color:#64748b;">${new Date(it.deletedAt).toLocaleString('hi-IN')}</div></div>
+          <button type="button" onclick="restoreTrashItem('${_escHtml(it.id)}')" style="padding:5px 10px; background:#0284c7; color:#fff; border:none; border-radius:6px; font-size:11.5px; font-weight:800; cursor:pointer; white-space:nowrap;">↩ Restore</button>
+        </div>`;
+      });
+    }
+    body.innerHTML = html;
+  } else {
+    body.innerHTML = '<div style="padding:16px; text-align:center; color:#64748b;">⏱️ स्नैपशॉट लोड हो रहे हैं...</div>';
+    const classId = (typeof getActiveClassId === 'function') ? getActiveClassId() : 'cls_default';
+    const snaps = await _idbGetRaw(TM_SNAPSHOT_PREFIX + classId) || [];
+    if (!snaps || snaps.length === 0) {
+      body.innerHTML = '<div style="text-align:center; padding:24px; color:#64748b;">अभी इस कक्षा के कोई स्वचालित स्नैपशॉट नहीं बने हैं। ऊपर <strong>📸 अभी Snapshot सेव करें</strong> दबाएँ या सामान्य काम करते रहें।</div>';
+      return;
+    }
+    let html = '<div style="font-size:11.5px; color:#475569; margin-bottom:8px;">यदि किसी ने कक्षा का कोई भाग डिलीट या खराब कर दिया हो, तो पुराने समय के किसी भी स्नैपशॉट पर 1 क्लिक में वापस जाएँ:</div>';
+    snaps.forEach(sp => {
+      html += `<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:9px 10px; border:1px solid #cbd5e1; background:#ffffff; border-radius:8px; margin-bottom:6px;">
+        <div>
+          <div style="font-weight:800; color:#0f172a;">⏱️ ${new Date(sp.ts).toLocaleString('hi-IN')} — ${_escHtml(sp.classSec)}</div>
+          <div style="font-size:11px; color:#64748b;">${_escHtml(sp.reason)} • सक्रिय विद्यार्थी: ${sp.studentCount || 0}</div>
+        </div>
+        <button type="button" onclick="restoreTimeMachineSnapshot('${_escHtml(sp.id)}')" style="padding:6px 10px; background:#15803d; color:#fff; border:none; border-radius:6px; font-size:11.5px; font-weight:800; cursor:pointer; white-space:nowrap;">↩ वापस जाएँ</button>
+      </div>`;
+    });
+    body.innerHTML = html;
+  }
+}
+
+/* ================= 🔐 OFFLINE PER-CLASS TEACHER PIN, RECOVERY & ADMIN ARCHIVE ================= */
+const CLASS_LOCKS_KEY = 'mcd_class_locks';
+const ADMIN_MASTER_PIN_KEY = 'mcd_admin_master_pin_hash';
+const _unlockedClassSessions = {};
+let _idleLockTimer = null;
+let _pendingUnlockClassId = null;
+
+async function _hashSecret(val) {
+  const txt = 'MCD_SALT_v1:' + String(val || '').trim();
+  try {
+    if (window.crypto && window.crypto.subtle && typeof TextEncoder !== 'undefined') {
+      const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+  } catch(e){}
+  let h = 2166136261;
+  for (let i = 0; i < txt.length; i++) {
+    h ^= txt.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return 'fnv_' + (h >>> 0).toString(16);
+}
+
+function getClassLocksMap() {
+  try { return JSON.parse(localStorage.getItem(CLASS_LOCKS_KEY) || '{}') || {}; } catch(e) { return {}; }
+}
+function saveClassLocksMap(m) {
+  try { localStorage.setItem(CLASS_LOCKS_KEY, JSON.stringify(m || {})); } catch(e){}
+}
+function hasClassPin(classId) {
+  const m = getClassLocksMap();
+  return !!(m[classId] && m[classId].pinHash);
+}
+function isClassPinUnlocked(classId) {
+  if (!hasClassPin(classId)) return true;
+  return !!_unlockedClassSessions[classId];
+}
+
+function getClassBlockReason(classId) {
+  const cid = classId || (typeof getActiveClassId === 'function' ? getActiveClassId() : 'cls_default');
+  if (hasClassPin(cid) && !isClassPinUnlocked(cid)) {
+    return { blocked: true, reason: 'pin' };
+  }
+  const reg = (typeof getClassRegistry === 'function') ? getClassRegistry() : [];
+  const meta = reg.find(c => c.id === cid);
+  if (meta && meta.ownerUid) {
+    const curUser = (typeof _fbAuth !== 'undefined' && _fbAuth && _fbAuth.currentUser) ? _fbAuth.currentUser : null;
+    if (curUser && curUser.uid === meta.ownerUid) return { blocked: false };
+    if (_unlockedClassSessions[cid]) return { blocked: false };
+    return { blocked: true, reason: 'owner', ownerEmail: meta.ownerEmail || 'Owner Gmail' };
+  }
+  return { blocked: false };
+}
+
+function isClassAccessBlocked(classId) {
+  return getClassBlockReason(classId).blocked;
+}
+
+function _requireActiveClassUnlocked(actionLabel) {
+  const cid = (typeof getActiveClassId === 'function') ? getActiveClassId() : 'cls_default';
+  const blk = getClassBlockReason(cid);
+  if (!blk.blocked) return true;
+  if (blk.reason === 'pin') {
+    if (typeof promptUnlockClassPin === 'function') promptUnlockClassPin(cid);
+    if (typeof showToast === 'function') showToast('🔒 ' + (actionLabel || 'इस कार्य') + ' के लिए पहले कक्षा का PIN दर्ज करें!', 'warning');
+  } else {
+    if (typeof openFirebaseAuthModal === 'function') openFirebaseAuthModal();
+    if (typeof showToast === 'function') showToast('🔒 यह कक्षा केवल ' + blk.ownerEmail + ' से लॉगिन होने पर खुलेगी!', 'warning');
+  }
+  return false;
+}
+
+function enforceActiveClassLockState() {
+  const cid = (typeof getActiveClassId === 'function') ? getActiveClassId() : 'cls_default';
+  const shield = document.getElementById('classLockShield');
+  if (shield) shield.style.display = 'none'; // Never hide content: allow Read-Only viewing!
+
+  const roBanner = document.getElementById('readOnlyLockBanner');
+  const reg = (typeof getClassRegistry === 'function') ? getClassRegistry() : [];
+  const meta = reg.find(c => c.id === cid);
+  const label = meta ? meta.name : 'कक्षा';
+  const blk = getClassBlockReason(cid);
+
+  if (blk.blocked) {
+    const titleEl = document.getElementById('roBannerTitle');
+    const descEl = document.getElementById('roBannerDesc');
+    const btnPin = document.getElementById('roBtnUnlockPin');
+    const btnOwner = document.getElementById('roBtnOwnerLogin');
+    const btnForgot = document.getElementById('roBtnForgotPin');
+    if (blk.reason === 'owner') {
+      if (titleEl) titleEl.textContent = '👁️ केवल देखने का मोड: ' + label + ' (' + blk.ownerEmail + ' हेतु सुरक्षित)';
+      if (descEl) descEl.textContent = 'आप रजिस्टर देख व प्रिंट कर सकते हैं। बदलाव करने के लिए मालिक शिक्षक की Gmail से लॉगिन करें।';
+      if (btnOwner) btnOwner.style.display = 'inline-block';
+      if (btnPin) {
+        btnPin.style.display = localStorage.getItem(ADMIN_MASTER_PIN_KEY) ? 'inline-block' : 'none';
+        btnPin.textContent = '👑 Admin PIN से खोलें';
+      }
+      if (btnForgot) btnForgot.style.display = 'none';
+    } else {
+      const ownerTag = (getClassLocksMap()[cid] && getClassLocksMap()[cid].ownerName) ? (' — ' + getClassLocksMap()[cid].ownerName) : '';
+      if (titleEl) titleEl.textContent = '👁️ केवल देखने का मोड: ' + label + ownerTag;
+      if (descEl) descEl.textContent = 'आप पूरा काम देख व प्रिंट कर सकते हैं, लेकिन किसी भी बदलाव पर शिक्षक PIN माँगा जाएगा।';
+      if (btnPin) { btnPin.style.display = 'inline-block'; btnPin.textContent = '🔓 बदलाव हेतु अनलॉक करें'; }
+      if (btnOwner) btnOwner.style.display = 'none';
+      if (btnForgot) btnForgot.style.display = 'inline-block';
+    }
+    if (roBanner) roBanner.style.display = 'flex';
+  } else {
+    if (roBanner) roBanner.style.display = 'none';
+  }
+
+  // Toggle safe readOnly protection on workspace inputs (preserving native readonly controls)
+  try {
+    const ws = document.getElementById('workspace');
+    if (ws) {
+      ws.classList.toggle('class-readonly-locked', !!blk.blocked);
+      ws.querySelectorAll('input, textarea').forEach(el => {
+        if (!el || el.id === 'rosterSearchInput' || (el.closest && el.closest('#readOnlyLockBanner'))) return;
+        if (blk.blocked) {
+          if (!el.readOnly) {
+            el.setAttribute('data-ro-guard', '1');
+            el.readOnly = true;
+          }
+        } else if (el.getAttribute('data-ro-guard') === '1') {
+          el.readOnly = false;
+          el.removeAttribute('data-ro-guard');
+        }
+      });
+    }
+  } catch(e){}
+
+  if (typeof renderHeaderAuthAndLockPill === 'function') renderHeaderAuthAndLockPill();
+}
+
+let _lastRoPromptTs = 0;
+function _promptUnlockThrottled(actionLabel) {
+  const now = Date.now();
+  if (now - _lastRoPromptTs < 350) return;
+  _lastRoPromptTs = now;
+  _requireActiveClassUnlocked(actionLabel || 'बदलाव करने');
+}
+
+function _isSafeReadOnlyTarget(target) {
+  if (!target || typeof target.closest !== 'function') return true;
+  if (target.closest('#readOnlyLockBanner')) return true;
+  if (target.closest('.dashboard-actions-row, .calm-dashboard-card .dash-link-btn, #dashPrimaryCtaBtn')) return true;
+  if (target.closest('.cb-subtabs, .cb-subbtn, .att-month-tabs, .att-month-btn, .pv-subnav, .pv-subbtn, .fln-subnav, .fln-subbtn')) return true;
+
+  const safeIds = new Set(['rosterSearchInput', 'activeStudentSelect', 'cb5MonthSelect', 'flnAnalyticsDateSelect', 'btnCBP3Mid', 'btnCBP3Final', 'btnCBP4Mid', 'btnCBP4Final', 'btnPrevStudent', 'btnNextStudent']);
+  const idEl = target.closest('[id]');
+  if (idEl && safeIds.has(idEl.id)) return true;
+
+  // Allow non-mutating buttons (view PDF, print, filter, accordion, switch, analytics)
+  const btn = target.closest('button, a');
+  if (btn) {
+    const oc = (btn.getAttribute('onclick') || '').toLowerCase();
+    const txt = (btn.textContent || '').toLowerCase();
+    const safePrefixes = ['switch', 'select', 'view', 'preview', 'openpdf', 'openflnanalytics', 'print', 'close', 'filter', 'search', 'navigate', 'prev', 'next', 'toggleexamaccordion'];
+    if (safePrefixes.some(p => oc.includes(p)) || txt.includes('👁') || txt.includes('प्रिंट') || txt.includes('print') || txt.includes('देखें')) {
+      if (!oc.includes('delete') && !oc.includes('remove') && !oc.includes('clear') && !oc.includes('upload') && !oc.includes('add') && !oc.includes('edit') && !oc.includes('save')) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  // Block any form input, textarea, select, checkbox slot, photo slot
+  if (target.closest('input, textarea, select, .chk-slot, .photo-slot')) return false;
+  return true;
+}
+
+let _roInterceptorInstalled = false;
+function _initReadOnlyEditInterceptor() {
+  if (_roInterceptorInstalled) return;
+  const ws = document.getElementById('workspace');
+  if (!ws || !ws.addEventListener) return;
+  _roInterceptorInstalled = true;
+
+  const blockIfLocked = (e) => {
+    const cid = (typeof getActiveClassId === 'function') ? getActiveClassId() : 'cls_default';
+    if (!isClassAccessBlocked(cid)) return;
+    if (_isSafeReadOnlyTarget(e.target)) return;
+    if (e.type === 'keydown' && ['Tab', 'Escape', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'PageUp', 'PageDown'].includes(e.key)) return;
+    e.preventDefault();
+    if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+    else e.stopPropagation();
+    try { if (e.target && e.target.blur) e.target.blur(); } catch(err){}
+    _promptUnlockThrottled('इस कक्षा में बदलाव करने');
+  };
+
+  ['pointerdown', 'mousedown', 'click', 'beforeinput', 'input', 'change', 'keydown'].forEach(evtName => {
+    ws.addEventListener(evtName, blockIfLocked, true);
+  });
+}
+
+function lockCurrentClassSession() {
+  const cid = (typeof getActiveClassId === 'function') ? getActiveClassId() : 'cls_default';
+  delete _unlockedClassSessions[cid];
+  enforceActiveClassLockState();
+  if (typeof updateClassSwitcherUI === 'function') updateClassSwitcherUI();
+  if (typeof showToast === 'function') showToast('🔒 कक्षा सुरक्षित लॉक कर दी गई है!', 'info');
+}
+
+function _resetIdleAutoLock() {
+  clearTimeout(_idleLockTimer);
+  _idleLockTimer = setTimeout(() => {
+    const cid = (typeof getActiveClassId === 'function') ? getActiveClassId() : 'cls_default';
+    if (hasClassPin(cid) && isClassPinUnlocked(cid)) {
+      delete _unlockedClassSessions[cid];
+      enforceActiveClassLockState();
+    }
+  }, 15 * 60 * 1000);
+}
+['click', 'keydown', 'touchstart'].forEach(evt => {
+  try { document.addEventListener(evt, _resetIdleAutoLock, { passive: true }); } catch(e){}
+});
+
+function _generateRecoveryCode() {
+  const a = Math.floor(1000 + Math.random() * 9000);
+  const b = Math.floor(1000 + Math.random() * 9000);
+  return 'MCD-' + a + '-' + b;
+}
+
+let _draftRecoveryCode = '';
+function openSetClassPinModal() {
+  const cid = (typeof getActiveClassId === 'function') ? getActiveClassId() : 'cls_default';
+  if (hasClassPin(cid) && !isClassPinUnlocked(cid)) {
+    promptUnlockClassPin(cid);
+    return;
+  }
+  const locks = getClassLocksMap();
+  const curLock = locks[cid] || {};
+  const reg = (typeof getClassRegistry === 'function') ? getClassRegistry() : [];
+  const meta = reg.find(c => c.id === cid);
+
+  document.getElementById('setPinTargetClassLabel').textContent = 'लक्ष्य कक्षा: ' + (meta ? meta.name : cid);
+  document.getElementById('pinOwnerNameInput').value = curLock.ownerName || (DB.classSettings && DB.classSettings.f2 && DB.classSettings.f2.classTeacher) || '';
+  document.getElementById('newClassPinInput').value = '';
+  document.getElementById('pinSecurityQInput').value = curLock.securityQuestion || 'मेरा गुप्त कोड / मोबाइल के अंतिम 4 अंक?';
+  document.getElementById('pinSecurityAInput').value = '';
+  _draftRecoveryCode = _generateRecoveryCode();
+  document.getElementById('generatedRecoveryCodeText').textContent = _draftRecoveryCode;
+  document.getElementById('btnRemoveClassPin').style.display = hasClassPin(cid) ? 'inline-block' : 'none';
+  document.getElementById('setClassPinModal').style.display = 'flex';
+}
+function closeSetClassPinModal() {
+  const m = document.getElementById('setClassPinModal');
+  if (m) m.style.display = 'none';
+}
+
+function saveRecoveryCodeToWhatsApp() {
+  const cid = (typeof getActiveClassId === 'function') ? getActiveClassId() : 'cls_default';
+  const reg = (typeof getClassRegistry === 'function') ? getClassRegistry() : [];
+  const meta = reg.find(c => c.id === cid);
+  const msg = 'MCD Portfolio Class PIN Recovery Code%0AClass: ' + encodeURIComponent(meta ? meta.name : cid) + '%0ACode: ' + encodeURIComponent(_draftRecoveryCode) + '%0A(Ise apne WhatsApp me surakshit rakhein)';
+  window.open('https://wa.me/?text=' + msg, '_blank');
+}
+
+async function saveCurrentClassPinSetup() {
+  const cid = (typeof getActiveClassId === 'function') ? getActiveClassId() : 'cls_default';
+  const pin = (document.getElementById('newClassPinInput').value || '').trim();
+  const owner = (document.getElementById('pinOwnerNameInput').value || '').trim();
+  const sq = (document.getElementById('pinSecurityQInput').value || '').trim();
+  const sa = (document.getElementById('pinSecurityAInput').value || '').trim().toLowerCase();
+
+  if (!/^\d{4,6}$/.test(pin)) {
+    showAlert('⚠️ कृपया 4 से 6 अंकों का PIN (केवल संख्या) दर्ज करें।', 'warning');
+    return;
+  }
+  const locks = getClassLocksMap();
+  locks[cid] = {
+    pinHash: await _hashSecret(pin),
+    recoveryCodeHash: await _hashSecret(_draftRecoveryCode),
+    securityQuestion: sq,
+    securityAnswerHash: sa ? await _hashSecret(sa) : '',
+    ownerName: owner,
+    lockedAt: Date.now()
+  };
+  saveClassLocksMap(locks);
+  _unlockedClassSessions[cid] = true;
+  closeSetClassPinModal();
+  enforceActiveClassLockState();
+  if (typeof updateClassSwitcherUI === 'function') updateClassSwitcherUI();
+  if (typeof showToast === 'function') showToast('🔐 कक्षा PIN सुरक्षित सेट हो गया! Recovery Code को अपने WhatsApp में सेव रखें।', 'success');
+}
+
+function removeCurrentClassPin() {
+  const cid = (typeof getActiveClassId === 'function') ? getActiveClassId() : 'cls_default';
+  showConfirm('क्या आप इस कक्षा से ऑफ़लाइन PIN लॉक हटाना चाहते हैं?', function() {
+    const locks = getClassLocksMap();
+    delete locks[cid];
+    saveClassLocksMap(locks);
+    delete _unlockedClassSessions[cid];
+    closeSetClassPinModal();
+    enforceActiveClassLockState();
+    if (typeof updateClassSwitcherUI === 'function') updateClassSwitcherUI();
+    if (typeof showToast === 'function') showToast('🔓 कक्षा से PIN लॉक हटा दिया गया', 'info');
+  });
+}
+
+function promptUnlockClassPin(classId, labelOverride) {
+  _pendingUnlockClassId = classId || (typeof getActiveClassId === 'function' ? getActiveClassId() : 'cls_default');
+  const reg = (typeof getClassRegistry === 'function') ? getClassRegistry() : [];
+  const meta = reg.find(c => c.id === _pendingUnlockClassId);
+  document.getElementById('unlockPinClassLabel').textContent = labelOverride || (meta ? meta.name : 'कक्षा');
+  document.getElementById('unlockClassPinInput').value = '';
+  document.getElementById('unlockPinErrorMsg').style.display = 'none';
+  document.getElementById('unlockPinEntryPane').style.display = 'block';
+  document.getElementById('forgotClassPinPane').style.display = 'none';
+  document.getElementById('classPinUnlockModal').style.display = 'flex';
+  setTimeout(() => { try { document.getElementById('unlockClassPinInput').focus(); } catch(e){} }, 50);
+}
+function closeClassPinUnlockModal() {
+  const m = document.getElementById('classPinUnlockModal');
+  if (m) m.style.display = 'none';
+}
+async function submitUnlockClassPin() {
+  const cid = _pendingUnlockClassId || (typeof getActiveClassId === 'function' ? getActiveClassId() : 'cls_default');
+  const pin = (document.getElementById('unlockClassPinInput').value || '').trim();
+  const errEl = document.getElementById('unlockPinErrorMsg');
+  const locks = getClassLocksMap();
+  const rec = locks[cid];
+  const h = await _hashSecret(pin);
+  const adminHash = localStorage.getItem(ADMIN_MASTER_PIN_KEY) || '';
+  if ((rec && h === rec.pinHash) || (adminHash && h === adminHash)) {
+    _unlockedClassSessions[cid] = true;
+    closeClassPinUnlockModal();
+    enforceActiveClassLockState();
+    if (typeof updateClassSwitcherUI === 'function') updateClassSwitcherUI();
+    if (typeof showToast === 'function') showToast('🔓 कक्षा अनलॉक हो गई!', 'success');
+  } else {
+    errEl.textContent = '❌ गलत PIN! कृपया सही PIN दर्ज करें या नीचे से Reset करें।';
+    errEl.style.display = 'block';
+  }
+}
+
+function openForgotClassPinView() {
+  if (!_pendingUnlockClassId) _pendingUnlockClassId = (typeof getActiveClassId === 'function' ? getActiveClassId() : 'cls_default');
+  document.getElementById('classPinUnlockModal').style.display = 'flex';
+  document.getElementById('unlockPinEntryPane').style.display = 'none';
+  document.getElementById('forgotClassPinPane').style.display = 'block';
+  document.getElementById('forgotPinErrorMsg').style.display = 'none';
+  document.getElementById('forgotPinVerifyInput').value = '';
+  document.getElementById('forgotPinNewPinInput').value = '';
+  updateForgotPinMethodUI();
+}
+function backToPinEntryView() {
+  document.getElementById('forgotClassPinPane').style.display = 'none';
+  document.getElementById('unlockPinEntryPane').style.display = 'block';
+}
+function updateForgotPinMethodUI() {
+  const method = document.getElementById('forgotPinMethodSelect').value;
+  const hint = document.getElementById('forgotPinQuestionHint');
+  const inp = document.getElementById('forgotPinVerifyInput');
+  const rec = getClassLocksMap()[_pendingUnlockClassId] || {};
+  if (method === 'recovery') {
+    hint.style.display = 'none';
+    inp.placeholder = 'WhatsApp में सेव Recovery Code (जैसे MCD-1234-5678)';
+  } else if (method === 'security') {
+    hint.style.display = 'block';
+    hint.textContent = 'सवाल: ' + (rec.securityQuestion || 'कोई सुरक्षा सवाल सेट नहीं है');
+    inp.placeholder = 'सुरक्षा सवाल का उत्तर लिखें';
+  } else {
+    hint.style.display = 'none';
+    inp.placeholder = 'स्कूल Admin Master PIN दर्ज करें';
+  }
+}
+
+async function submitResetForgottenPin() {
+  const cid = _pendingUnlockClassId || (typeof getActiveClassId === 'function' ? getActiveClassId() : 'cls_default');
+  const method = document.getElementById('forgotPinMethodSelect').value;
+  const verifyVal = (document.getElementById('forgotPinVerifyInput').value || '').trim();
+  const newPin = (document.getElementById('forgotPinNewPinInput').value || '').trim();
+  const errEl = document.getElementById('forgotPinErrorMsg');
+
+  if (!/^\d{4,6}$/.test(newPin)) {
+    errEl.textContent = '⚠️ नया PIN 4 से 6 अंकों की संख्या होना चाहिए।';
+    errEl.style.display = 'block';
+    return;
+  }
+  const locks = getClassLocksMap();
+  const rec = locks[cid];
+  if (!rec) return;
+
+  let verified = false;
+  if (method === 'recovery' && rec.recoveryCodeHash) {
+    verified = (await _hashSecret(verifyVal.toUpperCase())) === rec.recoveryCodeHash || (await _hashSecret(verifyVal)) === rec.recoveryCodeHash;
+  } else if (method === 'security' && rec.securityAnswerHash) {
+    verified = (await _hashSecret(verifyVal.toLowerCase())) === rec.securityAnswerHash;
+  } else if (method === 'admin') {
+    const adminHash = localStorage.getItem(ADMIN_MASTER_PIN_KEY) || '';
+    verified = !!(adminHash && (await _hashSecret(verifyVal)) === adminHash);
+  }
+
+  if (!verified) {
+    errEl.textContent = '❌ सत्यापन कोड / उत्तर / Master PIN गलत है या सेट नहीं है।';
+    errEl.style.display = 'block';
+    return;
+  }
+
+  rec.pinHash = await _hashSecret(newPin);
+  _draftRecoveryCode = _generateRecoveryCode();
+  rec.recoveryCodeHash = await _hashSecret(_draftRecoveryCode);
+  locks[cid] = rec;
+  saveClassLocksMap(locks);
+  _unlockedClassSessions[cid] = true;
+  closeClassPinUnlockModal();
+  enforceActiveClassLockState();
+  if (typeof showToast === 'function') showToast('✓ नया PIN सफलतापूर्वक सेट हो गया!', 'success');
+}
+
+function openAdminPinSetupModal() {
+  const hasAdmin = !!localStorage.getItem(ADMIN_MASTER_PIN_KEY);
+  document.getElementById('existingAdminPinVerifyInput').style.display = hasAdmin ? 'block' : 'none';
+  document.getElementById('existingAdminPinVerifyInput').value = '';
+  document.getElementById('newAdminPinInput').value = '';
+  document.getElementById('adminPinSetupModal').style.display = 'flex';
+}
+function closeAdminPinSetupModal() {
+  document.getElementById('adminPinSetupModal').style.display = 'none';
+}
+async function saveAdminMasterPin() {
+  const existingHash = localStorage.getItem(ADMIN_MASTER_PIN_KEY) || '';
+  if (existingHash) {
+    const oldVal = (document.getElementById('existingAdminPinVerifyInput').value || '').trim();
+    if ((await _hashSecret(oldVal)) !== existingHash) {
+      showAlert('❌ पुराना Master PIN गलत है!', 'warning');
+      return;
+    }
+  }
+  const newVal = (document.getElementById('newAdminPinInput').value || '').trim();
+  if (!/^\d{4,8}$/.test(newVal)) {
+    showAlert('⚠️ कृपया 4 से 8 अंकों का Master PIN दर्ज करें।', 'warning');
+    return;
+  }
+  localStorage.setItem(ADMIN_MASTER_PIN_KEY, await _hashSecret(newVal));
+  closeAdminPinSetupModal();
+  if (typeof showToast === 'function') showToast('👑 स्कूल Admin Master PIN सुरक्षित सेव हो गया!', 'success');
+}
+
+function getArchivedClassesList() {
+  try { return JSON.parse(localStorage.getItem(ARCHIVED_CLASSES_KEY) || '[]') || []; } catch(e) { return []; }
+}
+function saveArchivedClassesList(list) {
+  try { localStorage.setItem(ARCHIVED_CLASSES_KEY, JSON.stringify(list || [])); } catch(e){}
+}
+
+function openProtectedArchiveModal() {
+  const body = document.getElementById('protectedArchiveListBody');
+  const reg = (typeof getClassRegistry === 'function') ? getClassRegistry() : [];
+  const archived = getArchivedClassesList();
+  let html = '<div style="font-weight:800; color:#0f172a; margin-bottom:6px;">सक्रिय कक्षाएँ (Archive करें):</div>';
+  reg.forEach(cls => {
+    html += `<div style="display:flex; justify-content:space-between; align-items:center; padding:8px; border:1px solid #e2e8f0; border-radius:7px; margin-bottom:6px;">
+      <div><strong>${_escHtml(cls.name)}</strong>${hasClassPin(cls.id) ? ' 🔒' : ''}</div>
+      ${reg.length > 1 ? `<button type="button" onclick="archiveClassProfileProtected('${_escHtml(cls.id)}', '${_escHtml(cls.name)}')" style="padding:5px 10px; background:#fef3c7; color:#92400e; border:1px solid #f59e0b; border-radius:6px; font-size:11.5px; font-weight:800; cursor:pointer;">📦 Archive करें</button>` : '<span style="font-size:11px; color:#64748b;">(मुख्य कक्षा)</span>'}
+    </div>`;
+  });
+  if (archived.length > 0) {
+    html += '<div style="font-weight:800; color:#15803d; margin:12px 0 6px 0;">Archive की गई कक्षाएँ (वापस लाएँ):</div>';
+    archived.forEach(ac => {
+      html += `<div style="display:flex; justify-content:space-between; align-items:center; padding:8px; border:1px solid #bbf7d0; background:#f0fdf4; border-radius:7px; margin-bottom:6px;">
+        <div><strong>${_escHtml(ac.name)}</strong><div style="font-size:10.5px; color:#64748b;">${new Date(ac.archivedAt).toLocaleString('hi-IN')}</div></div>
+        <button type="button" onclick="restoreArchivedClass('${_escHtml(ac.id)}')" style="padding:5px 10px; background:#15803d; color:#fff; border:none; border-radius:6px; font-size:11.5px; font-weight:800; cursor:pointer;">↩ Restore</button>
+      </div>`;
+    });
+  }
+  body.innerHTML = html;
+  document.getElementById('protectedArchiveModal').style.display = 'flex';
+}
+function closeProtectedArchiveModal() {
+  document.getElementById('protectedArchiveModal').style.display = 'none';
+}
+
+async function archiveClassProfileProtected(classId, className) {
+  let reg = getClassRegistry();
+  if (reg.length <= 1) {
+    showAlert('⚠️ कम से कम एक कक्षा रहना आवश्यक है!', 'warning');
+    return;
+  }
+  const adminHash = localStorage.getItem(ADMIN_MASTER_PIN_KEY) || '';
+  if (adminHash) {
+    const enteredPin = prompt('🔐 "' + className + '" को Archive करने के लिए स्कूल Admin Master PIN दर्ज करें:');
+    if (!enteredPin || (await _hashSecret(enteredPin)) !== adminHash) {
+      showAlert('❌ गलत Admin Master PIN! Archive रद्द किया गया।', 'warning');
+      return;
+    }
+  } else if (hasClassPin(classId) && !isClassPinUnlocked(classId)) {
+    promptUnlockClassPin(classId, className);
+    return;
+  }
+  const typed = prompt('पुष्टि के लिए कक्षा का ठीक नाम "' + className + '" टाइप करें (डेटा Trash/Archive में सुरक्षित रहेगा):');
+  if (!typed || typed.trim() !== className.trim()) {
+    if (typeof showToast === 'function') showToast('कक्षा नाम मेल नहीं खाया — Archive रद्द।', 'info');
+    return;
+  }
+
+  let dataSnapshot = null;
+  if (classId === getActiveClassId()) {
+    dataSnapshot = JSON.parse(JSON.stringify(DB));
+    const nextCls = reg.find(c => c.id !== classId);
+    if (nextCls) await switchActiveClass(nextCls.id);
+  } else {
+    try { dataSnapshot = await loadClassFromIndexedDB(classId); } catch(e){}
+    if (!dataSnapshot) {
+      try { dataSnapshot = JSON.parse(localStorage.getItem(CLASS_DATA_PREFIX + classId) || 'null'); } catch(e){}
+    }
+  }
+
+  const archived = getArchivedClassesList();
+  archived.unshift({ id: classId, name: className, archivedAt: Date.now(), data: dataSnapshot });
+  saveArchivedClassesList(archived.slice(0, 20));
+  try { localStorage.removeItem(CLASS_DATA_PREFIX + classId); } catch(e){}
+  reg = getClassRegistry().filter(c => c.id !== classId);
+  saveClassRegistry(reg);
+  updateClassSwitcherUI();
+  openProtectedArchiveModal();
+  if (typeof showToast === 'function') showToast('📦 "' + className + '" सुरक्षित Archive में भेज दी गई!', 'success');
+}
+
+async function restoreArchivedClass(classId) {
+  const archived = getArchivedClassesList();
+  const idx = archived.findIndex(a => a && a.id === classId);
+  if (idx === -1) return;
+  const entry = archived[idx];
+  const reg = getClassRegistry();
+  if (!reg.some(c => c.id === entry.id)) {
+    reg.push({ id: entry.id, name: entry.name, updatedAt: Date.now() });
+    saveClassRegistry(reg);
+  }
+  if (entry.data) {
+    try { await saveClassToIndexedDB(entry.id, entry.data); } catch(e){}
+    try { localStorage.setItem(CLASS_DATA_PREFIX + entry.id, JSON.stringify(entry.data)); } catch(e){}
+  }
+  archived.splice(idx, 1);
+  saveArchivedClassesList(archived);
+  updateClassSwitcherUI();
+  if (document.getElementById('protectedArchiveModal').style.display === 'flex') openProtectedArchiveModal();
+  if (document.getElementById('restoreHubModal').style.display === 'flex') renderRestoreHubContent();
+  if (typeof showToast === 'function') showToast('✓ "' + entry.name + '" वापस सक्रिय कक्षाओं में आ गई!', 'success');
+}
+
+/* ================= 🔥 FIREBASE AUTH (PERSONAL GMAIL) & FIRESTORE SYNC ================= */
+const FIREBASE_CFG_KEY = 'mcd_firebase_config_json';
+const DEFAULT_FIREBASE_CONFIG = {
+  apiKey: "AIzaSyCGdiEBSNJc2tlSq0iFZySolhCuLUWt4y8",
+  authDomain: "mcd-portfolio-4822e.firebaseapp.com",
+  projectId: "mcd-portfolio-4822e",
+  storageBucket: "mcd-portfolio-4822e.firebasestorage.app",
+  messagingSenderId: "1073399334067",
+  appId: "1:1073399334067:web:2cae9481aa12f6545a9cc6",
+  measurementId: "G-SY5XPZ84ML"
+};
+let _fbApp = null;
+let _fbAuth = null;
+let _fbDb = null;
+let _fbAuthMode = 'login';
+let _fbSyncTimer = null;
+let _fbSdkLoadingPromise = null;
+
+function getSavedFirebaseConfig() {
+  try {
+    const raw = localStorage.getItem(FIREBASE_CFG_KEY);
+    if (raw === '__DISABLED__') return null;
+    if (raw) {
+      const cfg = JSON.parse(raw);
+      if (cfg && cfg.apiKey && cfg.projectId) return cfg;
+    }
+  } catch(e) {}
+  return (typeof DEFAULT_FIREBASE_CONFIG !== 'undefined' && DEFAULT_FIREBASE_CONFIG && DEFAULT_FIREBASE_CONFIG.apiKey) ? DEFAULT_FIREBASE_CONFIG : null;
+}
+
+function parseFirebaseConfigInput(rawText) {
+  let s = String(rawText || '').trim();
+  if (!s) return null;
+  const braceStart = s.indexOf('{');
+  const braceEnd = s.lastIndexOf('}');
+  if (braceStart !== -1 && braceEnd > braceStart) s = s.slice(braceStart, braceEnd + 1);
+  try { return JSON.parse(s); } catch(e){}
+  // Convert JS object literal keys/single quotes safely to valid JSON
+  let normalized = s
+    .replace(/^\s*\/\/.*$/gm, '')
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/([{,]\s*)(['"]?)([a-zA-Z0-9_]+)\2\s*:/g, '$1"$3":')
+    .replace(/:\s*'([^']*)'/g, ': "$1"')
+    .replace(/,\s*}/g, '}');
+  return JSON.parse(normalized);
+}
+
+function _loadScriptOnce(src) {
+  return new Promise((resolve, reject) => {
+    if (document.querySelector('script[src="' + src + '"]')) { resolve(); return; }
+    const sc = document.createElement('script');
+    sc.src = src;
+    sc.async = true;
+    sc.onload = () => resolve();
+    sc.onerror = () => reject(new Error('Failed to load ' + src));
+    document.head.appendChild(sc);
+  });
+}
+
+async function initFirebaseSDKIfConfigured() {
+  const cfg = getSavedFirebaseConfig();
+  if (!cfg) { renderHeaderAuthAndLockPill(); return false; }
+  if (_fbAuth && _fbDb) return true;
+  if (_fbSdkLoadingPromise) return _fbSdkLoadingPromise;
+
+  _fbSdkLoadingPromise = (async () => {
+    try {
+      await _loadScriptOnce('https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js');
+      await _loadScriptOnce('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js');
+      await _loadScriptOnce('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js');
+      if (typeof firebase === 'undefined') return false;
+      _fbApp = firebase.apps.length ? firebase.app() : firebase.initializeApp(cfg);
+      _fbAuth = firebase.auth();
+      _fbDb = firebase.firestore();
+      _fbAuth.onAuthStateChanged(user => {
+        renderHeaderAuthAndLockPill();
+        refreshFirebaseModalPane();
+        enforceActiveClassLockState();
+        if (typeof updateClassSwitcherUI === 'function') updateClassSwitcherUI();
+        if (user && typeof refreshSecuritySettingsUI === 'function') refreshSecuritySettingsUI();
+      });
+      return true;
+    } catch(e) {
+      console.warn('Firebase SDK offline/init notice:', e);
+      return false;
+    } finally {
+      _fbSdkLoadingPromise = null;
+    }
+  })();
+  return _fbSdkLoadingPromise;
+}
+
+function openFirebaseSetupModal() {
+  if (typeof closeStorageModal === 'function') closeStorageModal();
+  if (typeof closeFirebaseAuthModal === 'function') closeFirebaseAuthModal();
+  const cfg = getSavedFirebaseConfig();
+  document.getElementById('firebaseConfigTextarea').value = cfg ? JSON.stringify(cfg, null, 2) : '';
+  document.getElementById('firebaseSetupModal').style.display = 'flex';
+}
+function closeFirebaseSetupModal() {
+  document.getElementById('firebaseSetupModal').style.display = 'none';
+}
+async function saveFirebaseConfigFromUI() {
+  const raw = document.getElementById('firebaseConfigTextarea').value;
+  try {
+    const parsed = parseFirebaseConfigInput(raw);
+    if (!parsed || !parsed.apiKey || !parsed.projectId) {
+      showAlert('⚠️ कृपया सही Firebase Config (जिसमें apiKey और projectId हो) पेस्ट करें।', 'warning');
+      return;
+    }
+    localStorage.setItem(FIREBASE_CFG_KEY, JSON.stringify(parsed));
+    _fbAuth = null; _fbDb = null;
+    const ok = await initFirebaseSDKIfConfigured();
+    closeFirebaseSetupModal();
+    if (typeof refreshSecuritySettingsUI === 'function') refreshSecuritySettingsUI();
+    if (typeof showToast === 'function') showToast(ok ? '🔥 Firebase सफलतापूर्वक जुड़ गया! अब अपनी Gmail से लॉगिन करें।' : '✓ Config सेव हो गई (इंटरनेट मिलने पर जुड़ेगा)।', ok ? 'success' : 'info');
+  } catch(e) {
+    showAlert('❌ Config फॉर्मेट सही नहीं है: ' + e.message, 'warning');
+  }
+}
+function clearFirebaseConfig() {
+  localStorage.setItem(FIREBASE_CFG_KEY, '__DISABLED__');
+  _fbAuth = null; _fbDb = null;
+  closeFirebaseSetupModal();
+  renderHeaderAuthAndLockPill();
+  if (typeof refreshSecuritySettingsUI === 'function') refreshSecuritySettingsUI();
+}
+function copyRecommendedFirestoreRules() {
+  const rules = `rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /classes/{docId} {\n      allow read, update: if request.auth != null && request.auth.uid == resource.data.ownerUid;\n      allow create: if request.auth != null && request.resource.data.ownerUid == request.auth.uid;\n      allow delete: if false;\n    }\n  }\n}`;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(rules).then(() => showToast('📋 Firestore Security Rules कॉपी हो गए!', 'success'));
+  } else {
+    prompt('Copy Rules:', rules);
+  }
+}
+
+async function openFirebaseAuthModal() {
+  document.getElementById('firebaseAuthModal').style.display = 'flex';
+  const msg = document.getElementById('fbAuthMsgBox');
+  if (msg) msg.style.display = 'none';
+  if (getSavedFirebaseConfig()) await initFirebaseSDKIfConfigured();
+  refreshFirebaseModalPane();
+}
+function closeFirebaseAuthModal() {
+  document.getElementById('firebaseAuthModal').style.display = 'none';
+}
+function setFirebaseAuthMode(mode) {
+  _fbAuthMode = mode;
+  document.getElementById('fbSignupNameWrap').style.display = (mode === 'signup') ? 'block' : 'none';
+  document.getElementById('btnFbAuthSubmit').textContent = (mode === 'signup') ? 'अकाउंट बनाएँ ✓' : 'लॉगिन करें ✓';
+  document.getElementById('btnFbModeLogin').style.background = (mode === 'login') ? '#ffffff' : 'transparent';
+  document.getElementById('btnFbModeLogin').style.color = (mode === 'login') ? '#15803d' : '#475569';
+  document.getElementById('btnFbModeSignup').style.background = (mode === 'signup') ? '#ffffff' : 'transparent';
+  document.getElementById('btnFbModeSignup').style.color = (mode === 'signup') ? '#15803d' : '#475569';
+}
+function _showFbMsg(txt, ok) {
+  const el = document.getElementById('fbAuthMsgBox');
+  if (!el) return;
+  el.style.display = 'block';
+  el.textContent = txt;
+  el.style.background = ok ? '#dcfce7' : '#fee2e2';
+  el.style.color = ok ? '#166534' : '#dc2626';
+}
+function refreshFirebaseModalPane() {
+  const hasCfg = !!getSavedFirebaseConfig();
+  document.getElementById('fbAuthConfigMissingBanner').style.display = hasCfg ? 'none' : 'block';
+  const user = (_fbAuth && _fbAuth.currentUser) ? _fbAuth.currentUser : null;
+  document.getElementById('fbSignedOutPane').style.display = user ? 'none' : 'block';
+  document.getElementById('fbSignedInPane').style.display = user ? 'block' : 'none';
+  if (user) document.getElementById('fbCurrentUserEmail').textContent = (user.displayName ? user.displayName + ' — ' : '') + user.email;
+}
+
+async function submitFirebaseAuthForm() {
+  if (!await initFirebaseSDKIfConfigured() || !_fbAuth) {
+    _showFbMsg('⚠️ पहले Firebase Config जोड़ें और इंटरनेट कनेक्शन जांचें।', false);
+    return;
+  }
+  const email = (document.getElementById('fbEmailInput').value || '').trim();
+  const pass = document.getElementById('fbPasswordInput').value || '';
+  const name = (document.getElementById('fbTeacherNameInput').value || '').trim();
+  if (!email || pass.length < 6) {
+    _showFbMsg('⚠️ सही Gmail और कम से कम 6 अक्षरों का पासवर्ड दर्ज करें।', false);
+    return;
+  }
+  try {
+    if (_fbAuthMode === 'signup') {
+      const cred = await _fbAuth.createUserWithEmailAndPassword(email, pass);
+      if (name && cred.user) await cred.user.updateProfile({ displayName: name });
+      _showFbMsg('✅ नया शिक्षक अकाउंट बन गया और लॉगिन हो गया!', true);
+    } else {
+      await _fbAuth.signInWithEmailAndPassword(email, pass);
+      _showFbMsg('✅ सफलतापूर्वक लॉगिन हो गया!', true);
+    }
+    refreshFirebaseModalPane();
+    renderHeaderAuthAndLockPill();
+  } catch(e) {
+    _showFbMsg('❌ त्रुटि: ' + (e.message || e.code), false);
+  }
+}
+
+async function sendFirebaseForgotPassword() {
+  if (!await initFirebaseSDKIfConfigured() || !_fbAuth) {
+    _showFbMsg('⚠️ पहले Firebase Config जोड़ें और इंटरनेट कनेक्शन जांचें।', false);
+    return;
+  }
+  const email = (document.getElementById('fbEmailInput').value || '').trim();
+  if (!email) {
+    _showFbMsg('⚠️ ऊपर अपनी Personal Gmail लिखें फिर Reset बटन दबाएँ।', false);
+    return;
+  }
+  try {
+    await _fbAuth.sendPasswordResetEmail(email);
+    _showFbMsg('📧 Password Reset लिंक आपकी Gmail (' + email + ') पर भेज दिया गया है! अपना Inbox/Spam देखें।', true);
+  } catch(e) {
+    _showFbMsg('❌ Reset ईमेल नहीं भेजा जा सका: ' + (e.message || e.code), false);
+  }
+}
+
+async function firebaseLogout() {
+  if (_fbAuth) {
+    try { await _fbAuth.signOut(); } catch(e){}
+  }
+  if (typeof _unlockedClassSessions === 'object' && _unlockedClassSessions) {
+    Object.keys(_unlockedClassSessions).forEach(k => delete _unlockedClassSessions[k]);
+  }
+  enforceActiveClassLockState();
+  if (typeof updateClassSwitcherUI === 'function') updateClassSwitcherUI();
+  refreshFirebaseModalPane();
+  renderHeaderAuthAndLockPill();
+  if (typeof showToast === 'function') showToast('🚪 आप लॉगआउट हो गए! सभी लॉक/मालिक कक्षाएँ सुरक्षित बंद हो गईं।', 'info');
+}
+
+const FB_CHUNK_SIZE = 600000;
+
+function splitPayloadIntoChunks(str, size) {
+  const s = String(str || '');
+  const step = size || FB_CHUNK_SIZE;
+  const out = [];
+  for (let i = 0; i < s.length; i += step) {
+    out.push(s.slice(i, i + step));
+  }
+  return out;
+}
+
+async function syncActiveClassToFirebaseNow(isSilent) {
+  if (!_fbDb || !_fbAuth || !_fbAuth.currentUser) return false;
+  const user = _fbAuth.currentUser;
+  const classId = (typeof getActiveClassId === 'function') ? getActiveClassId() : 'cls_default';
+  const docId = user.uid + '__' + classId;
+  try {
+    const jsonStr = JSON.stringify(DB);
+    const metaDoc = {
+      ownerUid: user.uid,
+      ownerEmail: user.email || '',
+      classId: classId,
+      className: (DB.classSettings && DB.classSettings.classSec) || 'कक्षा',
+      updatedAt: Date.now(),
+      isChunk: false
+    };
+
+    if (jsonStr.length <= FB_CHUNK_SIZE) {
+      metaDoc.isChunked = false;
+      metaDoc.chunkCount = 0;
+      metaDoc.payloadJson = jsonStr;
+      await _fbDb.collection('classes').doc(docId).set(metaDoc, { merge: true });
+    } else {
+      const parts = splitPayloadIntoChunks(jsonStr, FB_CHUNK_SIZE);
+      for (let i = 0; i < parts.length; i += 3) {
+        const batchWrites = parts.slice(i, i + 3).map((part, offset) => {
+          const idx = i + offset;
+          const chunkId = docId + '__chunk_' + idx;
+          return _fbDb.collection('classes').doc(chunkId).set({
+            ownerUid: user.uid,
+            isChunk: true,
+            parentClassId: classId,
+            chunkIndex: idx,
+            chunkData: part,
+            updatedAt: metaDoc.updatedAt
+          }, { merge: true });
+        });
+        await Promise.all(batchWrites);
+      }
+      metaDoc.isChunked = true;
+      metaDoc.chunkCount = parts.length;
+      metaDoc.payloadJson = '';
+      await _fbDb.collection('classes').doc(docId).set(metaDoc, { merge: true });
+    }
+    if (!isSilent && typeof showToast === 'function') {
+      const mbStr = (jsonStr.length / (1024 * 1024)).toFixed(2);
+      showToast(`☁️ कक्षा (${mbStr} MB फोटो/डेटा सहित) Firebase पर सुरक्षित सेव हो गई!`, 'success');
+    }
+    return true;
+  } catch(e) {
+    if (!isSilent && typeof showToast === 'function') showToast('⚠️ क्लाउड सेव त्रुटि: ' + e.message, 'warning');
+    return false;
+  }
+}
+
+function scheduleFirebaseCloudSync() {
+  if (!_fbDb || !_fbAuth || !_fbAuth.currentUser) return;
+  clearTimeout(_fbSyncTimer);
+  _fbSyncTimer = setTimeout(() => { syncActiveClassToFirebaseNow(true); }, 2500);
+}
+
+async function loadMyClassesFromFirebase() {
+  if (!_fbDb || !_fbAuth || !_fbAuth.currentUser) return;
+  const user = _fbAuth.currentUser;
+  try {
+    const snap = await _fbDb.collection('classes').where('ownerUid', '==', user.uid).get();
+    if (snap.empty) {
+      showAlert('☁️ अभी आपके अकाउंट (' + user.email + ') पर कोई क्लाउड कक्षा सेव नहीं मिली।', 'info');
+      return;
+    }
+
+    const manifests = [];
+    const chunksByClass = {};
+    snap.docs.forEach(doc => {
+      const d = doc.data();
+      if (!d) return;
+      if (d.isChunk && d.parentClassId) {
+        if (!chunksByClass[d.parentClassId]) chunksByClass[d.parentClassId] = {};
+        chunksByClass[d.parentClassId][Number(d.chunkIndex)] = d.chunkData || '';
+      } else if (d.classId) {
+        manifests.push(d);
+      }
+    });
+
+    const reg = getClassRegistry();
+    let count = 0;
+    let firstLoadedId = null;
+    for (const d of manifests) {
+      let fullJson = d.payloadJson || '';
+      if (d.isChunked && d.chunkCount > 0) {
+        const cMap = chunksByClass[d.classId] || {};
+        const assembled = [];
+        let missing = false;
+        for (let i = 0; i < d.chunkCount; i++) {
+          if (typeof cMap[i] !== 'string') { missing = true; break; }
+          assembled.push(cMap[i]);
+        }
+        if (missing) continue;
+        fullJson = assembled.join('');
+      }
+      if (!fullJson) continue;
+      const parsed = JSON.parse(fullJson);
+      const existing = reg.find(c => c.id === d.classId);
+      if (!existing) {
+        reg.push({ id: d.classId, name: d.className || 'कक्षा', ownerUid: user.uid, ownerEmail: user.email || '', updatedAt: d.updatedAt || Date.now() });
+      } else {
+        existing.ownerUid = user.uid;
+        existing.ownerEmail = user.email || '';
+      }
+      await saveClassToIndexedDB(d.classId, parsed);
+      try { localStorage.setItem(CLASS_DATA_PREFIX + d.classId, fullJson); } catch(e){}
+      if (!firstLoadedId) firstLoadedId = d.classId;
+      count++;
+    }
+    saveClassRegistry(reg);
+    if (firstLoadedId) await switchActiveClass(firstLoadedId);
+    updateClassSwitcherUI();
+    closeFirebaseAuthModal();
+    if (typeof showToast === 'function') showToast('📥 आपकी ' + count + ' कक्षाएँ (फोटो व PDF सहित) क्लाउड से लोड हो गईं!', 'success');
+  } catch(e) {
+    showAlert('❌ क्लाउड से लोड करने में त्रुटि: ' + e.message, 'warning');
+  }
+}
+
+function renderHeaderAuthAndLockPill() {
+  const host = document.getElementById('authHeaderContainer');
+  if (!host) return;
+  const cid = (typeof getActiveClassId === 'function') ? getActiveClassId() : 'cls_default';
+  const locked = hasClassPin(cid);
+  const unlocked = isClassPinUnlocked(cid);
+  const user = (_fbAuth && _fbAuth.currentUser) ? _fbAuth.currentUser : null;
+
+  let html = '';
+  if (locked) {
+    if (unlocked) {
+      html += '<button type="button" class="tool-btn" onclick="lockCurrentClassSession()" title="कक्षा को तुरंत PIN से लॉक करें" style="background:#fef3c7; color:#92400e; border:1px solid #f59e0b; padding:4px 8px; border-radius:5px; font-weight:800; cursor:pointer; margin-right:4px;">🔒 लॉक</button>';
+    } else {
+      html += '<button type="button" class="tool-btn" onclick="promptUnlockClassPin()" title="कक्षा अनलॉक करें" style="background:#fee2e2; color:#dc2626; border:1px solid #f87171; padding:4px 8px; border-radius:5px; font-weight:800; cursor:pointer; margin-right:4px;">🔓 अनलॉक</button>';
+    }
+  }
+  if (user) {
+    const shortEmail = (user.email || 'Cloud').split('@')[0].slice(0, 10);
+    html += `<button type="button" class="tool-btn" onclick="openFirebaseAuthModal()" title="${_escHtml(user.email || '')}" style="background:#dcfce7; color:#15803d; border:1px solid #4ade80; padding:4px 8px; border-radius:5px; font-weight:800; cursor:pointer;">☁️ ${_escHtml(shortEmail)}</button>`;
+  } else if (getSavedFirebaseConfig()) {
+    html += '<button type="button" class="tool-btn" onclick="openFirebaseAuthModal()" style="background:#eff6ff; color:#1d4ed8; border:1px solid #93c5fd; padding:4px 8px; border-radius:5px; font-weight:800; cursor:pointer;">🔥 लॉगिन</button>';
+  }
+  host.innerHTML = html;
+}
+
+function refreshSecuritySettingsUI() {
+  const cid = (typeof getActiveClassId === 'function') ? getActiveClassId() : 'cls_default';
+  const pinDesc = document.getElementById('secClassPinStatusDesc');
+  const lockBtn = document.getElementById('btnLockActiveClassNow');
+  if (pinDesc) {
+    pinDesc.textContent = hasClassPin(cid) ? '✅ इस कक्षा पर ऑफ़लाइन PIN सुरक्षा सक्रिय है।' : 'अभी इस कक्षा पर कोई PIN सेट नहीं है (कोई भी इसे बदल सकता है)।';
+  }
+  if (lockBtn) lockBtn.style.display = (hasClassPin(cid) && isClassPinUnlocked(cid)) ? 'inline-block' : 'none';
+
+  const adminDesc = document.getElementById('secAdminPinStatusDesc');
+  if (adminDesc) {
+    adminDesc.textContent = localStorage.getItem(ADMIN_MASTER_PIN_KEY)
+      ? '✅ स्कूल Admin Master PIN सक्रिय है।'
+      : 'अभी Admin Master PIN सेट नहीं है — सुरक्षा के लिए तुरंत सेट करें।';
+  }
+  const fbDesc = document.getElementById('secFirebaseStatusDesc');
+  if (fbDesc) {
+    const user = (_fbAuth && _fbAuth.currentUser) ? _fbAuth.currentUser : null;
+    if (!getSavedFirebaseConfig()) fbDesc.textContent = 'स्थिति: Firebase Config अभी नहीं जोड़ी गई है।';
+    else if (user) fbDesc.textContent = '✅ लॉगिन सक्रिय: ' + user.email;
+    else fbDesc.textContent = '⚠️ Firebase जुड़ा है — कृपया अपनी Personal Gmail से लॉगिन करें।';
+  }
+}
+
+function initSecurityAndFirebaseModules() {
+  try { _initReadOnlyEditInterceptor(); } catch(e){}
+  try { enforceActiveClassLockState(); } catch(e){}
+  try { initFirebaseSDKIfConfigured(); } catch(e){}
+  try { renderHeaderAuthAndLockPill(); } catch(e){}
+}
+</script>
 
   <!-- Toast Container -->
   <div id="toastContainer" role="status" aria-live="polite" aria-atomic="false" class="toast-container no-print"></div>
