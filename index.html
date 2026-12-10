@@ -2,7 +2,7 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="app-build-id" content="20261210201151">
+<meta name="app-build-id" content="20261210225542">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
 <!-- 📱 iOS & Android Progressive Web App (PWA) Capabilities -->
 <meta name="mobile-web-app-capable" content="yes">
@@ -2636,7 +2636,7 @@
       </div>
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
         <button type="button" id="roBtnUnlockPin" onclick="promptUnlockClassPin()" style="padding:6px 12px; background:#0284c7; color:#fff; border:none; border-radius:6px; font-size:12px; font-weight:800; cursor:pointer;">🔓 बदलाव हेतु अनलॉक करें</button>
-        <button type="button" id="roBtnOwnerLogin" onclick="openFirebaseAuthModal()" style="display:none; padding:6px 12px; background:#15803d; color:#fff; border:none; border-radius:6px; font-size:12px; font-weight:800; cursor:pointer;">🔥 मालिक Gmail से लॉगिन करें</button>
+        <button type="button" id="roBtnOwnerLogin" onclick="openFirebaseAuthModal()" style="display:none; padding:6px 12px; background:#15803d; color:#fff; border:none; border-radius:6px; font-size:12px; font-weight:800; cursor:pointer;">🔥 Gmail लॉगिन करें</button>
         <button type="button" id="roBtnForgotPin" onclick="openForgotClassPinView()" style="padding:6px 10px; background:#fff; color:#92400e; border:1px solid #f59e0b; border-radius:6px; font-size:11.5px; font-weight:800; cursor:pointer;">🔑 PIN भूल गए?</button>
       </div>
     </div>
@@ -14831,6 +14831,9 @@ function handleFieldInput(e) {
     const fullSess = `20${y1}-${y2}`;
     DB.classSettings.session = fullSess;
     document.querySelectorAll('[data-path="classSettings.session"]').forEach(inp => inp.value = fullSess);
+    try { if (typeof renderLiveCalmDashboard === 'function') renderLiveCalmDashboard(); } catch(e){}
+    try { if (typeof renderPeerGroupsWorkspace === 'function') renderPeerGroupsWorkspace(); } catch(e){}
+    try { if (typeof renderAttendanceRegister === 'function') renderAttendanceRegister(); } catch(e){}
   } else if (path === 'classSettings.session') {
     const m = val.match(/20(\d{2})[-–—/](\d{2})/);
     if (m) {
@@ -14839,6 +14842,9 @@ function handleFieldInput(e) {
       document.querySelectorAll('[data-path="classSettings.sessYear1"]').forEach(inp => inp.value = m[1]);
       document.querySelectorAll('[data-path="classSettings.sessYear2"]').forEach(inp => inp.value = m[2]);
     }
+    try { if (typeof renderLiveCalmDashboard === 'function') renderLiveCalmDashboard(); } catch(e){}
+    try { if (typeof renderPeerGroupsWorkspace === 'function') renderPeerGroupsWorkspace(); } catch(e){}
+    try { if (typeof renderAttendanceRegister === 'function') renderAttendanceRegister(); } catch(e){}
   } else if (path === 'classSettings.classOnly' || path === 'classSettings.sectionOnly') {
     const cls = (DB.classSettings && DB.classSettings.classOnly) ? DB.classSettings.classOnly.trim() : '';
     const sec = (DB.classSettings && DB.classSettings.sectionOnly) ? DB.classSettings.sectionOnly.trim() : '';
@@ -15226,11 +15232,11 @@ function saveDB() {
   saveTimer = setTimeout(saveDBDirect, 250);
 }
 
-function saveDBDirect() {
+function saveDBDirect(isSilent) {
   try {
     // 1. High-Capacity IndexedDB Save (Primary 500 MB+ Engine)
     saveToIndexedDB(DB);
-    try { if (typeof syncCurrentClassProfileOnSave === 'function') syncCurrentClassProfileOnSave(); } catch(e){}
+    try { if (typeof syncCurrentClassProfileOnSave === 'function') syncCurrentClassProfileOnSave(!isSilent); } catch(e){}
     try { if (typeof scheduleAutoTimeMachineSnapshot === 'function') scheduleAutoTimeMachineSnapshot(); } catch(e){}
     try { queueCloudSync(); } catch(syncErr){}
     // 2. Apps Script Drive Auto-Sync
@@ -23267,7 +23273,7 @@ function setActiveClassId(id) {
   localStorage.setItem(ACTIVE_CLASS_ID_KEY, id);
 }
 
-function syncCurrentClassProfileOnSave() {
+function syncCurrentClassProfileOnSave(allowOwnerClaim) {
   try {
     const curId = getActiveClassId();
     // 1. Primary High-Capacity Save into IndexedDB (500 MB+ quota)
@@ -23286,7 +23292,7 @@ function syncCurrentClassProfileOnSave() {
     if (item) {
       item.updatedAt = Date.now();
       if (DB.classSettings && DB.classSettings.classSec) item.name = DB.classSettings.classSec;
-      if (typeof _fbAuth !== 'undefined' && _fbAuth && _fbAuth.currentUser) {
+      if (allowOwnerClaim && typeof _fbAuth !== 'undefined' && _fbAuth && _fbAuth.currentUser) {
         if (!item.ownerUid) {
           item.ownerUid = _fbAuth.currentUser.uid;
           item.ownerEmail = _fbAuth.currentUser.email || '';
@@ -23427,10 +23433,14 @@ function promptNewClassProfile() {
   closeClassSwitcherDropdown();
   const modal = document.getElementById('newClassModal');
   const inp = document.getElementById('newClassNameInput');
+  const sessInp = document.getElementById('newClassSessionInput');
   const pinInp = document.getElementById('newClassPinOptionalInput');
   if (inp) {
     inp.value = '';
     inp.style.borderColor = '#cbd5e1';
+  }
+  if (sessInp) {
+    sessInp.value = (typeof DB !== 'undefined' && DB && DB.classSettings && DB.classSettings.session) ? DB.classSettings.session : '2026-27';
   }
   if (pinInp) {
     pinInp.value = '';
@@ -23457,9 +23467,11 @@ async function confirmAddNewClass() {
   }
 
   const inp = document.getElementById('newClassNameInput');
+  const sessInp = document.getElementById('newClassSessionInput');
   const pinInp = document.getElementById('newClassPinOptionalInput');
   if (!inp) return;
   let val = inp.value.trim();
+  const sessVal = (sessInp && sessInp.value) ? sessInp.value.trim() : ((typeof DB !== 'undefined' && DB && DB.classSettings && DB.classSettings.session) || '2026-27');
   if (!val) {
     inp.style.borderColor = '#ef4444';
     return;
@@ -23488,6 +23500,10 @@ async function confirmAddNewClass() {
   }
   reg.push(newMeta);
   saveClassRegistry(reg);
+
+  const newClassData = createFreshClassDB(val, sessVal);
+  if (typeof saveClassToIndexedDB === 'function') await saveClassToIndexedDB(newId, newClassData);
+  try { localStorage.setItem(CLASS_DATA_PREFIX + newId, JSON.stringify(newClassData)); } catch(e){}
 
   if (optPin && typeof _hashSecret === 'function' && typeof getClassLocksMap === 'function' && typeof saveClassLocksMap === 'function') {
     const locks = getClassLocksMap();
@@ -23631,7 +23647,19 @@ async function deleteClassProfile(classId, className) {
   }
 }
 
-function createFreshClassDB(className) {
+function applySessionToDB(targetDB, sessionStr) {
+  if (!targetDB) return;
+  if (!targetDB.classSettings) targetDB.classSettings = {};
+  const sess = String(sessionStr || '').trim() || '2026-27';
+  targetDB.classSettings.session = sess;
+  const m = sess.match(/20(\d{2})[-–—/](\d{2})/);
+  if (m) {
+    targetDB.classSettings.sessYear1 = m[1];
+    targetDB.classSettings.sessYear2 = m[2];
+  }
+}
+
+function createFreshClassDB(className, sessionStr) {
   const parsedCls = parseClassAndSection(className);
   const newDB = {
     inkColor: '#111111',
@@ -23670,6 +23698,7 @@ function createFreshClassDB(className) {
     testSeries: (typeof DEFAULT_TEST_SERIES !== 'undefined') ? JSON.parse(JSON.stringify(DEFAULT_TEST_SERIES)) : [],
     peerGroups: (typeof DEFAULT_PEER_GROUPS !== 'undefined') ? JSON.parse(JSON.stringify(DEFAULT_PEER_GROUPS)) : { groups: [] }
   };
+  applySessionToDB(newDB, sessionStr || ((typeof DB !== 'undefined' && DB && DB.classSettings && DB.classSettings.session) || '2026-27'));
   
   if (typeof createNewStudent === 'function') {
     for (let i = 1; i <= 45; i++) {
@@ -24124,6 +24153,7 @@ function connectGoogleDrive() {
         कक्षा व सेक्शन दर्ज करें (उदा. <strong>कक्षा 5-B</strong> या <strong>Class 4-A</strong>):
       </p>
       <input type="text" id="newClassNameInput" placeholder="उदा. कक्षा 5-B" style="width:100%; height:36px; padding:6px 10px; border:1.5px solid #cbd5e1; border-radius:6px; font-size:13px; font-weight:700; margin-bottom:8px; box-sizing:border-box; outline:none;" onkeydown="if(event.key==='Enter') confirmAddNewClass()">
+      <input type="text" id="newClassSessionInput" value="2026-27" placeholder="📅 सत्र (जैसे: 2026-27 या 2027-28)" style="width:100%; height:34px; padding:6px 10px; border:1.5px solid #cbd5e1; border-radius:6px; font-size:12.5px; font-weight:700; margin-bottom:8px; box-sizing:border-box; outline:none;" onkeydown="if(event.key==='Enter') confirmAddNewClass()">
       <input type="password" inputmode="numeric" maxlength="6" id="newClassPinOptionalInput" placeholder="🔒 वैकल्पिक 4–6 अंकों का PIN (खाली छोड़ सकते हैं)" style="width:100%; height:34px; padding:6px 10px; border:1.5px solid #cbd5e1; border-radius:6px; font-size:12px; font-weight:700; margin-bottom:14px; box-sizing:border-box; outline:none;" onkeydown="if(event.key==='Enter') confirmAddNewClass()">
       <div style="display:flex; justify-content:flex-end; gap:8px;">
         <button type="button" onclick="closeNewClassModal()" style="padding:6px 12px; border:1px solid #cbd5e1; background:#f8fafc; border-radius:6px; font-size:11.5px; font-weight:700; cursor:pointer;">Cancel</button>
@@ -24143,7 +24173,7 @@ function connectGoogleDrive() {
       </p>
       <div style="display:flex; flex-direction:column; gap:8px;">
         <button type="button" id="shieldBtnUnlockPin" onclick="promptUnlockClassPin()" style="padding:10px 14px; background:#0284c7; color:#ffffff; border:none; border-radius:8px; font-size:13.5px; font-weight:800; cursor:pointer;">🔓 PIN डालकर कक्षा खोलें</button>
-        <button type="button" id="shieldBtnOwnerLogin" onclick="openFirebaseAuthModal()" style="display:none; padding:10px 14px; background:#15803d; color:#ffffff; border:none; border-radius:8px; font-size:13.5px; font-weight:800; cursor:pointer;">🔥 मालिक Gmail से लॉगिन करें</button>
+        <button type="button" id="shieldBtnOwnerLogin" onclick="openFirebaseAuthModal()" style="display:none; padding:10px 14px; background:#15803d; color:#ffffff; border:none; border-radius:8px; font-size:13.5px; font-weight:800; cursor:pointer;">🔥 Gmail लॉगिन करें</button>
         <button type="button" id="shieldBtnForgotPin" onclick="openForgotClassPinView()" style="padding:8px 12px; background:#fef3c7; color:#92400e; border:1px solid #f59e0b; border-radius:8px; font-size:12px; font-weight:800; cursor:pointer;">🔑 PIN भूल गए? (Reset करें)</button>
       </div>
     </div>
@@ -24173,7 +24203,7 @@ function connectGoogleDrive() {
         <button type="button" onclick="closeSetClassPinModal()" style="background:transparent; border:none; font-size:16px; cursor:pointer;">✕</button>
       </div>
       <div id="setPinTargetClassLabel" style="font-size:12.5px; font-weight:800; color:#0284c7; margin-bottom:10px;"></div>
-      <label style="display:block; font-size:11.5px; font-weight:800; color:#334155; margin-bottom:4px;">शिक्षक का नाम (Owner Teacher)</label>
+      <label style="display:block; font-size:11.5px; font-weight:800; color:#334155; margin-bottom:4px;">शिक्षक का नाम</label>
       <input type="text" id="pinOwnerNameInput" placeholder="जैसे: श्री शर्मा जी" style="width:100%; padding:7px 10px; border:1.5px solid #cbd5e1; border-radius:6px; margin-bottom:10px; box-sizing:border-box; font-size:13px;">
       <label style="display:block; font-size:11.5px; font-weight:800; color:#334155; margin-bottom:4px;">नया 4–6 अंकों का कक्षा PIN दर्ज करें</label>
       <input type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" id="newClassPinInput" placeholder="उदा. 1234" style="width:100%; padding:7px 10px; border:1.5px solid #cbd5e1; border-radius:6px; margin-bottom:10px; box-sizing:border-box; font-size:14px; font-weight:800; letter-spacing:3px;">
@@ -24297,7 +24327,17 @@ function connectGoogleDrive() {
         </div>
         <div id="fbSignupNameWrap" style="display:none; margin-bottom:8px;">
           <label style="display:block; font-size:11.5px; font-weight:800; color:#334155; margin-bottom:3px;">शिक्षक का नाम</label>
-          <input type="text" autocomplete="off" id="fbTeacherNameInput" placeholder="जैसे: श्री शर्मा जी" style="width:100%; padding:7px 10px; border:1.5px solid #cbd5e1; border-radius:6px; box-sizing:border-box; font-size:13px;">
+          <input type="text" autocomplete="off" id="fbTeacherNameInput" placeholder="जैसे: श्री शर्मा जी" style="width:100%; padding:7px 10px; border:1.5px solid #cbd5e1; border-radius:6px; margin-bottom:8px; box-sizing:border-box; font-size:13px;">
+          <div style="display:flex; gap:8px;">
+            <div style="flex:1;">
+              <label style="display:block; font-size:11.5px; font-weight:800; color:#334155; margin-bottom:3px;">आपकी कक्षा व सेक्शन</label>
+              <input type="text" autocomplete="off" id="fbSignupClassInput" placeholder="जैसे: 1-A या II-B" style="width:100%; padding:7px 10px; border:1.5px solid #cbd5e1; border-radius:6px; box-sizing:border-box; font-size:13px; font-weight:700;">
+            </div>
+            <div style="width:118px;">
+              <label style="display:block; font-size:11.5px; font-weight:800; color:#334155; margin-bottom:3px;">सत्र (Session)</label>
+              <input type="text" autocomplete="off" id="fbSignupSessionInput" value="2026-27" placeholder="2026-27" style="width:100%; padding:7px 10px; border:1.5px solid #cbd5e1; border-radius:6px; box-sizing:border-box; font-size:13px; font-weight:700; text-align:center;">
+            </div>
+          </div>
         </div>
         <label style="display:block; font-size:11.5px; font-weight:800; color:#334155; margin-bottom:3px;">अपनी निजी Gmail (Personal Email)</label>
         <input type="email" autocomplete="off" name="mcd_fb_email_nocache" id="fbEmailInput" placeholder="teacher@gmail.com" style="width:100%; padding:7px 10px; border:1.5px solid #cbd5e1; border-radius:6px; margin-bottom:8px; box-sizing:border-box; font-size:13px;">
@@ -24719,8 +24759,12 @@ function isClassAccessBlocked(classId) {
 function _maskEmailForPrivacy(email) {
   const s = String(email || '').trim();
   const at = s.indexOf('@');
-  if (at <= 1) return s ? '***' : 'मालिक शिक्षक';
+  if (at <= 1) return s ? '***' : '';
   return s.slice(0, 2) + '***' + s.slice(at);
+}
+
+function handleViewIconUnlockClick() {
+  _requireActiveClassUnlocked('बदलाव करने');
 }
 
 function _requireActiveClassUnlocked(actionLabel) {
@@ -24729,10 +24773,11 @@ function _requireActiveClassUnlocked(actionLabel) {
   if (!blk.blocked) return true;
   if (blk.reason === 'pin') {
     if (typeof promptUnlockClassPin === 'function') promptUnlockClassPin(cid);
-    if (typeof showToast === 'function') showToast('🔒 ' + (actionLabel || 'इस कार्य') + ' के लिए पहले कक्षा का PIN दर्ज करें!', 'warning');
+    if (typeof showToast === 'function') showToast('🔒 बदलाव के लिए PIN / Gmail लॉगिन करें!', 'warning');
   } else {
     if (typeof openFirebaseAuthModal === 'function') openFirebaseAuthModal();
-    if (typeof showToast === 'function') showToast('🔒 यह कक्षा केवल मालिक शिक्षक (' + _maskEmailForPrivacy(blk.ownerEmail) + ') के लॉगिन होने पर बदलेगी!', 'warning');
+    const hint = blk.ownerEmail ? ' (' + _maskEmailForPrivacy(blk.ownerEmail) + ')' : '';
+    if (typeof showToast === 'function') showToast('🔒 बदलाव के लिए PIN / Gmail लॉगिन करें' + hint, 'warning');
   }
   return false;
 }
@@ -24740,41 +24785,13 @@ function _requireActiveClassUnlocked(actionLabel) {
 function enforceActiveClassLockState() {
   const cid = (typeof getActiveClassId === 'function') ? getActiveClassId() : 'cls_default';
   const shield = document.getElementById('classLockShield');
-  if (shield) shield.style.display = 'none'; // Never hide content: allow Read-Only viewing!
+  if (shield) shield.style.display = 'none';
 
+  // Big yellow banner stays hidden — compact '👁️ View' icon in header handles View-Only mode cleanly
   const roBanner = document.getElementById('readOnlyLockBanner');
-  const reg = (typeof getClassRegistry === 'function') ? getClassRegistry() : [];
-  const meta = reg.find(c => c.id === cid);
-  const label = meta ? meta.name : 'कक्षा';
-  const blk = getClassBlockReason(cid);
+  if (roBanner) roBanner.style.display = 'none';
 
-  if (blk.blocked) {
-    const titleEl = document.getElementById('roBannerTitle');
-    const descEl = document.getElementById('roBannerDesc');
-    const btnPin = document.getElementById('roBtnUnlockPin');
-    const btnOwner = document.getElementById('roBtnOwnerLogin');
-    const btnForgot = document.getElementById('roBtnForgotPin');
-    if (blk.reason === 'owner') {
-      if (titleEl) titleEl.textContent = '👁️ केवल देखने का मोड: ' + label + ' (' + _maskEmailForPrivacy(blk.ownerEmail) + ' हेतु सुरक्षित)';
-      if (descEl) descEl.textContent = 'आप रजिस्टर देख व प्रिंट कर सकते हैं। बदलाव करने के लिए मालिक शिक्षक की Gmail से लॉगिन करें।';
-      if (btnOwner) btnOwner.style.display = 'inline-block';
-      if (btnPin) {
-        btnPin.style.display = localStorage.getItem(ADMIN_MASTER_PIN_KEY) ? 'inline-block' : 'none';
-        btnPin.textContent = '👑 Admin PIN से खोलें';
-      }
-      if (btnForgot) btnForgot.style.display = 'none';
-    } else {
-      const ownerTag = (getClassLocksMap()[cid] && getClassLocksMap()[cid].ownerName) ? (' — ' + getClassLocksMap()[cid].ownerName) : '';
-      if (titleEl) titleEl.textContent = '👁️ केवल देखने का मोड: ' + label + ownerTag;
-      if (descEl) descEl.textContent = 'आप पूरा काम देख व प्रिंट कर सकते हैं, लेकिन किसी भी बदलाव पर शिक्षक PIN माँगा जाएगा।';
-      if (btnPin) { btnPin.style.display = 'inline-block'; btnPin.textContent = '🔓 बदलाव हेतु अनलॉक करें'; }
-      if (btnOwner) btnOwner.style.display = 'none';
-      if (btnForgot) btnForgot.style.display = 'inline-block';
-    }
-    if (roBanner) roBanner.style.display = 'flex';
-  } else {
-    if (roBanner) roBanner.style.display = 'none';
-  }
+  const blk = getClassBlockReason(cid);
 
   // Toggle safe readOnly protection on workspace inputs (preserving native readonly controls)
   try {
@@ -25477,7 +25494,7 @@ function copyRecommendedFirestoreRules() {
 }
 
 function clearFirebaseAuthInputs() {
-  ['fbEmailInput', 'fbPasswordInput', 'fbTeacherNameInput'].forEach(id => {
+  ['fbEmailInput', 'fbPasswordInput', 'fbTeacherNameInput', 'fbSignupClassInput'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.value = '';
   });
@@ -25485,6 +25502,8 @@ function clearFirebaseAuthInputs() {
 
 async function openFirebaseAuthModal() {
   clearFirebaseAuthInputs();
+  const sessInp = document.getElementById('fbSignupSessionInput');
+  if (sessInp) sessInp.value = (typeof DB !== 'undefined' && DB && DB.classSettings && DB.classSettings.session) ? DB.classSettings.session : '2026-27';
   document.getElementById('firebaseAuthModal').style.display = 'flex';
   const msg = document.getElementById('fbAuthMsgBox');
   if (msg) { msg.style.display = 'none'; msg.textContent = ''; }
@@ -25501,6 +25520,10 @@ function closeFirebaseAuthModal() {
 function setFirebaseAuthMode(mode) {
   _fbAuthMode = mode;
   document.getElementById('fbSignupNameWrap').style.display = (mode === 'signup') ? 'block' : 'none';
+  if (mode === 'signup') {
+    const sessInp = document.getElementById('fbSignupSessionInput');
+    if (sessInp && !sessInp.value) sessInp.value = (typeof DB !== 'undefined' && DB && DB.classSettings && DB.classSettings.session) ? DB.classSettings.session : '2026-27';
+  }
   document.getElementById('btnFbAuthSubmit').textContent = (mode === 'signup') ? 'अकाउंट बनाएँ ✓' : 'लॉगिन करें ✓';
   document.getElementById('btnFbModeLogin').style.background = (mode === 'login') ? '#ffffff' : 'transparent';
   document.getElementById('btnFbModeLogin').style.color = (mode === 'login') ? '#15803d' : '#475569';
@@ -25532,13 +25555,26 @@ async function submitFirebaseAuthForm() {
   const email = (document.getElementById('fbEmailInput').value || '').trim();
   const pass = document.getElementById('fbPasswordInput').value || '';
   const name = (document.getElementById('fbTeacherNameInput').value || '').trim();
+  const signupClsEl = document.getElementById('fbSignupClassInput');
+  const signupSessEl = document.getElementById('fbSignupSessionInput');
+  let signupCls = signupClsEl ? (signupClsEl.value || '').trim() : '';
+  const signupSess = (signupSessEl && signupSessEl.value) ? signupSessEl.value.trim() : '2026-27';
+
   if (!email || pass.length < 6) {
     _showFbMsg('⚠️ सही Gmail और कम से कम 6 अक्षरों का पासवर्ड दर्ज करें।', false);
     return;
   }
+  if (_fbAuthMode === 'signup' && !signupCls) {
+    _showFbMsg('⚠️ कृपया अपनी कक्षा व सेक्शन दर्ज करें (जैसे: 1-A या II-B)।', false);
+    return;
+  }
+  if (_fbAuthMode === 'signup' && signupCls && !signupCls.toLowerCase().startsWith('class') && !signupCls.startsWith('कक्षा')) {
+    signupCls = 'कक्षा ' + signupCls;
+  }
+  const wasSignup = (_fbAuthMode === 'signup');
   try {
     let signedUser = null;
-    if (_fbAuthMode === 'signup') {
+    if (wasSignup) {
       const cred = await _fbAuth.createUserWithEmailAndPassword(email, pass);
       signedUser = cred && cred.user ? cred.user : _fbAuth.currentUser;
       if (name && signedUser && signedUser.updateProfile) await signedUser.updateProfile({ displayName: name });
@@ -25558,13 +25594,31 @@ async function submitFirebaseAuthForm() {
       return;
     }
     enforceCompulsoryLoginGate();
-    _showFbMsg(_fbAuthMode === 'signup' ? '✅ नया शिक्षक अकाउंट स्वीकृत व लॉगिन हो गया!' : '✅ सफलतापूर्वक लॉगिन हो गया!', true);
+    if (wasSignup && signupCls && typeof createFreshClassDB === 'function' && typeof getClassRegistry === 'function') {
+      const newClsId = 'cls_' + Date.now();
+      const reg = getClassRegistry();
+      reg.push({
+        id: newClsId,
+        name: signupCls,
+        ownerUid: signedUser.uid,
+        ownerEmail: signedUser.email || email,
+        updatedAt: Date.now()
+      });
+      saveClassRegistry(reg);
+      const freshDB = createFreshClassDB(signupCls, signupSess);
+      if (name && freshDB.classSettings && freshDB.classSettings.f2) freshDB.classSettings.f2.classTeacher = name;
+      if (typeof applyClassIdentityToDB === 'function') applyClassIdentityToDB(freshDB, signupCls, true);
+      if (typeof saveClassToIndexedDB === 'function') await saveClassToIndexedDB(newClsId, freshDB);
+      try { localStorage.setItem(CLASS_DATA_PREFIX + newClsId, JSON.stringify(freshDB)); } catch(e){}
+      if (typeof switchActiveClass === 'function') await switchActiveClass(newClsId);
+      if (typeof syncActiveClassToFirebaseNow === 'function') await syncActiveClassToFirebaseNow(true);
+    } else if (typeof loadMyClassesFromFirebase === 'function') {
+      try { await loadMyClassesFromFirebase(true); } catch(e){}
+    }
+    _showFbMsg(wasSignup ? '✅ नया शिक्षक अकाउंट, कक्षा व सत्र तैयार हो गए!' : '✅ सफलतापूर्वक लॉगिन हो गया!', true);
     refreshFirebaseModalPane();
     renderHeaderAuthAndLockPill();
     closeFirebaseAuthModal();
-    if (typeof loadMyClassesFromFirebase === 'function') {
-      try { await loadMyClassesFromFirebase(true); } catch(e){}
-    }
     if (typeof showToast === 'function') showToast('✅ स्वागत है! आपका सुरक्षित पोर्टफोलियो खुल गया है।', 'success');
   } catch(e) {
     _showFbMsg('❌ त्रुटि: ' + (e.message || e.code), false);
@@ -25759,9 +25813,13 @@ function renderHeaderAuthAndLockPill() {
   const cid = (typeof getActiveClassId === 'function') ? getActiveClassId() : 'cls_default';
   const locked = hasClassPin(cid);
   const unlocked = isClassPinUnlocked(cid);
+  const blk = (typeof getClassBlockReason === 'function') ? getClassBlockReason(cid) : { blocked: false };
   const user = (_fbAuth && _fbAuth.currentUser) ? _fbAuth.currentUser : null;
 
   let html = '';
+  if (blk && blk.blocked) {
+    html += '<button type="button" id="headerViewOnlyPill" class="tool-btn" onclick="handleViewIconUnlockClick()" title="केवल देखने का मोड — बदलाव के लिए PIN / Gmail लॉगिन करें" style="background:#fef3c7; color:#92400e; border:1px solid #f59e0b; padding:4px 8px; border-radius:5px; font-weight:800; cursor:pointer; margin-right:4px;">👁️ View</button>';
+  }
   if (locked) {
     if (unlocked) {
       html += '<button type="button" class="tool-btn" onclick="lockCurrentClassSession()" title="कक्षा को तुरंत PIN से लॉक करें" style="background:#fef3c7; color:#92400e; border:1px solid #f59e0b; padding:4px 8px; border-radius:5px; font-weight:800; cursor:pointer; margin-right:4px;">🔒 लॉक</button>';
@@ -25802,7 +25860,7 @@ function refreshSecuritySettingsUI() {
   }
 }
 
-const CURRENT_APP_BUILD_ID = '20261210201151';
+const CURRENT_APP_BUILD_ID = '20261210225542';
 let _pendingUpdateBuildId = '';
 let _lastUpdateCheckTs = 0;
 
