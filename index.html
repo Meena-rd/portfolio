@@ -2,6 +2,7 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
+<meta name="app-build-id" content="20261210201151">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
 <!-- 📱 iOS & Android Progressive Web App (PWA) Capabilities -->
 <meta name="mobile-web-app-capable" content="yes">
@@ -2456,6 +2457,12 @@
     .modal-body {
       padding: 8px !important;
     }
+  }
+  body.auth-gate-locked #workspace,
+  body.auth-gate-locked .top-toolbar,
+  body.auth-gate-locked #aiAssistantFab {
+    visibility: hidden !important;
+    pointer-events: none !important;
   }
 </style>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -24169,10 +24176,10 @@ function connectGoogleDrive() {
       <label style="display:block; font-size:11.5px; font-weight:800; color:#334155; margin-bottom:4px;">शिक्षक का नाम (Owner Teacher)</label>
       <input type="text" id="pinOwnerNameInput" placeholder="जैसे: श्री शर्मा जी" style="width:100%; padding:7px 10px; border:1.5px solid #cbd5e1; border-radius:6px; margin-bottom:10px; box-sizing:border-box; font-size:13px;">
       <label style="display:block; font-size:11.5px; font-weight:800; color:#334155; margin-bottom:4px;">नया 4–6 अंकों का कक्षा PIN दर्ज करें</label>
-      <input type="password" inputmode="numeric" maxlength="6" id="newClassPinInput" placeholder="उदा. 1234" style="width:100%; padding:7px 10px; border:1.5px solid #cbd5e1; border-radius:6px; margin-bottom:10px; box-sizing:border-box; font-size:14px; font-weight:800; letter-spacing:3px;">
+      <input type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" id="newClassPinInput" placeholder="उदा. 1234" style="width:100%; padding:7px 10px; border:1.5px solid #cbd5e1; border-radius:6px; margin-bottom:10px; box-sizing:border-box; font-size:14px; font-weight:800; letter-spacing:3px;">
       <label style="display:block; font-size:11.5px; font-weight:800; color:#334155; margin-bottom:4px;">सुरक्षा सवाल (PIN भूलने पर रीसेट के लिए)</label>
       <input type="text" id="pinSecurityQInput" value="मेरा गुप्त कोड / मोबाइल के अंतिम 4 अंक?" style="width:100%; padding:7px 10px; border:1.5px solid #cbd5e1; border-radius:6px; margin-bottom:8px; box-sizing:border-box; font-size:12px;">
-      <input type="text" id="pinSecurityAInput" placeholder="गुप्त उत्तर लिखें (जैसे: 9876 या दिल्ली)" style="width:100%; padding:7px 10px; border:1.5px solid #cbd5e1; border-radius:6px; margin-bottom:10px; box-sizing:border-box; font-size:12.5px;">
+      <input type="text" autocomplete="off" id="pinSecurityAInput" placeholder="गुप्त उत्तर लिखें (जैसे: 9876 या दिल्ली)" style="width:100%; padding:7px 10px; border:1.5px solid #cbd5e1; border-radius:6px; margin-bottom:10px; box-sizing:border-box; font-size:12.5px;">
       <div id="pinRecoveryCodeBox" style="background:#f0fdf4; border:1.5px dashed #22c55e; border-radius:8px; padding:10px; margin-bottom:12px;">
         <div style="font-size:11px; font-weight:800; color:#166534;">🛡️ आपका निजी Recovery Code (PIN भूलने पर काम आएगा):</div>
         <div id="generatedRecoveryCodeText" style="font-size:16px; font-weight:900; color:#15803d; letter-spacing:1.5px; margin:4px 0;">MCD-0000-0000</div>
@@ -24198,7 +24205,7 @@ function connectGoogleDrive() {
       <div id="unlockPinClassLabel" style="font-size:12.5px; font-weight:800; color:#0284c7; margin-bottom:10px;"></div>
 
       <div id="unlockPinEntryPane">
-        <input type="password" inputmode="numeric" maxlength="6" id="unlockClassPinInput" placeholder="4–6 अंकों का PIN दर्ज करें" style="width:100%; padding:9px 12px; border:1.5px solid #cbd5e1; border-radius:7px; font-size:15px; font-weight:800; letter-spacing:3px; box-sizing:border-box; margin-bottom:8px;" onkeydown="if(event.key==='Enter') submitUnlockClassPin()">
+        <input type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" id="unlockClassPinInput" placeholder="4–6 अंकों का PIN दर्ज करें" style="width:100%; padding:9px 12px; border:1.5px solid #cbd5e1; border-radius:7px; font-size:15px; font-weight:800; letter-spacing:3px; box-sizing:border-box; margin-bottom:8px;" onkeydown="if(event.key==='Enter') submitUnlockClassPin()">
         <div id="unlockPinErrorMsg" style="display:none; color:#dc2626; font-size:11.5px; font-weight:800; margin-bottom:8px;"></div>
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:8px;">
           <button type="button" onclick="openForgotClassPinView()" style="background:transparent; border:none; color:#b45309; font-size:11.5px; font-weight:800; cursor:pointer; text-decoration:underline; padding:0;">🔑 PIN भूल गए?</button>
@@ -24214,8 +24221,8 @@ function connectGoogleDrive() {
           <option value="admin">👑 स्कूल Admin Master PIN से</option>
         </select>
         <div id="forgotPinQuestionHint" style="display:none; font-size:11.5px; font-weight:800; color:#0369a1; margin-bottom:6px;"></div>
-        <input type="text" id="forgotPinVerifyInput" placeholder="Recovery Code (जैसे MCD-1234-5678)" style="width:100%; padding:7px 10px; border:1.5px solid #cbd5e1; border-radius:6px; font-size:12.5px; font-weight:700; box-sizing:border-box; margin-bottom:8px;">
-        <input type="password" inputmode="numeric" maxlength="6" id="forgotPinNewPinInput" placeholder="नया 4–6 अंकों का PIN लिखें" style="width:100%; padding:7px 10px; border:1.5px solid #cbd5e1; border-radius:6px; font-size:13px; font-weight:800; box-sizing:border-box; margin-bottom:8px;">
+        <input type="text" autocomplete="off" id="forgotPinVerifyInput" placeholder="Recovery Code (जैसे MCD-1234-5678)" style="width:100%; padding:7px 10px; border:1.5px solid #cbd5e1; border-radius:6px; font-size:12.5px; font-weight:700; box-sizing:border-box; margin-bottom:8px;">
+        <input type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" id="forgotPinNewPinInput" placeholder="नया 4–6 अंकों का PIN लिखें" style="width:100%; padding:7px 10px; border:1.5px solid #cbd5e1; border-radius:6px; font-size:13px; font-weight:800; box-sizing:border-box; margin-bottom:8px;">
         <div id="forgotPinErrorMsg" style="display:none; color:#dc2626; font-size:11.5px; font-weight:800; margin-bottom:8px;"></div>
         <div style="display:flex; justify-content:space-between; gap:8px;">
           <button type="button" onclick="backToPinEntryView()" style="padding:7px 12px; background:#f1f5f9; border:none; border-radius:6px; font-size:12px; font-weight:700; cursor:pointer;">← वापस</button>
@@ -24230,8 +24237,8 @@ function connectGoogleDrive() {
     <div style="background:#ffffff; border-radius:12px; padding:18px; width:min(360px, 94vw); border:1.5px solid #ca8a04; font-family:'Mukta','Segoe UI',Arial,sans-serif;">
       <div style="font-size:15px; font-weight:900; color:#854d0e; margin-bottom:8px;">👑 स्कूल Admin Master PIN</div>
       <p style="font-size:11.5px; color:#475569; margin:0 0 10px 0;">यह Master PIN केवल मुख्य शिक्षक/प्रधानाध्यापक के पास रखें। इससे कोई भी भूला हुआ क्लास PIN रीसेट व सुरक्षित Archive किया जा सकेगा।</p>
-      <input type="password" inputmode="numeric" maxlength="8" id="existingAdminPinVerifyInput" placeholder="मौजूदा Master PIN (यदि पहले से सेट है)" style="display:none; width:100%; padding:7px 10px; border:1.5px solid #cbd5e1; border-radius:6px; margin-bottom:8px; box-sizing:border-box;">
-      <input type="password" inputmode="numeric" maxlength="8" id="newAdminPinInput" placeholder="नया Master PIN (4–8 अंक)" style="width:100%; padding:7px 10px; border:1.5px solid #cbd5e1; border-radius:6px; margin-bottom:12px; box-sizing:border-box; font-weight:800; letter-spacing:2px;">
+      <input type="password" inputmode="numeric" maxlength="8" autocomplete="new-password" id="existingAdminPinVerifyInput" placeholder="मौजूदा Master PIN (यदि पहले से सेट है)" style="display:none; width:100%; padding:7px 10px; border:1.5px solid #cbd5e1; border-radius:6px; margin-bottom:8px; box-sizing:border-box;">
+      <input type="password" inputmode="numeric" maxlength="8" autocomplete="new-password" id="newAdminPinInput" placeholder="नया Master PIN (4–8 अंक)" style="width:100%; padding:7px 10px; border:1.5px solid #cbd5e1; border-radius:6px; margin-bottom:12px; box-sizing:border-box; font-weight:800; letter-spacing:2px;">
       <div style="display:flex; justify-content:flex-end; gap:8px;">
         <button type="button" onclick="closeAdminPinSetupModal()" style="padding:7px 12px; background:#f1f5f9; border:none; border-radius:6px; font-size:12px; font-weight:700; cursor:pointer;">रद्द करें</button>
         <button type="button" onclick="saveAdminMasterPin()" style="padding:7px 14px; background:#ca8a04; color:#ffffff; border:none; border-radius:6px; font-size:12px; font-weight:800; cursor:pointer;">Master PIN सेव करें</button>
@@ -24253,6 +24260,23 @@ function connectGoogleDrive() {
   </div>
 
   <!-- ================= 🔥 FIREBASE CLOUD LOGIN & SETUP MODALS ================= -->
+  <!-- ================= 🔐 COMPULSORY TEACHER LOGIN & ALLOWLIST GATE ================= -->
+  <div class="modal-backdrop" id="compulsoryLoginGate" style="display:none; z-index:999990; background:linear-gradient(135deg, rgba(15,23,42,0.97), rgba(30,41,59,0.97)); backdrop-filter:blur(8px); align-items:center; justify-content:center; padding:14px;">
+    <div style="background:#ffffff; border-radius:14px; padding:22px; width:min(430px, 95vw); box-shadow:0 25px 60px rgba(0,0,0,0.55); border:2px solid #15803d; font-family:'Mukta','Segoe UI',Arial,sans-serif; text-align:center;">
+      <div style="font-size:34px; line-height:1; margin-bottom:8px;">🔐</div>
+      <div style="font-size:17px; font-weight:900; color:#0f172a; margin-bottom:4px;">MCD पोर्टफोलियो — सुरक्षित शिक्षक प्रवेश</div>
+      <div style="font-size:12px; font-weight:700; color:#15803d; margin-bottom:12px;">Compulsory Teacher Login & Admin Allowlist</div>
+      <div id="gateStatusMessage" style="background:#f0fdf4; border:1px solid #bbf7d0; color:#166534; border-radius:8px; padding:10px; font-size:12px; font-weight:700; margin-bottom:14px; text-align:left; line-height:1.5;">
+        आगे बढ़ने के लिए अपनी <strong>अधिकृत (Admin द्वारा अनुमत) Personal Gmail</strong> से लॉगिन करें। बिना अनुमति के ऐप नहीं खुलेगा।
+      </div>
+      <button type="button" id="btnOpenGateLogin" onclick="openFirebaseAuthModal()" style="width:100%; padding:11px 16px; background:#15803d; color:#ffffff; border:none; border-radius:8px; font-size:14px; font-weight:900; cursor:pointer; box-shadow:0 4px 12px rgba(21,128,61,0.3);">🔥 अपनी Gmail से लॉगिन करें / साइन-अप करें</button>
+      <div style="margin-top:12px; font-size:11px; color:#64748b; text-align:left; background:#f8fafc; padding:8px 10px; border-radius:7px; border:1px solid #e2e8f0; line-height:1.45;">
+        💡 <strong>स्कूल कंप्यूटर पर:</strong> अपना काम खत्म होते ही ऊपर से <strong>लॉगआउट</strong> ज़रूर करें ताकि अगला शिक्षक अपनी Gmail से लॉगिन कर सके।<br>
+        📱 <strong>पर्सनल मोबाइल पर:</strong> एक बार लॉगिन के बाद आपका डेटा मोबाइल व क्लाउड दोनों में सिंक रहेगा।
+      </div>
+    </div>
+  </div>
+
   <div class="modal-backdrop" id="firebaseAuthModal" style="display:none; z-index:999998; background:rgba(15,23,42,0.72); backdrop-filter:blur(3px); align-items:center; justify-content:center;" onclick="if(event.target===this) closeFirebaseAuthModal()">
     <div style="background:#ffffff; border-radius:12px; padding:18px; width:min(410px, 95vw); max-height:90vh; overflow-y:auto; box-shadow:0 24px 50px rgba(0,0,0,0.4); border:1.5px solid #15803d; font-family:'Mukta','Segoe UI',Arial,sans-serif;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
@@ -24273,12 +24297,12 @@ function connectGoogleDrive() {
         </div>
         <div id="fbSignupNameWrap" style="display:none; margin-bottom:8px;">
           <label style="display:block; font-size:11.5px; font-weight:800; color:#334155; margin-bottom:3px;">शिक्षक का नाम</label>
-          <input type="text" id="fbTeacherNameInput" placeholder="जैसे: श्री शर्मा जी" style="width:100%; padding:7px 10px; border:1.5px solid #cbd5e1; border-radius:6px; box-sizing:border-box; font-size:13px;">
+          <input type="text" autocomplete="off" id="fbTeacherNameInput" placeholder="जैसे: श्री शर्मा जी" style="width:100%; padding:7px 10px; border:1.5px solid #cbd5e1; border-radius:6px; box-sizing:border-box; font-size:13px;">
         </div>
         <label style="display:block; font-size:11.5px; font-weight:800; color:#334155; margin-bottom:3px;">अपनी निजी Gmail (Personal Email)</label>
-        <input type="email" id="fbEmailInput" placeholder="teacher@gmail.com" style="width:100%; padding:7px 10px; border:1.5px solid #cbd5e1; border-radius:6px; margin-bottom:8px; box-sizing:border-box; font-size:13px;">
+        <input type="email" autocomplete="off" name="mcd_fb_email_nocache" id="fbEmailInput" placeholder="teacher@gmail.com" style="width:100%; padding:7px 10px; border:1.5px solid #cbd5e1; border-radius:6px; margin-bottom:8px; box-sizing:border-box; font-size:13px;">
         <label style="display:block; font-size:11.5px; font-weight:800; color:#334155; margin-bottom:3px;">पासवर्ड (कम से कम 6 अक्षर)</label>
-        <input type="password" id="fbPasswordInput" placeholder="••••••••" style="width:100%; padding:7px 10px; border:1.5px solid #cbd5e1; border-radius:6px; margin-bottom:8px; box-sizing:border-box; font-size:13px;" onkeydown="if(event.key==='Enter') submitFirebaseAuthForm()">
+        <input type="password" autocomplete="new-password" name="mcd_fb_pass_nocache" id="fbPasswordInput" placeholder="••••••••" style="width:100%; padding:7px 10px; border:1.5px solid #cbd5e1; border-radius:6px; margin-bottom:8px; box-sizing:border-box; font-size:13px;" onkeydown="if(event.key==='Enter') submitFirebaseAuthForm()">
         <div id="fbAuthMsgBox" style="display:none; font-size:11.5px; font-weight:700; padding:7px 10px; border-radius:6px; margin-bottom:8px;"></div>
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
           <button type="button" onclick="sendFirebaseForgotPassword()" style="background:transparent; border:none; color:#0284c7; font-size:11.5px; font-weight:800; cursor:pointer; text-decoration:underline; padding:0;">🔑 पासवर्ड भूल गए? (Gmail Reset)</button>
@@ -24692,6 +24716,13 @@ function isClassAccessBlocked(classId) {
   return getClassBlockReason(classId).blocked;
 }
 
+function _maskEmailForPrivacy(email) {
+  const s = String(email || '').trim();
+  const at = s.indexOf('@');
+  if (at <= 1) return s ? '***' : 'मालिक शिक्षक';
+  return s.slice(0, 2) + '***' + s.slice(at);
+}
+
 function _requireActiveClassUnlocked(actionLabel) {
   const cid = (typeof getActiveClassId === 'function') ? getActiveClassId() : 'cls_default';
   const blk = getClassBlockReason(cid);
@@ -24701,7 +24732,7 @@ function _requireActiveClassUnlocked(actionLabel) {
     if (typeof showToast === 'function') showToast('🔒 ' + (actionLabel || 'इस कार्य') + ' के लिए पहले कक्षा का PIN दर्ज करें!', 'warning');
   } else {
     if (typeof openFirebaseAuthModal === 'function') openFirebaseAuthModal();
-    if (typeof showToast === 'function') showToast('🔒 यह कक्षा केवल ' + blk.ownerEmail + ' से लॉगिन होने पर खुलेगी!', 'warning');
+    if (typeof showToast === 'function') showToast('🔒 यह कक्षा केवल मालिक शिक्षक (' + _maskEmailForPrivacy(blk.ownerEmail) + ') के लॉगिन होने पर बदलेगी!', 'warning');
   }
   return false;
 }
@@ -24724,7 +24755,7 @@ function enforceActiveClassLockState() {
     const btnOwner = document.getElementById('roBtnOwnerLogin');
     const btnForgot = document.getElementById('roBtnForgotPin');
     if (blk.reason === 'owner') {
-      if (titleEl) titleEl.textContent = '👁️ केवल देखने का मोड: ' + label + ' (' + blk.ownerEmail + ' हेतु सुरक्षित)';
+      if (titleEl) titleEl.textContent = '👁️ केवल देखने का मोड: ' + label + ' (' + _maskEmailForPrivacy(blk.ownerEmail) + ' हेतु सुरक्षित)';
       if (descEl) descEl.textContent = 'आप रजिस्टर देख व प्रिंट कर सकते हैं। बदलाव करने के लिए मालिक शिक्षक की Gmail से लॉगिन करें।';
       if (btnOwner) btnOwner.style.display = 'inline-block';
       if (btnPin) {
@@ -24882,6 +24913,10 @@ function openSetClassPinModal() {
 function closeSetClassPinModal() {
   const m = document.getElementById('setClassPinModal');
   if (m) m.style.display = 'none';
+  ['newClassPinInput', 'pinSecurityAInput'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
 }
 
 function saveRecoveryCodeToWhatsApp() {
@@ -24949,6 +24984,10 @@ function promptUnlockClassPin(classId, labelOverride) {
 function closeClassPinUnlockModal() {
   const m = document.getElementById('classPinUnlockModal');
   if (m) m.style.display = 'none';
+  ['unlockClassPinInput', 'forgotPinVerifyInput', 'forgotPinNewPinInput'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
 }
 async function submitUnlockClassPin() {
   const cid = _pendingUnlockClassId || (typeof getActiveClassId === 'function' ? getActiveClassId() : 'cls_default');
@@ -25054,6 +25093,10 @@ function openAdminPinSetupModal() {
 }
 function closeAdminPinSetupModal() {
   document.getElementById('adminPinSetupModal').style.display = 'none';
+  ['existingAdminPinVerifyInput', 'newAdminPinInput'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
 }
 async function saveAdminMasterPin() {
   const existingHash = localStorage.getItem(ADMIN_MASTER_PIN_KEY) || '';
@@ -25193,6 +25236,106 @@ let _fbDb = null;
 let _fbAuthMode = 'login';
 let _fbSyncTimer = null;
 let _fbSdkLoadingPromise = null;
+let _fbAllowlistVerifiedUid = null;
+let _fbAllowlistCheckInFlight = null;
+const ALLOWED_CACHE_KEY = 'mcd_allowed_verified_cache';
+
+function _getCachedAllowlistUid() {
+  try {
+    const raw = localStorage.getItem(ALLOWED_CACHE_KEY);
+    if (!raw) return null;
+    const p = JSON.parse(raw);
+    return (p && p.uid) ? p : null;
+  } catch(e) { return null; }
+}
+function _setCachedAllowlistUser(user) {
+  try {
+    if (user && user.uid) {
+      localStorage.setItem(ALLOWED_CACHE_KEY, JSON.stringify({ uid: user.uid, email: (user.email || '').toLowerCase(), ts: Date.now() }));
+    } else {
+      localStorage.removeItem(ALLOWED_CACHE_KEY);
+    }
+  } catch(e){}
+}
+
+function isCompulsoryLoginGateLocked() {
+  if (!getSavedFirebaseConfig()) return false;
+  return !_fbAllowlistVerifiedUid;
+}
+
+function enforceCompulsoryLoginGate(statusHtml, isError) {
+  const gate = document.getElementById('compulsoryLoginGate');
+  const msgEl = document.getElementById('gateStatusMessage');
+  if (msgEl && statusHtml) {
+    msgEl.textContent = statusHtml;
+    msgEl.style.background = isError ? '#fee2e2' : '#f0fdf4';
+    msgEl.style.borderColor = isError ? '#fca5a5' : '#bbf7d0';
+    msgEl.style.color = isError ? '#b91c1c' : '#166534';
+  }
+  const locked = isCompulsoryLoginGateLocked();
+  if (gate) gate.style.display = locked ? 'flex' : 'none';
+  if (document.body && document.body.classList) {
+    document.body.classList.toggle('auth-gate-locked', locked);
+  }
+}
+
+async function verifyUserInAllowlist(user) {
+  if (!user || !user.email) {
+    _fbAllowlistVerifiedUid = null;
+    _setCachedAllowlistUser(null);
+    return { allowed: false, message: '⚠️ कृपया मान्य Gmail से लॉगिन करें।' };
+  }
+  if (_fbAllowlistCheckInFlight && _fbAllowlistCheckInFlight.uid === user.uid) {
+    return _fbAllowlistCheckInFlight.promise;
+  }
+  const email = String(user.email || '').trim().toLowerCase();
+  const promise = (async () => {
+    if (!_fbDb) {
+      const cached = _getCachedAllowlistUid();
+      if (cached && cached.uid === user.uid) {
+        _fbAllowlistVerifiedUid = user.uid;
+        return { allowed: true, offline: true };
+      }
+      return { allowed: false, message: '⚠️ क्लाउड अनुमति जांचने के लिए इंटरनेट कनेक्शन आवश्यक है।' };
+    }
+    try {
+      const snap = await _fbDb.collection('allowed_users').doc(email).get();
+      const exists = (snap && typeof snap.exists === 'function') ? snap.exists() : !!(snap && snap.exists);
+      const data = exists && snap.data ? snap.data() : null;
+      if (exists && data && data.active === true) {
+        _fbAllowlistVerifiedUid = user.uid;
+        _setCachedAllowlistUser(user);
+        return { allowed: true };
+      }
+      _fbAllowlistVerifiedUid = null;
+      _setCachedAllowlistUser(null);
+      return {
+        allowed: false,
+        message: '⛔ अनुमति नहीं है: "' + email + '" को एडमिन की Allowed Users सूची में active नहीं किया गया है।'
+      };
+    } catch(e) {
+      const code = (e && e.code) ? String(e.code) : '';
+      const isOfflineErr = code.includes('unavailable') || (typeof navigator !== 'undefined' && navigator.onLine === false);
+      if (isOfflineErr) {
+        const cached = _getCachedAllowlistUid();
+        if (cached && cached.uid === user.uid) {
+          _fbAllowlistVerifiedUid = user.uid;
+          return { allowed: true, offline: true };
+        }
+      }
+      _fbAllowlistVerifiedUid = null;
+      _setCachedAllowlistUser(null);
+      return {
+        allowed: false,
+        message: '⛔ अनुमति अस्वीकृत (' + email + '): कृपया एडमिन से Firestore के allowed_users में अपनी Gmail जुड़वाएँ।'
+      };
+    } finally {
+      _fbAllowlistCheckInFlight = null;
+    }
+  })();
+  _fbAllowlistCheckInFlight = { uid: user.uid, promise };
+  return promise;
+}
 
 function getSavedFirebaseConfig() {
   try {
@@ -25250,16 +25393,37 @@ async function initFirebaseSDKIfConfigured() {
       _fbApp = firebase.apps.length ? firebase.app() : firebase.initializeApp(cfg);
       _fbAuth = firebase.auth();
       _fbDb = firebase.firestore();
-      _fbAuth.onAuthStateChanged(user => {
+      _fbAuth.onAuthStateChanged(async user => {
+        if (user) {
+          const chk = await verifyUserInAllowlist(user);
+          if (!chk.allowed) {
+            try { await _fbAuth.signOut(); } catch(e){}
+            clearFirebaseAuthInputs();
+            enforceCompulsoryLoginGate(chk.message, true);
+            _showFbMsg(chk.message, false);
+          } else {
+            enforceCompulsoryLoginGate();
+          }
+        } else {
+          _fbAllowlistVerifiedUid = null;
+          enforceCompulsoryLoginGate('आगे बढ़ने के लिए अपनी अधिकृत (Allowed) Personal Gmail से लॉगिन करें।', false);
+        }
         renderHeaderAuthAndLockPill();
         refreshFirebaseModalPane();
         enforceActiveClassLockState();
         if (typeof updateClassSwitcherUI === 'function') updateClassSwitcherUI();
-        if (user && typeof refreshSecuritySettingsUI === 'function') refreshSecuritySettingsUI();
+        if (user && _fbAllowlistVerifiedUid && typeof refreshSecuritySettingsUI === 'function') refreshSecuritySettingsUI();
       });
       return true;
     } catch(e) {
       console.warn('Firebase SDK offline/init notice:', e);
+      const cached = _getCachedAllowlistUid();
+      if (cached && cached.uid && (typeof navigator !== 'undefined' && navigator.onLine === false)) {
+        _fbAllowlistVerifiedUid = cached.uid;
+        enforceCompulsoryLoginGate();
+      } else {
+        enforceCompulsoryLoginGate('⚠️ लॉगिन सर्वर से जुड़ने के लिए इंटरनेट चालू करें और पेज रीफ्रेश करें।', true);
+      }
       return false;
     } finally {
       _fbSdkLoadingPromise = null;
@@ -25304,22 +25468,34 @@ function clearFirebaseConfig() {
   if (typeof refreshSecuritySettingsUI === 'function') refreshSecuritySettingsUI();
 }
 function copyRecommendedFirestoreRules() {
-  const rules = `rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /classes/{docId} {\n      allow read, update: if request.auth != null && request.auth.uid == resource.data.ownerUid;\n      allow create: if request.auth != null && request.resource.data.ownerUid == request.auth.uid;\n      allow delete: if false;\n    }\n  }\n}`;
+  const rules = `rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    function isAllowedUser() {\n      return request.auth != null\n        && request.auth.token.email != null\n        && exists(/databases/$(database)/documents/allowed_users/$(request.auth.token.email.lower()))\n        && get(/databases/$(database)/documents/allowed_users/$(request.auth.token.email.lower())).data.active == true;\n    }\n    match /allowed_users/{email} {\n      allow read: if request.auth != null && request.auth.token.email.lower() == email;\n      allow write: if false;\n    }\n    match /classes/{docId} {\n      allow read, update: if isAllowedUser() && request.auth.uid == resource.data.ownerUid;\n      allow create: if isAllowedUser() && request.resource.data.ownerUid == request.auth.uid;\n      allow delete: if false;\n    }\n  }\n}`;
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(rules).then(() => showToast('📋 Firestore Security Rules कॉपी हो गए!', 'success'));
+    navigator.clipboard.writeText(rules).then(() => showToast('📋 Allowlist + सुरक्षा Rules कॉपी हो गए!', 'success'));
   } else {
     prompt('Copy Rules:', rules);
   }
 }
 
+function clearFirebaseAuthInputs() {
+  ['fbEmailInput', 'fbPasswordInput', 'fbTeacherNameInput'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+}
+
 async function openFirebaseAuthModal() {
+  clearFirebaseAuthInputs();
   document.getElementById('firebaseAuthModal').style.display = 'flex';
   const msg = document.getElementById('fbAuthMsgBox');
-  if (msg) msg.style.display = 'none';
+  if (msg) { msg.style.display = 'none'; msg.textContent = ''; }
   if (getSavedFirebaseConfig()) await initFirebaseSDKIfConfigured();
   refreshFirebaseModalPane();
+  setTimeout(clearFirebaseAuthInputs, 60);
 }
 function closeFirebaseAuthModal() {
+  clearFirebaseAuthInputs();
+  const msg = document.getElementById('fbAuthMsgBox');
+  if (msg) { msg.style.display = 'none'; msg.textContent = ''; }
   document.getElementById('firebaseAuthModal').style.display = 'none';
 }
 function setFirebaseAuthMode(mode) {
@@ -25361,16 +25537,35 @@ async function submitFirebaseAuthForm() {
     return;
   }
   try {
+    let signedUser = null;
     if (_fbAuthMode === 'signup') {
       const cred = await _fbAuth.createUserWithEmailAndPassword(email, pass);
-      if (name && cred.user) await cred.user.updateProfile({ displayName: name });
-      _showFbMsg('✅ नया शिक्षक अकाउंट बन गया और लॉगिन हो गया!', true);
+      signedUser = cred && cred.user ? cred.user : _fbAuth.currentUser;
+      if (name && signedUser && signedUser.updateProfile) await signedUser.updateProfile({ displayName: name });
     } else {
-      await _fbAuth.signInWithEmailAndPassword(email, pass);
-      _showFbMsg('✅ सफलतापूर्वक लॉगिन हो गया!', true);
+      const cred = await _fbAuth.signInWithEmailAndPassword(email, pass);
+      signedUser = cred && cred.user ? cred.user : _fbAuth.currentUser;
     }
+    const chk = await verifyUserInAllowlist(signedUser);
+    clearFirebaseAuthInputs();
+    if (!chk.allowed) {
+      try { await _fbAuth.signOut(); } catch(e){}
+      _fbAllowlistVerifiedUid = null;
+      enforceCompulsoryLoginGate(chk.message, true);
+      _showFbMsg(chk.message, false);
+      refreshFirebaseModalPane();
+      renderHeaderAuthAndLockPill();
+      return;
+    }
+    enforceCompulsoryLoginGate();
+    _showFbMsg(_fbAuthMode === 'signup' ? '✅ नया शिक्षक अकाउंट स्वीकृत व लॉगिन हो गया!' : '✅ सफलतापूर्वक लॉगिन हो गया!', true);
     refreshFirebaseModalPane();
     renderHeaderAuthAndLockPill();
+    closeFirebaseAuthModal();
+    if (typeof loadMyClassesFromFirebase === 'function') {
+      try { await loadMyClassesFromFirebase(true); } catch(e){}
+    }
+    if (typeof showToast === 'function') showToast('✅ स्वागत है! आपका सुरक्षित पोर्टफोलियो खुल गया है।', 'success');
   } catch(e) {
     _showFbMsg('❌ त्रुटि: ' + (e.message || e.code), false);
   }
@@ -25398,14 +25593,19 @@ async function firebaseLogout() {
   if (_fbAuth) {
     try { await _fbAuth.signOut(); } catch(e){}
   }
+  _fbAllowlistVerifiedUid = null;
+  _setCachedAllowlistUser(null);
+  clearFirebaseAuthInputs();
   if (typeof _unlockedClassSessions === 'object' && _unlockedClassSessions) {
     Object.keys(_unlockedClassSessions).forEach(k => delete _unlockedClassSessions[k]);
   }
   enforceActiveClassLockState();
+  enforceCompulsoryLoginGate('आप सुरक्षित लॉगआउट हो चुके हैं। दोबारा खोलने के लिए अधिकृत Gmail से लॉगिन करें।', false);
   if (typeof updateClassSwitcherUI === 'function') updateClassSwitcherUI();
   refreshFirebaseModalPane();
   renderHeaderAuthAndLockPill();
-  if (typeof showToast === 'function') showToast('🚪 आप लॉगआउट हो गए! सभी लॉक/मालिक कक्षाएँ सुरक्षित बंद हो गईं।', 'info');
+  closeFirebaseAuthModal();
+  if (typeof showToast === 'function') showToast('🚪 आप सुरक्षित लॉगआउट हो गए! स्क्रीन लॉक व Gmail/पासवर्ड साफ़ कर दिया गया है।', 'info');
 }
 
 const FB_CHUNK_SIZE = 600000;
@@ -25463,6 +25663,16 @@ async function syncActiveClassToFirebaseNow(isSilent) {
       metaDoc.payloadJson = '';
       await _fbDb.collection('classes').doc(docId).set(metaDoc, { merge: true });
     }
+    if (typeof getClassRegistry === 'function' && typeof saveClassRegistry === 'function') {
+      const reg = getClassRegistry();
+      const meta = reg.find(c => c.id === classId);
+      if (meta) {
+        meta.ownerUid = user.uid;
+        meta.ownerEmail = user.email || '';
+        meta.updatedAt = metaDoc.updatedAt;
+        saveClassRegistry(reg);
+      }
+    }
     if (!isSilent && typeof showToast === 'function') {
       const mbStr = (jsonStr.length / (1024 * 1024)).toFixed(2);
       showToast(`☁️ कक्षा (${mbStr} MB फोटो/डेटा सहित) Firebase पर सुरक्षित सेव हो गई!`, 'success');
@@ -25480,13 +25690,13 @@ function scheduleFirebaseCloudSync() {
   _fbSyncTimer = setTimeout(() => { syncActiveClassToFirebaseNow(true); }, 2500);
 }
 
-async function loadMyClassesFromFirebase() {
+async function loadMyClassesFromFirebase(isSilent) {
   if (!_fbDb || !_fbAuth || !_fbAuth.currentUser) return;
   const user = _fbAuth.currentUser;
   try {
     const snap = await _fbDb.collection('classes').where('ownerUid', '==', user.uid).get();
     if (snap.empty) {
-      showAlert('☁️ अभी आपके अकाउंट (' + user.email + ') पर कोई क्लाउड कक्षा सेव नहीं मिली।', 'info');
+      if (!isSilent) showAlert('☁️ अभी आपके अकाउंट (' + user.email + ') पर कोई क्लाउड कक्षा सेव नहीं मिली।', 'info');
       return;
     }
 
@@ -25592,13 +25802,117 @@ function refreshSecuritySettingsUI() {
   }
 }
 
+const CURRENT_APP_BUILD_ID = '20261210201151';
+let _pendingUpdateBuildId = '';
+let _lastUpdateCheckTs = 0;
+
+function extractAppBuildId(htmlSnippet) {
+  const m = String(htmlSnippet || '').match(/<meta\s+name=["']app-build-id["']\s+content=["']([^"']+)["']/i);
+  return m ? m[1].trim() : '';
+}
+
+function isNewerBuildId(remoteId, currentId) {
+  if (!/^\d{8,}$/.test(String(remoteId || '')) || !/^\d{8,}$/.test(String(currentId || ''))) return false;
+  return Number(remoteId) > Number(currentId);
+}
+
+function applyAppUpdateNow(targetId) {
+  const ver = targetId || _pendingUpdateBuildId || String(Date.now());
+  try { sessionStorage.setItem('mcd_reloaded_build', ver); } catch(e){}
+  try {
+    const u = new URL(window.location.href);
+    u.searchParams.set('v', ver);
+    window.location.replace(u.toString());
+  } catch(e) {
+    window.location.replace(window.location.pathname + '?v=' + encodeURIComponent(ver) + (window.location.hash || ''));
+  }
+}
+
+function showAppUpdateBanner(remoteId) {
+  _pendingUpdateBuildId = remoteId;
+  const b = document.getElementById('appUpdateReadyBanner');
+  if (b) b.style.display = 'flex';
+}
+
+async function checkForAppUpdateSmart(forceCheck) {
+  try {
+    if (!window || !window.location || !/^https?:$/i.test(window.location.protocol)) return false;
+    if (typeof fetch !== 'function') return false;
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) return false;
+    const now = Date.now();
+    if (!forceCheck && (now - _lastUpdateCheckTs) < 60000) return false;
+    _lastUpdateCheckTs = now;
+
+    const checkUrl = window.location.pathname + '?chk=' + now;
+    const resp = await fetch(checkUrl, {
+      cache: 'no-store',
+      headers: { 'Range': 'bytes=0-1200' }
+    });
+    if (!resp || (!resp.ok && resp.status !== 206)) return false;
+
+    let headText = '';
+    if (resp.body && typeof resp.body.getReader === 'function') {
+      const reader = resp.body.getReader();
+      const decoder = new TextDecoder();
+      while (headText.length < 1800) {
+        const chunk = await reader.read();
+        if (!chunk || chunk.done) break;
+        headText += decoder.decode(chunk.value, { stream: true });
+        if (headText.includes('app-build-id') && headText.includes('>')) break;
+      }
+      try { await reader.cancel(); } catch(e){}
+    } else if (typeof resp.text === 'function') {
+      headText = (await resp.text()).slice(0, 1800);
+    }
+
+    const remoteId = extractAppBuildId(headText);
+    if (!isNewerBuildId(remoteId, CURRENT_APP_BUILD_ID)) return false;
+
+    const alreadyTried = (typeof sessionStorage !== 'undefined') ? sessionStorage.getItem('mcd_reloaded_build') : '';
+    if (alreadyTried === remoteId) {
+      showAppUpdateBanner(remoteId);
+      return true;
+    }
+
+    const activeTag = (document.activeElement && document.activeElement.tagName) ? document.activeElement.tagName.toUpperCase() : '';
+    const isTyping = (activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT') &&
+                     (!document.activeElement.id || !document.activeElement.id.startsWith('fb'));
+    if (isTyping) {
+      showAppUpdateBanner(remoteId);
+      return true;
+    }
+
+    if (typeof showToast === 'function') showToast('🆕 नया ऐप अपडेट उपलब्ध! ताज़ा वर्ज़न लोड हो रहा है...', 'info');
+    setTimeout(() => applyAppUpdateNow(remoteId), 900);
+    return true;
+  } catch(e) {
+    return false;
+  }
+}
+
 function initSecurityAndFirebaseModules() {
+  try { enforceCompulsoryLoginGate('🔄 सुरक्षित शिक्षक लॉगिन स्थिति जांची जा रही है...', false); } catch(e){}
   try { _initReadOnlyEditInterceptor(); } catch(e){}
   try { enforceActiveClassLockState(); } catch(e){}
   try { initFirebaseSDKIfConfigured(); } catch(e){}
   try { renderHeaderAuthAndLockPill(); } catch(e){}
+  try {
+    setTimeout(() => checkForAppUpdateSmart(false), 1800);
+    if (typeof document !== 'undefined' && document.addEventListener) {
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') checkForAppUpdateSmart(false);
+      });
+    }
+  } catch(e){}
 }
 </script>
+
+  <!-- 🆕 Smart 1-KB Auto-Update Banner -->
+  <div id="appUpdateReadyBanner" class="no-print" style="display:none; position:fixed; bottom:18px; left:50%; transform:translateX(-50%); z-index:999999; background:#0f172a; color:#ffffff; padding:10px 14px; border-radius:10px; box-shadow:0 12px 30px rgba(0,0,0,0.35); border:1.5px solid #22c55e; align-items:center; gap:10px; max-width:92vw; font-family:'Mukta','Segoe UI',Arial,sans-serif; font-size:12.5px; font-weight:700;">
+    <span>🆕 नया अपडेट आ गया है!</span>
+    <button type="button" onclick="applyAppUpdateNow()" style="padding:5px 12px; background:#22c55e; color:#0f172a; border:none; border-radius:6px; font-weight:900; font-size:12px; cursor:pointer; white-space:nowrap;">🔄 अभी अपडेट करें</button>
+    <button type="button" onclick="document.getElementById('appUpdateReadyBanner').style.display='none'" style="background:transparent; border:none; color:#94a3b8; font-size:15px; cursor:pointer;">✕</button>
+  </div>
 
   <!-- Toast Container -->
   <div id="toastContainer" role="status" aria-live="polite" aria-atomic="false" class="toast-container no-print"></div>
