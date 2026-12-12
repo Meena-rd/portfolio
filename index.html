@@ -2,7 +2,7 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="app-build-id" content="20261212183941">
+<meta name="app-build-id" content="20261212193837">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
 <!-- 📱 iOS & Android Progressive Web App (PWA) Capabilities -->
 <meta name="mobile-web-app-capable" content="yes">
@@ -23292,7 +23292,7 @@ function syncCurrentClassProfileOnSave(allowOwnerClaim) {
     if (item) {
       item.updatedAt = Date.now();
       if (DB.classSettings && DB.classSettings.classSec) item.name = DB.classSettings.classSec;
-      if (allowOwnerClaim && typeof _fbAuth !== 'undefined' && _fbAuth && _fbAuth.currentUser) {
+      if (allowOwnerClaim && (item.id !== 'cls_default' || item.fromCloud === true) && typeof _fbAuth !== 'undefined' && _fbAuth && _fbAuth.currentUser) {
         if (!item.ownerUid) {
           item.ownerUid = _fbAuth.currentUser.uid;
           item.ownerEmail = _fbAuth.currentUser.email || '';
@@ -23349,13 +23349,18 @@ function updateClassSwitcherUI() {
 
   let visibleList = reg;
   if (curUser) {
-    const ownClasses = reg.filter(c => c.ownerUid === curUser.uid);
+    const ownClasses = reg.filter(c => c.ownerUid === curUser.uid && !c.isSchoolViewOnly && !String(c.id || '').startsWith('school_'));
     if (!principalMode) {
       // Model B (Normal Teacher): Show ONLY this teacher's own classes (plus active unowned class only if 0 own classes yet)
       visibleList = ownClasses.length > 0 ? ownClasses : reg.filter(c => !c.ownerUid && c.id === activeId);
     } else {
       // Model B (Principal): Own classes first, then all classes in the same schoolCode
-      const schoolOthers = reg.filter(c => c.ownerUid && c.ownerUid !== curUser.uid && (!c.schoolCode || !mySchool || c.schoolCode === mySchool));
+      const schoolOthers = reg.filter(c => {
+        if (!c.ownerUid || c.ownerUid === curUser.uid) return false;
+        if (c.schoolCode && mySchool && c.schoolCode !== mySchool) return false;
+        if (c.isSchoolViewOnly || String(c.id || '').startsWith('school_')) return true;
+        return !reg.some(x => x.id === ('school_' + c.ownerUid + '__' + c.id));
+      });
       visibleList = ownClasses.concat(schoolOthers);
     }
   }
@@ -23502,6 +23507,26 @@ function closeNewClassModal() {
   if (modal) modal.style.display = 'none';
 }
 
+function normalizeClassKey(name) {
+  return String(name || '')
+    .trim()
+    .replace(/^(?:कक्षा|class)\s+/i, '')
+    .replace(/\s+/g, ' ')
+    .toUpperCase();
+}
+
+function findDuplicateClassForCreation(className, uidOverride) {
+  const targetKey = normalizeClassKey(className);
+  if (!targetKey) return null;
+  const curUid = uidOverride || ((typeof _fbAuth !== 'undefined' && _fbAuth && _fbAuth.currentUser) ? _fbAuth.currentUser.uid : '');
+  const reg = getClassRegistry();
+  return reg.find(c => {
+    if (!c || c.isSchoolViewOnly || String(c.id || '').startsWith('school_')) return false;
+    if (curUid) return c.ownerUid === curUid && normalizeClassKey(c.name) === targetKey;
+    return !c.ownerUid && c.id !== 'cls_default' && normalizeClassKey(c.name) === targetKey;
+  }) || null;
+}
+
 async function confirmAddNewClass() {
   if (typeof isDeviceAuthorized === 'function' && !isDeviceAuthorized()) {
     if (typeof openLoginModal === 'function') openLoginModal();
@@ -23529,6 +23554,15 @@ async function confirmAddNewClass() {
   }
   if (!val.toLowerCase().startsWith('class') && !val.startsWith('कक्षा')) {
     val = 'कक्षा ' + val;
+  }
+  const dupExisting = findDuplicateClassForCreation(val);
+  if (dupExisting) {
+    closeNewClassModal();
+    await switchActiveClass(dupExisting.id);
+    if (typeof showToast === 'function') {
+      showToast('ℹ️ "' + (dupExisting.name || val) + '" पहले से मौजूद है — वही कक्षा खोल दी गई है।', 'info');
+    }
+    return;
   }
   closeNewClassModal();
   
@@ -25734,6 +25768,15 @@ async function provisionNewTeacherClass(user, className, sessionStr, teacherName
   if (!clsLabel.toLowerCase().startsWith('class') && !clsLabel.startsWith('कक्षा')) {
     clsLabel = 'कक्षा ' + clsLabel;
   }
+  const existingMatch = (typeof findDuplicateClassForCreation === 'function')
+    ? findDuplicateClassForCreation(clsLabel, user.uid)
+    : null;
+  if (existingMatch) {
+    _purgeUnusedDefaultClass();
+    if (typeof switchActiveClass === 'function') await switchActiveClass(existingMatch.id);
+    if (typeof _clearPendingSignupDraft === 'function') _clearPendingSignupDraft(user.email || '');
+    return existingMatch.id;
+  }
   const sess = String(sessionStr || '').trim() || '2026-27';
   const newClsId = 'cls_' + Date.now();
   const reg = getClassRegistry();
@@ -25967,6 +26010,11 @@ async function syncActiveClassToFirebaseNow(isSilent) {
   const user = _fbAuth.currentUser;
   const classId = (typeof getActiveClassId === 'function') ? getActiveClassId() : 'cls_default';
   if (typeof isClassAccessBlocked === 'function' && isClassAccessBlocked(classId)) return false;
+  if (classId === 'cls_default') {
+    const curReg = (typeof getClassRegistry === 'function') ? getClassRegistry() : [];
+    const defMeta = curReg.find(c => c.id === 'cls_default');
+    if (!(defMeta && defMeta.fromCloud === true)) return false;
+  }
   const docId = user.uid + '__' + classId;
   const schoolCode = getCurrentUserSchoolCode();
   const teacherName = (DB.classSettings && DB.classSettings.f2 && DB.classSettings.f2.classTeacher) || user.displayName || '';
@@ -26036,7 +26084,7 @@ async function syncActiveClassToFirebaseNow(isSilent) {
 }
 
 function scheduleFirebaseCloudSync() {
-  if (!_fbDb || !_fbAuth || !_fbAuth.currentUser) return;
+  if (!_fbDb || !_fbAuth || !_fbAuth.currentUser || !_fbAllowlistVerifiedUid) return;
   clearTimeout(_fbSyncTimer);
   _fbSyncTimer = setTimeout(() => { syncActiveClassToFirebaseNow(true); }, 2500);
 }
@@ -26066,6 +26114,7 @@ async function loadMyClassesFromFirebase(isSilent) {
     const reg = getClassRegistry();
     let ownedCount = 0;
     let firstLoadedId = null;
+    let bestLoadedScore = -1;
     let needsSchoolStamp = false;
     for (const d of manifests) {
       let fullJson = d.payloadJson || '';
@@ -26092,6 +26141,7 @@ async function loadMyClassesFromFirebase(isSilent) {
           ownerEmail: user.email || '',
           teacherName: d.teacherName || '',
           schoolCode: mySchool,
+          fromCloud: true,
           updatedAt: d.updatedAt || Date.now()
         });
       } else {
@@ -26099,10 +26149,16 @@ async function loadMyClassesFromFirebase(isSilent) {
         existing.ownerEmail = user.email || '';
         existing.teacherName = d.teacherName || existing.teacherName || '';
         existing.schoolCode = mySchool;
+        existing.fromCloud = true;
       }
       await saveClassToIndexedDB(d.classId, parsed);
       try { localStorage.setItem(CLASS_DATA_PREFIX + d.classId, fullJson); } catch(e){}
-      if (!firstLoadedId) firstLoadedId = d.classId;
+      const filledStudents = (parsed && Array.isArray(parsed.students)) ? parsed.students.filter(s => s && s.name && String(s.name).trim()).length : 0;
+      const score = (filledStudents * 10000000000000) + (d.classId !== 'cls_default' ? 1000 : 0) + (Number(d.updatedAt) || 0);
+      if (!firstLoadedId || score > bestLoadedScore) {
+        firstLoadedId = d.classId;
+        bestLoadedScore = score;
+      }
       ownedCount++;
     }
 
@@ -26140,7 +26196,7 @@ async function loadMyClassesFromFirebase(isSilent) {
               }
               if (!missing) fullJson = assembled.join('');
             }
-            const ex = reg.find(c => (c.id === localClassId || (c.id === d.classId && c.ownerUid === d.ownerUid)));
+            const ex = reg.find(c => c.id === localClassId);
             if (!ex) {
               reg.push({
                 id: localClassId,
@@ -26150,16 +26206,17 @@ async function loadMyClassesFromFirebase(isSilent) {
                 teacherName: d.teacherName || '',
                 schoolCode: d.schoolCode || mySchool,
                 fbDocId: fbDocId,
+                isSchoolViewOnly: true,
                 isChunked: !!d.isChunked,
                 needsCloudFetch: !fullJson,
                 updatedAt: d.updatedAt || Date.now()
               });
             } else {
-              ex.id = localClassId;
               ex.name = d.className || ex.name;
               ex.teacherName = d.teacherName || ex.teacherName || '';
               ex.schoolCode = d.schoolCode || mySchool;
               ex.fbDocId = fbDocId;
+              ex.isSchoolViewOnly = true;
               ex.needsCloudFetch = !fullJson;
             }
             if (fullJson) {
@@ -26256,7 +26313,7 @@ function refreshSecuritySettingsUI() {
   }
 }
 
-const CURRENT_APP_BUILD_ID = '20261212183941';
+const CURRENT_APP_BUILD_ID = '20261212193837';
 let _pendingUpdateBuildId = '';
 let _lastUpdateCheckTs = 0;
 
@@ -26272,13 +26329,15 @@ function isNewerBuildId(remoteId, currentId) {
 
 function applyAppUpdateNow(targetId) {
   const ver = targetId || _pendingUpdateBuildId || String(Date.now());
+  const cb = String(Date.now());
   try { sessionStorage.setItem('mcd_reloaded_build', ver); } catch(e){}
   try {
     const u = new URL(window.location.href);
     u.searchParams.set('v', ver);
+    u.searchParams.set('_cb', cb);
     window.location.replace(u.toString());
   } catch(e) {
-    window.location.replace(window.location.pathname + '?v=' + encodeURIComponent(ver) + (window.location.hash || ''));
+    window.location.replace((window.location.pathname || '/') + '?v=' + encodeURIComponent(ver) + '&_cb=' + cb + (window.location.hash || ''));
   }
 }
 
@@ -26288,37 +26347,55 @@ function showAppUpdateBanner(remoteId) {
   if (b) b.style.display = 'flex';
 }
 
+async function _readHeadSnippetFromResponse(resp) {
+  let headText = '';
+  if (resp.body && typeof resp.body.getReader === 'function') {
+    const reader = resp.body.getReader();
+    const decoder = new TextDecoder();
+    while (headText.length < 2200) {
+      const chunk = await reader.read();
+      if (!chunk || chunk.done) break;
+      headText += decoder.decode(chunk.value, { stream: true });
+      if (headText.includes('app-build-id') && headText.includes('>')) break;
+    }
+    try { await reader.cancel(); } catch(e){}
+  } else if (typeof resp.text === 'function') {
+    headText = (await resp.text()).slice(0, 2200);
+  }
+  return headText;
+}
+
 async function checkForAppUpdateSmart(forceCheck) {
   try {
     if (!window || !window.location || !/^https?:$/i.test(window.location.protocol)) return false;
     if (typeof fetch !== 'function') return false;
     if (typeof navigator !== 'undefined' && navigator.onLine === false) return false;
     const now = Date.now();
-    if (!forceCheck && (now - _lastUpdateCheckTs) < 60000) return false;
+    if (!forceCheck && (now - _lastUpdateCheckTs) < 15000) return false;
+
+    const basePath = window.location.pathname || '/';
+    const checkUrl = basePath + '?chk=' + now + '&r=' + Math.random().toString(36).slice(2, 6);
+    let resp = null;
+    try {
+      resp = await fetch(checkUrl, {
+        cache: 'no-store',
+        headers: { 'Range': 'bytes=0-1200' }
+      });
+    } catch(rangeNetErr) {
+      resp = null;
+    }
+    // Fallback without Range header if mobile proxy/WebView rejects Range or returns 416
+    if (!resp || (!resp.ok && resp.status !== 206)) {
+      try {
+        resp = await fetch(basePath + '?chk=' + now + '&nr=1', { cache: 'no-store' });
+      } catch(fallbackErr) {
+        return false;
+      }
+    }
+    if (!resp || (!resp.ok && resp.status !== 206)) return false;
     _lastUpdateCheckTs = now;
 
-    const checkUrl = window.location.pathname + '?chk=' + now;
-    const resp = await fetch(checkUrl, {
-      cache: 'no-store',
-      headers: { 'Range': 'bytes=0-1200' }
-    });
-    if (!resp || (!resp.ok && resp.status !== 206)) return false;
-
-    let headText = '';
-    if (resp.body && typeof resp.body.getReader === 'function') {
-      const reader = resp.body.getReader();
-      const decoder = new TextDecoder();
-      while (headText.length < 1800) {
-        const chunk = await reader.read();
-        if (!chunk || chunk.done) break;
-        headText += decoder.decode(chunk.value, { stream: true });
-        if (headText.includes('app-build-id') && headText.includes('>')) break;
-      }
-      try { await reader.cancel(); } catch(e){}
-    } else if (typeof resp.text === 'function') {
-      headText = (await resp.text()).slice(0, 1800);
-    }
-
+    const headText = await _readHeadSnippetFromResponse(resp);
     const remoteId = extractAppBuildId(headText);
     if (!isNewerBuildId(remoteId, CURRENT_APP_BUILD_ID)) return false;
 
@@ -26357,12 +26434,20 @@ function initSecurityAndFirebaseModules() {
         if (document.visibilityState === 'visible') checkForAppUpdateSmart(false);
       });
     }
+    if (typeof window !== 'undefined' && window.addEventListener) {
+      window.addEventListener('pageshow', (ev) => {
+        if (ev && ev.persisted) checkForAppUpdateSmart(true);
+      });
+      window.addEventListener('online', () => {
+        checkForAppUpdateSmart(true);
+      });
+    }
   } catch(e){}
 }
 </script>
 
-  <!-- 🆕 Smart 1-KB Auto-Update Banner -->
-  <div id="appUpdateReadyBanner" class="no-print" style="display:none; position:fixed; bottom:18px; left:50%; transform:translateX(-50%); z-index:999999; background:#0f172a; color:#ffffff; padding:10px 14px; border-radius:10px; box-shadow:0 12px 30px rgba(0,0,0,0.35); border:1.5px solid #22c55e; align-items:center; gap:10px; max-width:92vw; font-family:'Mukta','Segoe UI',Arial,sans-serif; font-size:12.5px; font-weight:700;">
+  <!-- 🆕 Smart 1-KB Auto-Update Banner (Top-anchored so mobile keyboard never hides it) -->
+  <div id="appUpdateReadyBanner" class="no-print" style="display:none; position:fixed; top:14px; left:50%; transform:translateX(-50%); z-index:999999; background:#0f172a; color:#ffffff; padding:10px 14px; border-radius:10px; box-shadow:0 12px 30px rgba(0,0,0,0.35); border:1.5px solid #22c55e; align-items:center; gap:10px; max-width:92vw; font-family:'Mukta','Segoe UI',Arial,sans-serif; font-size:12.5px; font-weight:700;">
     <span>🆕 नया अपडेट आ गया है!</span>
     <button type="button" onclick="applyAppUpdateNow()" style="padding:5px 12px; background:#22c55e; color:#0f172a; border:none; border-radius:6px; font-weight:900; font-size:12px; cursor:pointer; white-space:nowrap;">🔄 अभी अपडेट करें</button>
     <button type="button" onclick="document.getElementById('appUpdateReadyBanner').style.display='none'" style="background:transparent; border:none; color:#94a3b8; font-size:15px; cursor:pointer;">✕</button>
