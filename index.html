@@ -2,7 +2,7 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="app-build-id" content="20261212120445">
+<meta name="app-build-id" content="20261212183941">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
 <!-- 📱 iOS & Android Progressive Web App (PWA) Capabilities -->
 <meta name="mobile-web-app-capable" content="yes">
@@ -26106,21 +26106,44 @@ async function loadMyClassesFromFirebase(isSilent) {
       ownedCount++;
     }
 
-    // Model B Principal: Fetch lightweight manifests of all classes in same school (On-Demand View)
+    // Model B Principal: Query on 'schoolCode' (exact field enforced by Firestore Security Rules)
     let schoolCount = 0;
     let firstSchoolId = null;
     if (principalMode && mySchool) {
       try {
-        const sSnap = await _fbDb.collection('classes').where('schoolManifestCode', '==', mySchool).get();
+        const sSnap = await _fbDb.collection('classes').where('schoolCode', '==', mySchool).get();
         if (sSnap && !sSnap.empty) {
-          for (const doc of sSnap.docs) {
+          const schoolManifests = [];
+          const schoolChunks = {};
+          sSnap.docs.forEach(doc => {
             const d = doc.data();
-            if (!d || d.isChunk || !d.classId || d.ownerUid === user.uid) continue;
+            if (!d || d.ownerUid === user.uid) return;
+            if (d.isChunk && d.parentClassId) {
+              const pKey = d.ownerUid + '__' + d.parentClassId;
+              if (!schoolChunks[pKey]) schoolChunks[pKey] = {};
+              schoolChunks[pKey][Number(d.chunkIndex)] = d.chunkData || '';
+            } else if (d.classId) {
+              schoolManifests.push(d);
+            }
+          });
+          for (const d of schoolManifests) {
             const fbDocId = d.ownerUid + '__' + d.classId;
-            const ex = reg.find(c => c.id === d.classId && c.ownerUid === d.ownerUid);
+            const localClassId = 'school_' + fbDocId;
+            let fullJson = d.payloadJson || '';
+            if (d.isChunked && d.chunkCount > 0) {
+              const cMap = schoolChunks[fbDocId] || {};
+              const assembled = [];
+              let missing = false;
+              for (let i = 0; i < d.chunkCount; i++) {
+                if (typeof cMap[i] !== 'string') { missing = true; break; }
+                assembled.push(cMap[i]);
+              }
+              if (!missing) fullJson = assembled.join('');
+            }
+            const ex = reg.find(c => (c.id === localClassId || (c.id === d.classId && c.ownerUid === d.ownerUid)));
             if (!ex) {
               reg.push({
-                id: d.classId,
+                id: localClassId,
                 name: d.className || 'कक्षा',
                 ownerUid: d.ownerUid,
                 ownerEmail: d.ownerEmail || '',
@@ -26128,29 +26151,31 @@ async function loadMyClassesFromFirebase(isSilent) {
                 schoolCode: d.schoolCode || mySchool,
                 fbDocId: fbDocId,
                 isChunked: !!d.isChunked,
-                needsCloudFetch: !!d.isChunked,
+                needsCloudFetch: !fullJson,
                 updatedAt: d.updatedAt || Date.now()
               });
             } else {
+              ex.id = localClassId;
               ex.name = d.className || ex.name;
               ex.teacherName = d.teacherName || ex.teacherName || '';
               ex.schoolCode = d.schoolCode || mySchool;
               ex.fbDocId = fbDocId;
-              ex.needsCloudFetch = !!d.isChunked;
+              ex.needsCloudFetch = !fullJson;
             }
-            if (!d.isChunked && d.payloadJson) {
+            if (fullJson) {
               try {
-                const parsedOther = JSON.parse(d.payloadJson);
-                await saveClassToIndexedDB(d.classId, parsedOther);
-                localStorage.setItem(CLASS_DATA_PREFIX + d.classId, d.payloadJson);
+                const parsedOther = JSON.parse(fullJson);
+                await saveClassToIndexedDB(localClassId, parsedOther);
+                localStorage.setItem(CLASS_DATA_PREFIX + localClassId, fullJson);
               } catch(e){}
             }
-            if (!firstSchoolId) firstSchoolId = d.classId;
+            if (!firstSchoolId) firstSchoolId = localClassId;
             schoolCount++;
           }
         }
       } catch(sErr) {
         console.warn('School manifest fetch notice:', sErr);
+        if (!isSilent && typeof showToast === 'function') showToast('⚠️ स्कूल कक्षाएँ लोड करने में समस्या: ' + (sErr.message || sErr.code), 'warning');
       }
     }
 
@@ -26231,7 +26256,7 @@ function refreshSecuritySettingsUI() {
   }
 }
 
-const CURRENT_APP_BUILD_ID = '20261212120445';
+const CURRENT_APP_BUILD_ID = '20261212183941';
 let _pendingUpdateBuildId = '';
 let _lastUpdateCheckTs = 0;
 
