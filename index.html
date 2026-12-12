@@ -2,7 +2,7 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="app-build-id" content="20261212193837">
+<meta name="app-build-id" content="20261212200820">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
 <!-- 📱 iOS & Android Progressive Web App (PWA) Capabilities -->
 <meta name="mobile-web-app-capable" content="yes">
@@ -23349,7 +23349,7 @@ function updateClassSwitcherUI() {
 
   let visibleList = reg;
   if (curUser) {
-    const ownClasses = reg.filter(c => c.ownerUid === curUser.uid && !c.isSchoolViewOnly && !String(c.id || '').startsWith('school_'));
+    const ownClasses = reg.filter(c => c.ownerUid === curUser.uid && !c.isSchoolViewOnly);
     if (!principalMode) {
       // Model B (Normal Teacher): Show ONLY this teacher's own classes (plus active unowned class only if 0 own classes yet)
       visibleList = ownClasses.length > 0 ? ownClasses : reg.filter(c => !c.ownerUid && c.id === activeId);
@@ -23359,7 +23359,9 @@ function updateClassSwitcherUI() {
         if (!c.ownerUid || c.ownerUid === curUser.uid) return false;
         if (c.schoolCode && mySchool && c.schoolCode !== mySchool) return false;
         if (c.isSchoolViewOnly || String(c.id || '').startsWith('school_')) return true;
-        return !reg.some(x => x.id === ('school_' + c.ownerUid + '__' + c.id));
+        const pfx = 'school_' + c.ownerUid + '__';
+        const cleanRaw = String(c.id || '').startsWith(pfx) ? String(c.id || '').slice(pfx.length) : String(c.id || '');
+        return !reg.some(x => x.id === (pfx + cleanRaw) || x.id === (pfx + pfx + cleanRaw));
       });
       visibleList = ownClasses.concat(schoolOthers);
     }
@@ -26009,6 +26011,7 @@ async function syncActiveClassToFirebaseNow(isSilent) {
   if (!_fbDb || !_fbAuth || !_fbAuth.currentUser) return false;
   const user = _fbAuth.currentUser;
   const classId = (typeof getActiveClassId === 'function') ? getActiveClassId() : 'cls_default';
+  if (String(classId || '').startsWith('school_')) return false;
   if (typeof isClassAccessBlocked === 'function' && isClassAccessBlocked(classId)) return false;
   if (classId === 'cls_default') {
     const curReg = (typeof getClassRegistry === 'function') ? getClassRegistry() : [];
@@ -26112,10 +26115,18 @@ async function loadMyClassesFromFirebase(isSilent) {
     }
 
     const reg = getClassRegistry();
+    // Clean any stale isSchoolViewOnly or school_-prefixed leftover belonging to the same user
+    for (let ri = reg.length - 1; ri >= 0; ri--) {
+      if (reg[ri] && reg[ri].ownerUid === user.uid && (reg[ri].isSchoolViewOnly || String(reg[ri].id || '').startsWith('school_'))) {
+        reg.splice(ri, 1);
+      }
+    }
+    const ownSchoolPrefix = 'school_' + user.uid + '__';
     let ownedCount = 0;
     let firstLoadedId = null;
     let bestLoadedScore = -1;
     let needsSchoolStamp = false;
+    const resolvedByCleanCid = {};
     for (const d of manifests) {
       let fullJson = d.payloadJson || '';
       if (d.isChunked && d.chunkCount > 0) {
@@ -26130,18 +26141,29 @@ async function loadMyClassesFromFirebase(isSilent) {
         fullJson = assembled.join('');
       }
       if (!fullJson) continue;
-      if (!d.schoolCode || d.schoolCode !== mySchool) needsSchoolStamp = true;
+      const rawCid = String(d.classId || '');
+      const cleanCid = rawCid.startsWith(ownSchoolPrefix) ? rawCid.slice(ownSchoolPrefix.length) : rawCid;
+      const curTs = Number(d.updatedAt) || 0;
+      const prev = resolvedByCleanCid[cleanCid];
+      if (!prev || curTs > prev.ts || (curTs === prev.ts && !rawCid.startsWith(ownSchoolPrefix) && prev.hadSchoolPrefix)) {
+        resolvedByCleanCid[cleanCid] = { d, fullJson, cleanCid, rawCid, ts: curTs, hadSchoolPrefix: rawCid.startsWith(ownSchoolPrefix) };
+      }
+    }
+    for (const entry of Object.values(resolvedByCleanCid)) {
+      const { d, fullJson, cleanCid, rawCid } = entry;
+      if (cleanCid !== rawCid || !d.schoolCode || d.schoolCode !== mySchool) needsSchoolStamp = true;
       const parsed = JSON.parse(fullJson);
-      const existing = reg.find(c => c.id === d.classId);
+      const existing = reg.find(c => c.id === cleanCid);
       if (!existing) {
         reg.push({
-          id: d.classId,
+          id: cleanCid,
           name: d.className || 'कक्षा',
           ownerUid: user.uid,
           ownerEmail: user.email || '',
           teacherName: d.teacherName || '',
           schoolCode: mySchool,
           fromCloud: true,
+          isSchoolViewOnly: false,
           updatedAt: d.updatedAt || Date.now()
         });
       } else {
@@ -26150,13 +26172,15 @@ async function loadMyClassesFromFirebase(isSilent) {
         existing.teacherName = d.teacherName || existing.teacherName || '';
         existing.schoolCode = mySchool;
         existing.fromCloud = true;
+        existing.isSchoolViewOnly = false;
+        existing.updatedAt = d.updatedAt || existing.updatedAt || Date.now();
       }
-      await saveClassToIndexedDB(d.classId, parsed);
-      try { localStorage.setItem(CLASS_DATA_PREFIX + d.classId, fullJson); } catch(e){}
+      await saveClassToIndexedDB(cleanCid, parsed);
+      try { localStorage.setItem(CLASS_DATA_PREFIX + cleanCid, fullJson); } catch(e){}
       const filledStudents = (parsed && Array.isArray(parsed.students)) ? parsed.students.filter(s => s && s.name && String(s.name).trim()).length : 0;
-      const score = (filledStudents * 10000000000000) + (d.classId !== 'cls_default' ? 1000 : 0) + (Number(d.updatedAt) || 0);
+      const score = (filledStudents * 10000000000000) + (cleanCid !== 'cls_default' ? 1000 : 0) + (Number(d.updatedAt) || 0);
       if (!firstLoadedId || score > bestLoadedScore) {
-        firstLoadedId = d.classId;
+        firstLoadedId = cleanCid;
         bestLoadedScore = score;
       }
       ownedCount++;
@@ -26168,6 +26192,12 @@ async function loadMyClassesFromFirebase(isSilent) {
     if (principalMode && mySchool) {
       try {
         const sSnap = await _fbDb.collection('classes').where('schoolCode', '==', mySchool).get();
+        // Refresh Principal school view cleanly from live Firestore (removes stale Chrome/Edge localStorage school_ leftovers)
+        for (let ri = reg.length - 1; ri >= 0; ri--) {
+          if (reg[ri] && reg[ri].ownerUid !== user.uid && (reg[ri].isSchoolViewOnly || String(reg[ri].id || '').startsWith('school_'))) {
+            reg.splice(ri, 1);
+          }
+        }
         if (sSnap && !sSnap.empty) {
           const schoolManifests = [];
           const schoolChunks = {};
@@ -26184,7 +26214,12 @@ async function loadMyClassesFromFirebase(isSilent) {
           });
           for (const d of schoolManifests) {
             const fbDocId = d.ownerUid + '__' + d.classId;
-            const localClassId = 'school_' + fbDocId;
+            const tSchoolPrefix = 'school_' + d.ownerUid + '__';
+            const cleanSchoolCid = String(d.classId || '').startsWith(tSchoolPrefix) ? String(d.classId).slice(tSchoolPrefix.length) : String(d.classId || '');
+            const localClassId = 'school_' + d.ownerUid + '__' + cleanSchoolCid;
+            // If both a clean doc and an older corrupt school_ doc exist for the same teacher class, prefer the clean non-prefixed one
+            const hasCleanTwin = String(d.classId || '').startsWith(tSchoolPrefix) && schoolManifests.some(m => m && m.ownerUid === d.ownerUid && m.classId === cleanSchoolCid);
+            if (hasCleanTwin) continue;
             let fullJson = d.payloadJson || '';
             if (d.isChunked && d.chunkCount > 0) {
               const cMap = schoolChunks[fbDocId] || {};
@@ -26313,7 +26348,7 @@ function refreshSecuritySettingsUI() {
   }
 }
 
-const CURRENT_APP_BUILD_ID = '20261212193837';
+const CURRENT_APP_BUILD_ID = '20261212200820';
 let _pendingUpdateBuildId = '';
 let _lastUpdateCheckTs = 0;
 
