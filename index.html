@@ -2,7 +2,7 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="app-build-id" content="20261210225542">
+<meta name="app-build-id" content="20261212112545">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
 <!-- 📱 iOS & Android Progressive Web App (PWA) Capabilities -->
 <meta name="mobile-web-app-capable" content="yes">
@@ -23316,6 +23316,24 @@ function updateClassSwitcherLabel() {
   }
 }
 
+function _purgeUnusedDefaultClass(allowWhenSchoolLoaded) {
+  try {
+    const reg = getClassRegistry();
+    const hasRealOwned = reg.some(c => c.id !== 'cls_default' && (c.ownerUid || allowWhenSchoolLoaded));
+    if (!hasRealOwned) return;
+    const defEntry = reg.find(c => c.id === 'cls_default');
+    if (defEntry && !defEntry.ownerUid) {
+      const filtered = reg.filter(c => c.id !== 'cls_default');
+      saveClassRegistry(filtered);
+      try { localStorage.removeItem(CLASS_DATA_PREFIX + 'cls_default'); } catch(e){}
+      try { localStorage.removeItem(PERMANENT_STORAGE_KEY); localStorage.removeItem('mcd_official_portfolio_backup_latest'); } catch(e){}
+      if (getActiveClassId() === 'cls_default' && filtered.length > 0) {
+        setActiveClassId(filtered[0].id);
+      }
+    }
+  } catch(e){}
+}
+
 function updateClassSwitcherUI() {
   updateClassSwitcherLabel();
   const listEl = document.getElementById('classListContainer');
@@ -23324,8 +23342,34 @@ function updateClassSwitcherUI() {
   const reg = getClassRegistry();
   const activeId = getActiveClassId();
   listEl.innerHTML = '';
-  
-  reg.forEach(cls => {
+
+  const curUser = (typeof _fbAuth !== 'undefined' && _fbAuth && _fbAuth.currentUser) ? _fbAuth.currentUser : null;
+  const principalMode = (typeof isCurrentUserPrincipal === 'function') ? isCurrentUserPrincipal() : false;
+  const mySchool = (typeof getCurrentUserSchoolCode === 'function') ? getCurrentUserSchoolCode() : '';
+
+  let visibleList = reg;
+  if (curUser) {
+    const ownClasses = reg.filter(c => c.ownerUid === curUser.uid);
+    if (!principalMode) {
+      // Model B (Normal Teacher): Show ONLY this teacher's own classes (plus active unowned class only if 0 own classes yet)
+      visibleList = ownClasses.length > 0 ? ownClasses : reg.filter(c => !c.ownerUid && c.id === activeId);
+    } else {
+      // Model B (Principal): Own classes first, then all classes in the same schoolCode
+      const schoolOthers = reg.filter(c => c.ownerUid && c.ownerUid !== curUser.uid && (!c.schoolCode || !mySchool || c.schoolCode === mySchool));
+      visibleList = ownClasses.concat(schoolOthers);
+    }
+  }
+
+  let addedSchoolDivider = false;
+  visibleList.forEach(cls => {
+    const isOtherSchoolClass = !!(curUser && cls.ownerUid && cls.ownerUid !== curUser.uid);
+    if (principalMode && isOtherSchoolClass && !addedSchoolDivider) {
+      addedSchoolDivider = true;
+      const divHdr = document.createElement('div');
+      divHdr.style.cssText = 'font-size:10.5px; font-weight:800; color:#64748b; background:#f8fafc; padding:5px 10px; border-top:1px solid #e2e8f0; border-bottom:1px solid #e2e8f0;';
+      divHdr.textContent = '🏫 स्कूल की अन्य कक्षाएँ (View Only)';
+      listEl.appendChild(divHdr);
+    }
     const isActive = (cls.id === activeId);
     const row = document.createElement('div');
     row.className = 'class-item' + (isActive ? ' active' : '');
@@ -23341,11 +23385,12 @@ function updateClassSwitcherUI() {
     const blkInfo = (typeof getClassBlockReason === 'function') ? getClassBlockReason(cls.id) : { blocked: false };
     let lockTag = '';
     if (blkInfo.blocked) {
-      lockTag = ' <span title="लॉक / सुरक्षित कक्षा">🔒</span>';
+      lockTag = ' <span title="सुरक्षित कक्षा (केवल देखने हेतु)">🔒</span>';
     } else if (isPinLocked) {
       lockTag = ' <span title="PIN अनलॉक">🔓</span>';
     }
-    const ownerTag = (cls.ownerEmail && (!blkInfo || blkInfo.reason === 'owner')) ? ` <span style="font-size:10px; color:#64748b;">(${_escHtml(cls.ownerEmail.split('@')[0])})</span>` : '';
+    const labelHint = cls.teacherName || (cls.ownerEmail ? cls.ownerEmail.split('@')[0] : '');
+    const ownerTag = (labelHint && isOtherSchoolClass) ? ` <span style="font-size:10px; color:#64748b;">(${_escHtml(labelHint)})</span>` : '';
     nameSpan.innerHTML = (isActive ? '<span style="color:#0284c7; font-weight:900;">✓</span> ' : '<span style="color:#94a3b8;">•</span> ') + _escHtml(cls.name || 'कक्षा') + lockTag + ownerTag;
     
     const rightBox = document.createElement('div');
@@ -23497,6 +23542,8 @@ async function confirmAddNewClass() {
   if (typeof _fbAuth !== 'undefined' && _fbAuth && _fbAuth.currentUser) {
     newMeta.ownerUid = _fbAuth.currentUser.uid;
     newMeta.ownerEmail = _fbAuth.currentUser.email || '';
+    newMeta.teacherName = _fbAuth.currentUser.displayName || '';
+    if (typeof getCurrentUserSchoolCode === 'function') newMeta.schoolCode = getCurrentUserSchoolCode();
   }
   reg.push(newMeta);
   saveClassRegistry(reg);
@@ -23521,7 +23568,9 @@ async function confirmAddNewClass() {
     if (typeof showToast === 'function') showToast('🔐 "' + val + '" पर PIN लॉक सेट हो गया! Recovery Code: ' + recCode, 'success');
   }
   
-  switchActiveClass(newId);
+  if (typeof _purgeUnusedDefaultClass === 'function') _purgeUnusedDefaultClass();
+  await switchActiveClass(newId);
+  if (typeof syncActiveClassToFirebaseNow === 'function') syncActiveClassToFirebaseNow(true);
 }
 
 function openRenameClassModal(classId, currentName) {
@@ -23659,7 +23708,7 @@ function applySessionToDB(targetDB, sessionStr) {
   }
 }
 
-function createFreshClassDB(className, sessionStr) {
+function createFreshClassDB(className, sessionStr, skipGlobalInherit) {
   const parsedCls = parseClassAndSection(className);
   const newDB = {
     inkColor: '#111111',
@@ -23670,12 +23719,12 @@ function createFreshClassDB(className, sessionStr) {
       session: '2026-27',
       sessYear1: '26',
       sessYear2: '27',
-      schoolName: (DB.classSettings && DB.classSettings.schoolName) ? DB.classSettings.schoolName : '',
+      schoolName: (!skipGlobalInherit && DB.classSettings && DB.classSettings.schoolName) ? DB.classSettings.schoolName : '',
       classOnly: parsedCls.classOnly || '',
       sectionOnly: parsedCls.sectionOnly || '',
       classSec: className,
-      hosName: (DB.classSettings && DB.classSettings.hosName) ? DB.classSettings.hosName : '',
-      mentorName: (DB.classSettings && DB.classSettings.mentorName) ? DB.classSettings.mentorName : '',
+      hosName: (!skipGlobalInherit && DB.classSettings && DB.classSettings.hosName) ? DB.classSettings.hosName : '',
+      mentorName: (!skipGlobalInherit && DB.classSettings && DB.classSettings.mentorName) ? DB.classSettings.mentorName : '',
       f2: { schoolId: '', wardNo: '', zone: '', classTeacher: '', bmid: '', contactNo: '', rows: [] },
       cb: {
         p1: { monthYear: '', totalStudents: '', absent: '', assessed: '', hindi: {}, maths: {}, english: {} },
@@ -23749,6 +23798,36 @@ async function switchActiveClass(classId) {
   const reg = getClassRegistry();
   const meta = reg.find(c => c.id === classId);
   const clsName = meta ? meta.name : 'कक्षा';
+
+  // On-Demand Cloud Fetch (e.g. Principal clicking a teacher's chunked class in Model B)
+  if ((!targetData || (meta && meta.needsCloudFetch)) && meta && meta.fbDocId && typeof _fbDb !== 'undefined' && _fbDb && typeof _fbAuth !== 'undefined' && _fbAuth && _fbAuth.currentUser) {
+    try {
+      if (typeof showToast === 'function') showToast('☁️ "' + clsName + '" क्लाउड से लोड हो रही है...', 'info');
+      const mSnap = await _fbDb.collection('classes').doc(meta.fbDocId).get();
+      const md = (mSnap && typeof mSnap.data === 'function') ? mSnap.data() : null;
+      if (md) {
+        let fullJson = md.payloadJson || '';
+        if (md.isChunked && md.chunkCount > 0) {
+          const parts = [];
+          let missing = false;
+          for (let ci = 0; ci < md.chunkCount; ci++) {
+            const cSnap = await _fbDb.collection('classes').doc(meta.fbDocId + '__chunk_' + ci).get();
+            const cd = (cSnap && typeof cSnap.data === 'function') ? cSnap.data() : null;
+            if (!cd || typeof cd.chunkData !== 'string') { missing = true; break; }
+            parts.push(cd.chunkData);
+          }
+          if (!missing) fullJson = parts.join('');
+        }
+        if (fullJson) {
+          targetData = JSON.parse(fullJson);
+          if (typeof saveClassToIndexedDB === 'function') await saveClassToIndexedDB(classId, targetData);
+          try { localStorage.setItem(CLASS_DATA_PREFIX + classId, fullJson); } catch(e){}
+          meta.needsCloudFetch = false;
+          saveClassRegistry(reg);
+        }
+      }
+    } catch(e){}
+  }
 
   if (!targetData) {
     targetData = createFreshClassDB(clsName);
@@ -24330,8 +24409,8 @@ function connectGoogleDrive() {
           <input type="text" autocomplete="off" id="fbTeacherNameInput" placeholder="जैसे: श्री शर्मा जी" style="width:100%; padding:7px 10px; border:1.5px solid #cbd5e1; border-radius:6px; margin-bottom:8px; box-sizing:border-box; font-size:13px;">
           <div style="display:flex; gap:8px;">
             <div style="flex:1;">
-              <label style="display:block; font-size:11.5px; font-weight:800; color:#334155; margin-bottom:3px;">आपकी कक्षा व सेक्शन</label>
-              <input type="text" autocomplete="off" id="fbSignupClassInput" placeholder="जैसे: 1-A या II-B" style="width:100%; padding:7px 10px; border:1.5px solid #cbd5e1; border-radius:6px; box-sizing:border-box; font-size:13px; font-weight:700;">
+              <label style="display:block; font-size:11.5px; font-weight:800; color:#334155; margin-bottom:3px;">आपकी कक्षा <span style="font-weight:600; color:#64748b;">(Principal खाली छोड़ सकते हैं)</span></label>
+              <input type="text" autocomplete="off" id="fbSignupClassInput" placeholder="जैसे: 1-A या III-B" style="width:100%; padding:7px 10px; border:1.5px solid #cbd5e1; border-radius:6px; box-sizing:border-box; font-size:13px; font-weight:700;">
             </div>
             <div style="width:118px;">
               <label style="display:block; font-size:11.5px; font-weight:800; color:#334155; margin-bottom:3px;">सत्र (Session)</label>
@@ -24358,10 +24437,34 @@ function connectGoogleDrive() {
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
           <button type="button" onclick="syncActiveClassToFirebaseNow()" style="flex:1; padding:7px 10px; background:#0284c7; color:#ffffff; border:none; border-radius:6px; font-size:12px; font-weight:800; cursor:pointer;">☁️ अभी क्लाउड पर सेव करें</button>
-          <button type="button" onclick="loadMyClassesFromFirebase()" style="flex:1; padding:7px 10px; background:#7c3aed; color:#ffffff; border:none; border-radius:6px; font-size:12px; font-weight:800; cursor:pointer;">📥 मेरी कक्षाएँ लोड करें</button>
+          <button type="button" onclick="loadMyClassesFromFirebase()" style="flex:1; padding:7px 10px; background:#7c3aed; color:#ffffff; border:none; border-radius:6px; font-size:12px; font-weight:800; cursor:pointer;">📥 कक्षाएँ लोड करें</button>
         </div>
         <button type="button" onclick="firebaseLogout()" style="width:100%; padding:8px; background:#fee2e2; color:#dc2626; border:1px solid #fca5a5; border-radius:7px; font-size:12.5px; font-weight:800; cursor:pointer;">🚪 लॉगआउट करें (साझा कंप्यूटर से बाहर निकलें)</button>
       </div>
+    </div>
+  </div>
+
+  <!-- ================= 🎓 FIRST-TIME TEACHER CLASS ONBOARDING MODAL ================= -->
+  <div class="modal-backdrop" id="onboardingClassModal" style="display:none; z-index:999997; background:rgba(15,23,42,0.82); backdrop-filter:blur(5px); align-items:center; justify-content:center;">
+    <div style="background:#ffffff; border-radius:14px; padding:20px; width:min(400px, 94vw); box-shadow:0 24px 55px rgba(0,0,0,0.45); border:2px solid #0284c7; font-family:'Mukta','Segoe UI',Arial,sans-serif;">
+      <div style="font-size:16px; font-weight:900; color:#0f172a; margin-bottom:4px;">🎓 स्वागत है! अपनी कक्षा व सत्र चुनें</div>
+      <div id="onboardingSubDesc" style="font-size:12px; color:#475569; margin-bottom:12px; line-height:1.45;">
+        आपके अकाउंट पर अभी कोई कक्षा नहीं मिली। शुरू करने के लिए अपनी कक्षा व सत्र भरें:
+      </div>
+      <label style="display:block; font-size:11.5px; font-weight:800; color:#334155; margin-bottom:3px;">शिक्षक का नाम</label>
+      <input type="text" autocomplete="off" id="onbTeacherNameInput" placeholder="जैसे: श्री शर्मा जी" style="width:100%; padding:8px 10px; border:1.5px solid #cbd5e1; border-radius:6px; margin-bottom:9px; box-sizing:border-box; font-size:13px; font-weight:700;">
+      <div style="display:flex; gap:8px; margin-bottom:10px;">
+        <div style="flex:1;">
+          <label style="display:block; font-size:11.5px; font-weight:800; color:#334155; margin-bottom:3px;">आपकी कक्षा व सेक्शन</label>
+          <input type="text" autocomplete="off" id="onbClassNameInput" placeholder="जैसे: 1-A या II-B" style="width:100%; padding:8px 10px; border:1.5px solid #cbd5e1; border-radius:6px; box-sizing:border-box; font-size:13px; font-weight:700;">
+        </div>
+        <div style="width:118px;">
+          <label style="display:block; font-size:11.5px; font-weight:800; color:#334155; margin-bottom:3px;">सत्र (Session)</label>
+          <input type="text" autocomplete="off" id="onbSessionInput" value="2026-27" placeholder="2026-27" style="width:100%; padding:8px 10px; border:1.5px solid #cbd5e1; border-radius:6px; box-sizing:border-box; font-size:13px; font-weight:700; text-align:center;">
+        </div>
+      </div>
+      <div id="onboardingErrBox" style="display:none; background:#fee2e2; color:#dc2626; font-size:11.5px; font-weight:700; padding:7px 10px; border-radius:6px; margin-bottom:10px;"></div>
+      <button type="button" onclick="submitOnboardingClassSetup()" style="width:100%; padding:10px 14px; background:#0284c7; color:#ffffff; border:none; border-radius:8px; font-size:13.5px; font-weight:900; cursor:pointer;">अपनी कक्षा शुरू करें ✓</button>
     </div>
   </div>
 
@@ -25255,7 +25358,44 @@ let _fbSyncTimer = null;
 let _fbSdkLoadingPromise = null;
 let _fbAllowlistVerifiedUid = null;
 let _fbAllowlistCheckInFlight = null;
+let _fbCurrentUserProfile = null;
+let _fbExplicitAuthSubmitInFlight = false;
 const ALLOWED_CACHE_KEY = 'mcd_allowed_verified_cache';
+const PENDING_SIGNUP_DRAFT_KEY = 'mcd_pending_signup_drafts_v1';
+
+function isCurrentUserPrincipal() {
+  return !!(_fbCurrentUserProfile && _fbCurrentUserProfile.role === 'principal');
+}
+function getCurrentUserSchoolCode() {
+  return (_fbCurrentUserProfile && _fbCurrentUserProfile.schoolCode) ? _fbCurrentUserProfile.schoolCode : 'SCHOOL_DEFAULT';
+}
+
+function _savePendingSignupDraft(email, draftObj) {
+  try {
+    const key = String(email || '').trim().toLowerCase();
+    if (!key || !draftObj) return;
+    const all = JSON.parse(localStorage.getItem(PENDING_SIGNUP_DRAFT_KEY) || '{}') || {};
+    all[key] = Object.assign({}, draftObj, { savedAt: Date.now() });
+    localStorage.setItem(PENDING_SIGNUP_DRAFT_KEY, JSON.stringify(all));
+  } catch(e){}
+}
+function _getPendingSignupDraft(email) {
+  try {
+    const key = String(email || '').trim().toLowerCase();
+    if (!key) return null;
+    const all = JSON.parse(localStorage.getItem(PENDING_SIGNUP_DRAFT_KEY) || '{}') || {};
+    return all[key] || null;
+  } catch(e) { return null; }
+}
+function _clearPendingSignupDraft(email) {
+  try {
+    const key = String(email || '').trim().toLowerCase();
+    if (!key) return;
+    const all = JSON.parse(localStorage.getItem(PENDING_SIGNUP_DRAFT_KEY) || '{}') || {};
+    delete all[key];
+    localStorage.setItem(PENDING_SIGNUP_DRAFT_KEY, JSON.stringify(all));
+  } catch(e){}
+}
 
 function _getCachedAllowlistUid() {
   try {
@@ -25265,10 +25405,16 @@ function _getCachedAllowlistUid() {
     return (p && p.uid) ? p : null;
   } catch(e) { return null; }
 }
-function _setCachedAllowlistUser(user) {
+function _setCachedAllowlistUser(user, profile) {
   try {
     if (user && user.uid) {
-      localStorage.setItem(ALLOWED_CACHE_KEY, JSON.stringify({ uid: user.uid, email: (user.email || '').toLowerCase(), ts: Date.now() }));
+      localStorage.setItem(ALLOWED_CACHE_KEY, JSON.stringify({
+        uid: user.uid,
+        email: (user.email || '').toLowerCase(),
+        role: (profile && profile.role) || 'teacher',
+        schoolCode: (profile && profile.schoolCode) || 'SCHOOL_DEFAULT',
+        ts: Date.now()
+      }));
     } else {
       localStorage.removeItem(ALLOWED_CACHE_KEY);
     }
@@ -25299,6 +25445,7 @@ function enforceCompulsoryLoginGate(statusHtml, isError) {
 async function verifyUserInAllowlist(user) {
   if (!user || !user.email) {
     _fbAllowlistVerifiedUid = null;
+    _fbCurrentUserProfile = null;
     _setCachedAllowlistUser(null);
     return { allowed: false, message: '⚠️ कृपया मान्य Gmail से लॉगिन करें।' };
   }
@@ -25311,36 +25458,50 @@ async function verifyUserInAllowlist(user) {
       const cached = _getCachedAllowlistUid();
       if (cached && cached.uid === user.uid) {
         _fbAllowlistVerifiedUid = user.uid;
+        _fbCurrentUserProfile = { uid: user.uid, email, role: cached.role || 'teacher', schoolCode: cached.schoolCode || 'SCHOOL_DEFAULT' };
         return { allowed: true, offline: true };
       }
-      return { allowed: false, message: '⚠️ क्लाउड अनुमति जांचने के लिए इंटरनेट कनेक्शन आवश्यक है।' };
+      return { allowed: false, offlineError: true, message: '📶 इंटरनेट कनेक्शन कमजोर या बंद है — कृपया इंटरनेट जांचकर दोबारा प्रयास करें।' };
     }
     try {
       const snap = await _fbDb.collection('allowed_users').doc(email).get();
       const exists = (snap && typeof snap.exists === 'function') ? snap.exists() : !!(snap && snap.exists);
       const data = exists && snap.data ? snap.data() : null;
       if (exists && data && data.active === true) {
+        const role = String(data.role || 'teacher').trim().toLowerCase();
+        const schoolCode = String(data.schoolCode || 'SCHOOL_DEFAULT').trim().toUpperCase();
         _fbAllowlistVerifiedUid = user.uid;
-        _setCachedAllowlistUser(user);
-        return { allowed: true };
+        _fbCurrentUserProfile = { uid: user.uid, email, role, schoolCode };
+        _setCachedAllowlistUser(user, _fbCurrentUserProfile);
+        return { allowed: true, profile: _fbCurrentUserProfile };
       }
       _fbAllowlistVerifiedUid = null;
+      _fbCurrentUserProfile = null;
       _setCachedAllowlistUser(null);
       return {
         allowed: false,
         message: '⛔ अनुमति नहीं है: "' + email + '" को एडमिन की Allowed Users सूची में active नहीं किया गया है।'
       };
     } catch(e) {
-      const code = (e && e.code) ? String(e.code) : '';
-      const isOfflineErr = code.includes('unavailable') || (typeof navigator !== 'undefined' && navigator.onLine === false);
+      const code = (e && e.code) ? String(e.code).toLowerCase() : '';
+      const isOfflineErr = code.includes('unavailable') || code.includes('network') || (typeof navigator !== 'undefined' && navigator.onLine === false);
       if (isOfflineErr) {
         const cached = _getCachedAllowlistUid();
         if (cached && cached.uid === user.uid) {
           _fbAllowlistVerifiedUid = user.uid;
+          _fbCurrentUserProfile = { uid: user.uid, email, role: cached.role || 'teacher', schoolCode: cached.schoolCode || 'SCHOOL_DEFAULT' };
           return { allowed: true, offline: true };
         }
+        _fbAllowlistVerifiedUid = null;
+        _fbCurrentUserProfile = null;
+        return {
+          allowed: false,
+          offlineError: true,
+          message: '📶 इंटरनेट कनेक्शन कमजोर या बंद है — कृपया इंटरनेट जांचकर दोबारा प्रयास करें।'
+        };
       }
       _fbAllowlistVerifiedUid = null;
+      _fbCurrentUserProfile = null;
       _setCachedAllowlistUser(null);
       return {
         allowed: false,
@@ -25420,9 +25581,16 @@ async function initFirebaseSDKIfConfigured() {
             _showFbMsg(chk.message, false);
           } else {
             enforceCompulsoryLoginGate();
+            if (!_fbExplicitAuthSubmitInFlight) {
+              const loadRes = await loadMyClassesFromFirebase(true);
+              if (typeof maybeTriggerOnboardingAfterLogin === 'function') {
+                maybeTriggerOnboardingAfterLogin(user, loadRes);
+              }
+            }
           }
         } else {
           _fbAllowlistVerifiedUid = null;
+          _fbCurrentUserProfile = null;
           enforceCompulsoryLoginGate('आगे बढ़ने के लिए अपनी अधिकृत (Allowed) Personal Gmail से लॉगिन करें।', false);
         }
         renderHeaderAuthAndLockPill();
@@ -25437,6 +25605,7 @@ async function initFirebaseSDKIfConfigured() {
       const cached = _getCachedAllowlistUid();
       if (cached && cached.uid && (typeof navigator !== 'undefined' && navigator.onLine === false)) {
         _fbAllowlistVerifiedUid = cached.uid;
+        _fbCurrentUserProfile = { uid: cached.uid, email: cached.email || '', role: cached.role || 'teacher', schoolCode: cached.schoolCode || 'SCHOOL_DEFAULT' };
         enforceCompulsoryLoginGate();
       } else {
         enforceCompulsoryLoginGate('⚠️ लॉगिन सर्वर से जुड़ने के लिए इंटरनेट चालू करें और पेज रीफ्रेश करें।', true);
@@ -25485,9 +25654,9 @@ function clearFirebaseConfig() {
   if (typeof refreshSecuritySettingsUI === 'function') refreshSecuritySettingsUI();
 }
 function copyRecommendedFirestoreRules() {
-  const rules = `rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    function isAllowedUser() {\n      return request.auth != null\n        && request.auth.token.email != null\n        && exists(/databases/$(database)/documents/allowed_users/$(request.auth.token.email.lower()))\n        && get(/databases/$(database)/documents/allowed_users/$(request.auth.token.email.lower())).data.active == true;\n    }\n    match /allowed_users/{email} {\n      allow read: if request.auth != null && request.auth.token.email.lower() == email;\n      allow write: if false;\n    }\n    match /classes/{docId} {\n      allow read, update: if isAllowedUser() && request.auth.uid == resource.data.ownerUid;\n      allow create: if isAllowedUser() && request.resource.data.ownerUid == request.auth.uid;\n      allow delete: if false;\n    }\n  }\n}`;
+  const rules = `rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    function userDocPath() {\n      return /databases/$(database)/documents/allowed_users/$(request.auth.token.email.lower());\n    }\n    function hasAllowedDoc() {\n      return request.auth != null\n        && request.auth.token.email != null\n        && exists(userDocPath())\n        && get(userDocPath()).data.active == true;\n    }\n    function isPrincipalForSchool(targetSchool) {\n      return hasAllowedDoc()\n        && get(userDocPath()).data.role == 'principal'\n        && targetSchool != null\n        && get(userDocPath()).data.schoolCode == targetSchool;\n    }\n    match /allowed_users/{email} {\n      allow read: if request.auth != null && request.auth.token.email.lower() == email;\n      allow write: if false;\n    }\n    match /classes/{docId} {\n      allow read: if hasAllowedDoc() && (\n        request.auth.uid == resource.data.ownerUid ||\n        isPrincipalForSchool(resource.data.schoolCode)\n      );\n      allow create: if hasAllowedDoc() && request.resource.data.ownerUid == request.auth.uid;\n      allow update: if hasAllowedDoc() && request.auth.uid == resource.data.ownerUid;\n      allow delete: if false;\n    }\n  }\n}`;
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(rules).then(() => showToast('📋 Allowlist + सुरक्षा Rules कॉपी हो गए!', 'success'));
+    navigator.clipboard.writeText(rules).then(() => showToast('📋 मॉडल B (Principal + SchoolCode) Rules कॉपी हो गए!', 'success'));
   } else {
     prompt('Copy Rules:', rules);
   }
@@ -25544,7 +25713,105 @@ function refreshFirebaseModalPane() {
   const user = (_fbAuth && _fbAuth.currentUser) ? _fbAuth.currentUser : null;
   document.getElementById('fbSignedOutPane').style.display = user ? 'none' : 'block';
   document.getElementById('fbSignedInPane').style.display = user ? 'block' : 'none';
-  if (user) document.getElementById('fbCurrentUserEmail').textContent = (user.displayName ? user.displayName + ' — ' : '') + user.email;
+  if (user) {
+    document.getElementById('fbCurrentUserEmail').textContent = (user.displayName ? user.displayName + ' — ' : '') + user.email;
+    const infoEl = document.getElementById('fbCloudSyncInfo');
+    if (infoEl) {
+      infoEl.textContent = isCurrentUserPrincipal()
+        ? '🏫 Principal मोड (' + getCurrentUserSchoolCode() + '): आपके स्कूल की सभी कक्षाएँ (View Only) व आपकी अपनी कक्षा लोड होंगी।'
+        : '🔒 केवल आपकी अपनी कक्षाएँ (' + getCurrentUserSchoolCode() + ') दिखेंगी व सुरक्षित रहेंगी।';
+    }
+  }
+}
+
+async function provisionNewTeacherClass(user, className, sessionStr, teacherName) {
+  if (!user) return null;
+  let clsLabel = String(className || '').trim();
+  if (!clsLabel) return null;
+  if (!clsLabel.toLowerCase().startsWith('class') && !clsLabel.startsWith('कक्षा')) {
+    clsLabel = 'कक्षा ' + clsLabel;
+  }
+  const sess = String(sessionStr || '').trim() || '2026-27';
+  const newClsId = 'cls_' + Date.now();
+  const reg = getClassRegistry();
+  reg.push({
+    id: newClsId,
+    name: clsLabel,
+    ownerUid: user.uid,
+    ownerEmail: user.email || '',
+    teacherName: teacherName || user.displayName || '',
+    schoolCode: getCurrentUserSchoolCode(),
+    updatedAt: Date.now()
+  });
+  saveClassRegistry(reg);
+  const freshDB = createFreshClassDB(clsLabel, sess, true);
+  if (teacherName && freshDB.classSettings && freshDB.classSettings.f2) freshDB.classSettings.f2.classTeacher = teacherName;
+  if (typeof applyClassIdentityToDB === 'function') applyClassIdentityToDB(freshDB, clsLabel, true);
+  if (typeof saveClassToIndexedDB === 'function') await saveClassToIndexedDB(newClsId, freshDB);
+  try { localStorage.setItem(CLASS_DATA_PREFIX + newClsId, JSON.stringify(freshDB)); } catch(e){}
+  try { localStorage.removeItem(PERMANENT_STORAGE_KEY); localStorage.removeItem('mcd_official_portfolio_backup_latest'); } catch(e){}
+  _purgeUnusedDefaultClass();
+  if (typeof switchActiveClass === 'function') await switchActiveClass(newClsId);
+  if (typeof syncActiveClassToFirebaseNow === 'function') await syncActiveClassToFirebaseNow(true);
+  if (typeof _clearPendingSignupDraft === 'function') _clearPendingSignupDraft(user.email || '');
+  return newClsId;
+}
+
+function maybeTriggerOnboardingAfterLogin(user, loadRes) {
+  if (!user || !loadRes || !loadRes.ok) return false;
+  if (typeof isCurrentUserPrincipal === 'function' && isCurrentUserPrincipal()) {
+    if (loadRes.schoolCount > 0) _purgeUnusedDefaultClass(true);
+    return false;
+  }
+  const reg = getClassRegistry();
+  const hasOwnedLocally = reg.some(c => c.ownerUid === user.uid);
+  if (loadRes.ownedCount > 0 || hasOwnedLocally) {
+    _purgeUnusedDefaultClass();
+    return false;
+  }
+  const draft = _getPendingSignupDraft(user.email || '');
+  const onbName = document.getElementById('onbTeacherNameInput');
+  const onbCls = document.getElementById('onbClassNameInput');
+  const onbSess = document.getElementById('onbSessionInput');
+  const onbErr = document.getElementById('onboardingErrBox');
+  const onbDesc = document.getElementById('onboardingSubDesc');
+  if (onbErr) onbErr.style.display = 'none';
+  if (onbName) onbName.value = (draft && draft.name) ? draft.name : (user.displayName || '');
+  if (onbCls) onbCls.value = (draft && draft.className) ? draft.className : '';
+  if (onbSess) onbSess.value = (draft && draft.session) ? draft.session : '2026-27';
+  if (onbDesc) {
+    onbDesc.textContent = (draft && draft.className)
+      ? '🎉 अनुमति मिल गई! नीचे आपकी भरी हुई कक्षा तैयार है — पुष्टि करके शुरू करें:'
+      : 'आपके अकाउंट पर अभी कोई कक्षा नहीं मिली। शुरू करने के लिए अपनी कक्षा व सत्र भरें:';
+  }
+  const modal = document.getElementById('onboardingClassModal');
+  if (modal) modal.style.display = 'flex';
+  return true;
+}
+
+async function submitOnboardingClassSetup() {
+  const user = (_fbAuth && _fbAuth.currentUser) ? _fbAuth.currentUser : null;
+  if (!user) return;
+  const name = (document.getElementById('onbTeacherNameInput').value || '').trim();
+  const cls = (document.getElementById('onbClassNameInput').value || '').trim();
+  const sess = (document.getElementById('onbSessionInput').value || '').trim() || '2026-27';
+  const errEl = document.getElementById('onboardingErrBox');
+  if (!cls) {
+    if (errEl) {
+      errEl.textContent = '⚠️ कृपया अपनी कक्षा व सेक्शन दर्ज करें (जैसे: 1-A या III-B)।';
+      errEl.style.display = 'block';
+    }
+    return;
+  }
+  if (name && user.updateProfile) {
+    try { await user.updateProfile({ displayName: name }); } catch(e){}
+  }
+  await provisionNewTeacherClass(user, cls, sess, name);
+  const modal = document.getElementById('onboardingClassModal');
+  if (modal) modal.style.display = 'none';
+  updateClassSwitcherUI();
+  renderHeaderAuthAndLockPill();
+  if (typeof showToast === 'function') showToast('✅ आपकी कक्षा तैयार हो गई और क्लाउड में सुरक्षित सेव है!', 'success');
 }
 
 async function submitFirebaseAuthForm() {
@@ -25564,29 +25831,46 @@ async function submitFirebaseAuthForm() {
     _showFbMsg('⚠️ सही Gmail और कम से कम 6 अक्षरों का पासवर्ड दर्ज करें।', false);
     return;
   }
-  if (_fbAuthMode === 'signup' && !signupCls) {
-    _showFbMsg('⚠️ कृपया अपनी कक्षा व सेक्शन दर्ज करें (जैसे: 1-A या II-B)।', false);
-    return;
-  }
   if (_fbAuthMode === 'signup' && signupCls && !signupCls.toLowerCase().startsWith('class') && !signupCls.startsWith('कक्षा')) {
     signupCls = 'कक्षा ' + signupCls;
   }
   const wasSignup = (_fbAuthMode === 'signup');
+  if (wasSignup && signupCls) {
+    _savePendingSignupDraft(email, { name, className: signupCls, session: signupSess });
+  }
+  _fbExplicitAuthSubmitInFlight = true;
   try {
     let signedUser = null;
     if (wasSignup) {
-      const cred = await _fbAuth.createUserWithEmailAndPassword(email, pass);
-      signedUser = cred && cred.user ? cred.user : _fbAuth.currentUser;
-      if (name && signedUser && signedUser.updateProfile) await signedUser.updateProfile({ displayName: name });
+      try {
+        const cred = await _fbAuth.createUserWithEmailAndPassword(email, pass);
+        signedUser = cred && cred.user ? cred.user : _fbAuth.currentUser;
+        if (name && signedUser && signedUser.updateProfile) await signedUser.updateProfile({ displayName: name });
+      } catch(createErr) {
+        const errCode = (createErr && createErr.code) ? String(createErr.code) : '';
+        if (errCode.includes('email-already-in-use')) {
+          try {
+            const credIn = await _fbAuth.signInWithEmailAndPassword(email, pass);
+            signedUser = credIn && credIn.user ? credIn.user : _fbAuth.currentUser;
+          } catch(signInErr) {
+            _showFbMsg('⚠️ यह Gmail पहले से रजिस्टर है! कृपया अपना पुराना पासवर्ड डालें या नीचे "🔑 पासवर्ड भूल गए?" से नया पासवर्ड सेट करें।', false);
+            return;
+          }
+        } else {
+          throw createErr;
+        }
+      }
     } else {
       const cred = await _fbAuth.signInWithEmailAndPassword(email, pass);
       signedUser = cred && cred.user ? cred.user : _fbAuth.currentUser;
     }
+
     const chk = await verifyUserInAllowlist(signedUser);
     clearFirebaseAuthInputs();
     if (!chk.allowed) {
       try { await _fbAuth.signOut(); } catch(e){}
       _fbAllowlistVerifiedUid = null;
+      _fbCurrentUserProfile = null;
       enforceCompulsoryLoginGate(chk.message, true);
       _showFbMsg(chk.message, false);
       refreshFirebaseModalPane();
@@ -25594,34 +25878,32 @@ async function submitFirebaseAuthForm() {
       return;
     }
     enforceCompulsoryLoginGate();
-    if (wasSignup && signupCls && typeof createFreshClassDB === 'function' && typeof getClassRegistry === 'function') {
-      const newClsId = 'cls_' + Date.now();
-      const reg = getClassRegistry();
-      reg.push({
-        id: newClsId,
-        name: signupCls,
-        ownerUid: signedUser.uid,
-        ownerEmail: signedUser.email || email,
-        updatedAt: Date.now()
-      });
-      saveClassRegistry(reg);
-      const freshDB = createFreshClassDB(signupCls, signupSess);
-      if (name && freshDB.classSettings && freshDB.classSettings.f2) freshDB.classSettings.f2.classTeacher = name;
-      if (typeof applyClassIdentityToDB === 'function') applyClassIdentityToDB(freshDB, signupCls, true);
-      if (typeof saveClassToIndexedDB === 'function') await saveClassToIndexedDB(newClsId, freshDB);
-      try { localStorage.setItem(CLASS_DATA_PREFIX + newClsId, JSON.stringify(freshDB)); } catch(e){}
-      if (typeof switchActiveClass === 'function') await switchActiveClass(newClsId);
-      if (typeof syncActiveClassToFirebaseNow === 'function') await syncActiveClassToFirebaseNow(true);
-    } else if (typeof loadMyClassesFromFirebase === 'function') {
-      try { await loadMyClassesFromFirebase(true); } catch(e){}
+    const loadRes = (typeof loadMyClassesFromFirebase === 'function') ? await loadMyClassesFromFirebase(true) : { ok: false, ownedCount: 0, schoolCount: 0 };
+    if (wasSignup && signupCls) {
+      if (loadRes && loadRes.ownedCount === 0 && !getClassRegistry().some(c => c.ownerUid === signedUser.uid)) {
+        await provisionNewTeacherClass(signedUser, signupCls, signupSess, name);
+      } else {
+        _clearPendingSignupDraft(email);
+        _purgeUnusedDefaultClass();
+      }
+    } else {
+      maybeTriggerOnboardingAfterLogin(signedUser, loadRes);
     }
-    _showFbMsg(wasSignup ? '✅ नया शिक्षक अकाउंट, कक्षा व सत्र तैयार हो गए!' : '✅ सफलतापूर्वक लॉगिन हो गया!', true);
+    _showFbMsg(wasSignup ? '✅ नया अकाउंट सफलतापूर्वक तैयार हो गया!' : '✅ सफलतापूर्वक लॉगिन हो गया!', true);
     refreshFirebaseModalPane();
     renderHeaderAuthAndLockPill();
     closeFirebaseAuthModal();
-    if (typeof showToast === 'function') showToast('✅ स्वागत है! आपका सुरक्षित पोर्टफोलियो खुल गया है।', 'success');
+    if (typeof showToast === 'function') {
+      if (isCurrentUserPrincipal() && loadRes.ownedCount === 0 && loadRes.schoolCount === 0) {
+        showToast('🏫 Principal लॉगिन सफल! स्कूल के टीचर्स कक्षा सेव करते ही ऊपर लिस्ट में सभी दिखेंगी।', 'success');
+      } else {
+        showToast('✅ स्वागत है! आपका सुरक्षित पोर्टफोलियो खुल गया है।', 'success');
+      }
+    }
   } catch(e) {
     _showFbMsg('❌ त्रुटि: ' + (e.message || e.code), false);
+  } finally {
+    _fbExplicitAuthSubmitInFlight = false;
   }
 }
 
@@ -25648,8 +25930,11 @@ async function firebaseLogout() {
     try { await _fbAuth.signOut(); } catch(e){}
   }
   _fbAllowlistVerifiedUid = null;
+  _fbCurrentUserProfile = null;
   _setCachedAllowlistUser(null);
   clearFirebaseAuthInputs();
+  const onbM = document.getElementById('onboardingClassModal');
+  if (onbM) onbM.style.display = 'none';
   if (typeof _unlockedClassSessions === 'object' && _unlockedClassSessions) {
     Object.keys(_unlockedClassSessions).forEach(k => delete _unlockedClassSessions[k]);
   }
@@ -25678,12 +25963,18 @@ async function syncActiveClassToFirebaseNow(isSilent) {
   if (!_fbDb || !_fbAuth || !_fbAuth.currentUser) return false;
   const user = _fbAuth.currentUser;
   const classId = (typeof getActiveClassId === 'function') ? getActiveClassId() : 'cls_default';
+  if (typeof isClassAccessBlocked === 'function' && isClassAccessBlocked(classId)) return false;
   const docId = user.uid + '__' + classId;
+  const schoolCode = getCurrentUserSchoolCode();
+  const teacherName = (DB.classSettings && DB.classSettings.f2 && DB.classSettings.f2.classTeacher) || user.displayName || '';
   try {
     const jsonStr = JSON.stringify(DB);
     const metaDoc = {
       ownerUid: user.uid,
       ownerEmail: user.email || '',
+      teacherName: teacherName,
+      schoolCode: schoolCode,
+      schoolManifestCode: schoolCode,
       classId: classId,
       className: (DB.classSettings && DB.classSettings.classSec) || 'कक्षा',
       updatedAt: Date.now(),
@@ -25703,6 +25994,7 @@ async function syncActiveClassToFirebaseNow(isSilent) {
           const chunkId = docId + '__chunk_' + idx;
           return _fbDb.collection('classes').doc(chunkId).set({
             ownerUid: user.uid,
+            schoolCode: schoolCode,
             isChunk: true,
             parentClassId: classId,
             chunkIndex: idx,
@@ -25723,6 +26015,8 @@ async function syncActiveClassToFirebaseNow(isSilent) {
       if (meta) {
         meta.ownerUid = user.uid;
         meta.ownerEmail = user.email || '';
+        meta.teacherName = teacherName;
+        meta.schoolCode = schoolCode;
         meta.updatedAt = metaDoc.updatedAt;
         saveClassRegistry(reg);
       }
@@ -25745,31 +26039,31 @@ function scheduleFirebaseCloudSync() {
 }
 
 async function loadMyClassesFromFirebase(isSilent) {
-  if (!_fbDb || !_fbAuth || !_fbAuth.currentUser) return;
+  if (!_fbDb || !_fbAuth || !_fbAuth.currentUser) return { ok: false, ownedCount: 0, schoolCount: 0 };
   const user = _fbAuth.currentUser;
+  const principalMode = isCurrentUserPrincipal();
+  const mySchool = getCurrentUserSchoolCode();
   try {
     const snap = await _fbDb.collection('classes').where('ownerUid', '==', user.uid).get();
-    if (snap.empty) {
-      if (!isSilent) showAlert('☁️ अभी आपके अकाउंट (' + user.email + ') पर कोई क्लाउड कक्षा सेव नहीं मिली।', 'info');
-      return;
-    }
-
     const manifests = [];
     const chunksByClass = {};
-    snap.docs.forEach(doc => {
-      const d = doc.data();
-      if (!d) return;
-      if (d.isChunk && d.parentClassId) {
-        if (!chunksByClass[d.parentClassId]) chunksByClass[d.parentClassId] = {};
-        chunksByClass[d.parentClassId][Number(d.chunkIndex)] = d.chunkData || '';
-      } else if (d.classId) {
-        manifests.push(d);
-      }
-    });
+    if (!snap.empty) {
+      snap.docs.forEach(doc => {
+        const d = doc.data();
+        if (!d) return;
+        if (d.isChunk && d.parentClassId) {
+          if (!chunksByClass[d.parentClassId]) chunksByClass[d.parentClassId] = {};
+          chunksByClass[d.parentClassId][Number(d.chunkIndex)] = d.chunkData || '';
+        } else if (d.classId) {
+          manifests.push(d);
+        }
+      });
+    }
 
     const reg = getClassRegistry();
-    let count = 0;
+    let ownedCount = 0;
     let firstLoadedId = null;
+    let needsSchoolStamp = false;
     for (const d of manifests) {
       let fullJson = d.payloadJson || '';
       if (d.isChunked && d.chunkCount > 0) {
@@ -25784,26 +26078,100 @@ async function loadMyClassesFromFirebase(isSilent) {
         fullJson = assembled.join('');
       }
       if (!fullJson) continue;
+      if (!d.schoolCode || d.schoolCode !== mySchool) needsSchoolStamp = true;
       const parsed = JSON.parse(fullJson);
       const existing = reg.find(c => c.id === d.classId);
       if (!existing) {
-        reg.push({ id: d.classId, name: d.className || 'कक्षा', ownerUid: user.uid, ownerEmail: user.email || '', updatedAt: d.updatedAt || Date.now() });
+        reg.push({
+          id: d.classId,
+          name: d.className || 'कक्षा',
+          ownerUid: user.uid,
+          ownerEmail: user.email || '',
+          teacherName: d.teacherName || '',
+          schoolCode: mySchool,
+          updatedAt: d.updatedAt || Date.now()
+        });
       } else {
         existing.ownerUid = user.uid;
         existing.ownerEmail = user.email || '';
+        existing.teacherName = d.teacherName || existing.teacherName || '';
+        existing.schoolCode = mySchool;
       }
       await saveClassToIndexedDB(d.classId, parsed);
       try { localStorage.setItem(CLASS_DATA_PREFIX + d.classId, fullJson); } catch(e){}
       if (!firstLoadedId) firstLoadedId = d.classId;
-      count++;
+      ownedCount++;
     }
+
+    // Model B Principal: Fetch lightweight manifests of all classes in same school (On-Demand View)
+    let schoolCount = 0;
+    let firstSchoolId = null;
+    if (principalMode && mySchool) {
+      try {
+        const sSnap = await _fbDb.collection('classes').where('schoolManifestCode', '==', mySchool).get();
+        if (sSnap && !sSnap.empty) {
+          for (const doc of sSnap.docs) {
+            const d = doc.data();
+            if (!d || d.isChunk || !d.classId || d.ownerUid === user.uid) continue;
+            const fbDocId = d.ownerUid + '__' + d.classId;
+            const ex = reg.find(c => c.id === d.classId && c.ownerUid === d.ownerUid);
+            if (!ex) {
+              reg.push({
+                id: d.classId,
+                name: d.className || 'कक्षा',
+                ownerUid: d.ownerUid,
+                ownerEmail: d.ownerEmail || '',
+                teacherName: d.teacherName || '',
+                schoolCode: d.schoolCode || mySchool,
+                fbDocId: fbDocId,
+                isChunked: !!d.isChunked,
+                needsCloudFetch: !!d.isChunked,
+                updatedAt: d.updatedAt || Date.now()
+              });
+            } else {
+              ex.name = d.className || ex.name;
+              ex.teacherName = d.teacherName || ex.teacherName || '';
+              ex.schoolCode = d.schoolCode || mySchool;
+              ex.fbDocId = fbDocId;
+              ex.needsCloudFetch = !!d.isChunked;
+            }
+            if (!d.isChunked && d.payloadJson) {
+              try {
+                const parsedOther = JSON.parse(d.payloadJson);
+                await saveClassToIndexedDB(d.classId, parsedOther);
+                localStorage.setItem(CLASS_DATA_PREFIX + d.classId, d.payloadJson);
+              } catch(e){}
+            }
+            if (!firstSchoolId) firstSchoolId = d.classId;
+            schoolCount++;
+          }
+        }
+      } catch(sErr) {
+        console.warn('School manifest fetch notice:', sErr);
+      }
+    }
+
     saveClassRegistry(reg);
-    if (firstLoadedId) await switchActiveClass(firstLoadedId);
+    if (ownedCount > 0) _purgeUnusedDefaultClass();
+    else if (principalMode && schoolCount > 0) _purgeUnusedDefaultClass(true);
+
+    const targetAutoSwitchId = firstLoadedId || (principalMode ? firstSchoolId : null);
+    if (targetAutoSwitchId) await switchActiveClass(targetAutoSwitchId);
+    if (needsSchoolStamp && firstLoadedId) {
+      setTimeout(() => { try { syncActiveClassToFirebaseNow(true); } catch(e){} }, 1200);
+    }
     updateClassSwitcherUI();
     closeFirebaseAuthModal();
-    if (typeof showToast === 'function') showToast('📥 आपकी ' + count + ' कक्षाएँ (फोटो व PDF सहित) क्लाउड से लोड हो गईं!', 'success');
+    if (!isSilent && ownedCount === 0 && schoolCount === 0) {
+      showAlert('☁️ अभी आपके अकाउंट (' + user.email + ') पर कोई क्लाउड कक्षा सेव नहीं मिली।', 'info');
+    } else if (!isSilent && typeof showToast === 'function') {
+      const extra = principalMode ? (' (+ स्कूल की ' + schoolCount + ' कक्षाएँ View मोड में)') : '';
+      showToast('📥 ' + ownedCount + ' अपनी कक्षाएँ लोड हो गईं!' + extra, 'success');
+    }
+    return { ok: true, ownedCount, schoolCount };
   } catch(e) {
-    showAlert('❌ क्लाउड से लोड करने में त्रुटि: ' + e.message, 'warning');
+    if (!isSilent) showAlert('❌ क्लाउड से लोड करने में त्रुटि: ' + e.message, 'warning');
+    return { ok: false, ownedCount: 0, schoolCount: 0, error: e };
   }
 }
 
@@ -25860,7 +26228,7 @@ function refreshSecuritySettingsUI() {
   }
 }
 
-const CURRENT_APP_BUILD_ID = '20261210225542';
+const CURRENT_APP_BUILD_ID = '20261212112545';
 let _pendingUpdateBuildId = '';
 let _lastUpdateCheckTs = 0;
 
