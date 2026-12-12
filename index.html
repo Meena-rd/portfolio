@@ -2,7 +2,7 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="app-build-id" content="20261212112545">
+<meta name="app-build-id" content="20261212120445">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
 <!-- 📱 iOS & Android Progressive Web App (PWA) Capabilities -->
 <meta name="mobile-web-app-capable" content="yes">
@@ -24485,7 +24485,7 @@ function connectGoogleDrive() {
       </div>
       <textarea id="firebaseConfigTextarea" rows="6" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}' style="width:100%; padding:8px; border:1.5px solid #cbd5e1; border-radius:6px; font-family:monospace; font-size:11px; box-sizing:border-box; margin-bottom:10px;"></textarea>
       <div style="display:flex; justify-content:space-between; gap:8px;">
-        <button type="button" onclick="clearFirebaseConfig()" style="padding:7px 10px; background:#f1f5f9; color:#dc2626; border:1px solid #fca5a5; border-radius:6px; font-size:11.5px; font-weight:700; cursor:pointer;">हटाएँ</button>
+        <button type="button" onclick="clearFirebaseConfig()" style="padding:7px 10px; background:#f1f5f9; color:#dc2626; border:1px solid #fca5a5; border-radius:6px; font-size:11.5px; font-weight:700; cursor:pointer;">🔄 डिफ़ॉल्ट रीसेट करें</button>
         <button type="button" onclick="saveFirebaseConfigFromUI()" style="padding:7px 14px; background:#15803d; color:#ffffff; border:none; border-radius:6px; font-size:12px; font-weight:800; cursor:pointer;">Config सेव व कनेक्ट करें ✓</button>
       </div>
     </div>
@@ -25518,8 +25518,9 @@ async function verifyUserInAllowlist(user) {
 function getSavedFirebaseConfig() {
   try {
     const raw = localStorage.getItem(FIREBASE_CFG_KEY);
-    if (raw === '__DISABLED__') return null;
-    if (raw) {
+    if (raw === '__DISABLED__') {
+      localStorage.removeItem(FIREBASE_CFG_KEY);
+    } else if (raw) {
       const cfg = JSON.parse(raw);
       if (cfg && cfg.apiKey && cfg.projectId) return cfg;
     }
@@ -25647,11 +25648,13 @@ async function saveFirebaseConfigFromUI() {
   }
 }
 function clearFirebaseConfig() {
-  localStorage.setItem(FIREBASE_CFG_KEY, '__DISABLED__');
+  try { localStorage.removeItem(FIREBASE_CFG_KEY); } catch(e){}
   _fbAuth = null; _fbDb = null;
   closeFirebaseSetupModal();
+  initFirebaseSDKIfConfigured();
   renderHeaderAuthAndLockPill();
   if (typeof refreshSecuritySettingsUI === 'function') refreshSecuritySettingsUI();
+  if (typeof showToast === 'function') showToast('🔄 मुख्य स्कूल Firebase Config पुनः सक्रिय हो गई!', 'info');
 }
 function copyRecommendedFirestoreRules() {
   const rules = `rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    function userDocPath() {\n      return /databases/$(database)/documents/allowed_users/$(request.auth.token.email.lower());\n    }\n    function hasAllowedDoc() {\n      return request.auth != null\n        && request.auth.token.email != null\n        && exists(userDocPath())\n        && get(userDocPath()).data.active == true;\n    }\n    function isPrincipalForSchool(targetSchool) {\n      return hasAllowedDoc()\n        && get(userDocPath()).data.role == 'principal'\n        && targetSchool != null\n        && get(userDocPath()).data.schoolCode == targetSchool;\n    }\n    match /allowed_users/{email} {\n      allow read: if request.auth != null && request.auth.token.email.lower() == email;\n      allow write: if false;\n    }\n    match /classes/{docId} {\n      allow read: if hasAllowedDoc() && (\n        request.auth.uid == resource.data.ownerUid ||\n        isPrincipalForSchool(resource.data.schoolCode)\n      );\n      allow create: if hasAllowedDoc() && request.resource.data.ownerUid == request.auth.uid;\n      allow update: if hasAllowedDoc() && request.auth.uid == resource.data.ownerUid;\n      allow delete: if false;\n    }\n  }\n}`;
@@ -26228,7 +26231,7 @@ function refreshSecuritySettingsUI() {
   }
 }
 
-const CURRENT_APP_BUILD_ID = '20261212112545';
+const CURRENT_APP_BUILD_ID = '20261212120445';
 let _pendingUpdateBuildId = '';
 let _lastUpdateCheckTs = 0;
 
