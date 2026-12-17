@@ -2,7 +2,7 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="app-build-id" content="20261212200820">
+<meta name="app-build-id" content="20261217222302">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
 <!-- 📱 iOS & Android Progressive Web App (PWA) Capabilities -->
 <meta name="mobile-web-app-capable" content="yes">
@@ -13,6 +13,10 @@
 <meta name="theme-color" content="#1e3a8a">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%231e3a8a'/%3E%3Ctext x='50' y='65' font-size='50' text-anchor='middle' fill='%23ffffff'%3E🏫%3C/text%3E%3C/svg%3E">
 <title>Portfolio Assessment Pro</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
 <style>
   :root {
@@ -3041,6 +3045,7 @@
               <button class="action-btn active" id="btnPart1" style="background:#0284c7; padding:5px 12px; font-size:12px;" onclick="switchFlnSheetPart(1)">📌 भाग 1 (तारीख 1 से 7)</button>
               <button class="action-btn" id="btnPart2" style="background:#64748b; padding:5px 12px; font-size:12px;" onclick="switchFlnSheetPart(2)">📌 भाग 2 (तारीख 8 से 14)</button>
               <button class="action-btn" id="btnPart3" style="background:#64748b; padding:5px 12px; font-size:12px;" onclick="switchFlnSheetPart(3)">📌 भाग 3 (तारीख 15 से 20)</button>
+              <button class="action-btn" id="btnPartAll" style="background:#0f766e; padding:5px 12px; font-size:12px;" onclick="switchFlnSheetPart(0)" title="सभी 20 तिथियाँ एक साथ भरें">📋 सभी 20 तारीख (एक साथ)</button>
             </div>
             <button class="action-btn" style="background:#16a34a; padding:5px 12px; font-size:12px;" onclick="syncFlnSheetWithF1()" title="F1 के रिकॉर्ड से डेटा ऑटो-सिंक करें">
               ⚡ F1 से ऑटो-सिंक करें
@@ -3055,7 +3060,7 @@
               📥 Excel डाउनलोड
             </button>
 
-            <button class="action-btn btn-print" style="padding:5px 14px; font-size:12px;" onclick="window.print()" title="2 A4 Landscape पेजों में सटीक प्रिंट करें">
+            <button class="action-btn btn-print" style="padding:5px 14px; font-size:12px;" onclick="if(typeof currentFlnPart!=='undefined'&&currentFlnPart===0){if(typeof showToast==='function')showToast('🖨️ साफ A4 प्रिंट के लिए भाग 1, 2 या 3 चुनकर प्रिंट करें (सभी 20 तारीख एक पेज पर कट सकती हैं)।','warning');} window.print();" title="2 A4 Landscape पेजों में सटीक प्रिंट करें">
               🖨️ A4 लैंडस्केप प्रिंट करें
             </button>
           </div>
@@ -3631,7 +3636,7 @@
         <div class="plan-vault-subpane" id="subpane_exam_papers" style="display:none;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px; background:#f0f9ff; border:1px solid #bae6fd; border-radius:6px; padding:10px 14px;">
             <div style="font-size:13px; color:#0369a1; line-height:1.4;">
-              📄 <strong>मुख्य परीक्षा प्रश्न-पत्र वॉल्ट (Question Papers PDF Repository):</strong> यहाँ से आप सभी 5 विषयों के <strong>PT-1, PT-2, Mid-Term, PT-3 व Final Exam</strong> के प्रश्न-पत्र PDF सुरक्षित रख सकते हैं।
+              📄 <strong>मुख्य परीक्षा प्रश्न-पत्र वॉल्ट (Question Papers PDF Repository):</strong> यहाँ से आप सभी 5 विषयों के <strong>PT-1, PT-2, Mid-Term, PT-3, PT-4 व Final Exam</strong> के प्रश्न-पत्र PDF सुरक्षित रख सकते हैं।
             </div>
             <div style="display:flex; gap:6px;">
               <button class="action-btn" style="background:#0284c7; padding:4px 10px; font-size:11.5px;" onclick="promptAddNewPeriodicSubjectCard()">
@@ -4282,12 +4287,13 @@
           
           <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
             
-            <!-- Exam Selector Switch: PT-1 -> PT-2 -> Mid-Term -> PT-3 -> Final -> Consolidated -->
+            <!-- Exam Selector Switch: PT-1 -> PT-2 -> Mid-Term -> PT-3 -> PT-4 -> Final -> Consolidated -->
             <div class="btn-group" style="display:flex; gap:3px; background:#f1f5f9; padding:3px; border-radius:6px; flex-wrap:wrap;">
               <button class="action-btn active" id="btnExam_pt1" style="background:#0284c7; padding:4px 9px; font-size:11.5px; font-weight:800;" onclick="switchResultExam('pt1')">🎯 PT-1</button>
               <button class="action-btn" id="btnExam_pt2" style="background:#64748b; padding:4px 9px; font-size:11.5px; font-weight:800;" onclick="switchResultExam('pt2')">🎯 PT-2</button>
               <button class="action-btn" id="btnExam_mid" style="background:#64748b; padding:4px 9px; font-size:11.5px; font-weight:800;" onclick="switchResultExam('mid')">📖 Mid-Term (अर्धवार्षिक)</button>
               <button class="action-btn" id="btnExam_pt3" style="background:#64748b; padding:4px 9px; font-size:11.5px; font-weight:800;" onclick="switchResultExam('pt3')">🎯 PT-3</button>
+              <button class="action-btn" id="btnExam_pt4" style="background:#64748b; padding:4px 9px; font-size:11.5px; font-weight:800;" onclick="switchResultExam('pt4')">🎯 PT-4</button>
               <button class="action-btn" id="btnExam_final" style="background:#64748b; padding:4px 9px; font-size:11.5px; font-weight:800;" onclick="switchResultExam('final')">🏆 Final Exam (वार्षिक)</button>
               <button class="action-btn" id="btnExam_consolidated" style="background:#475569; padding:4px 9px; font-size:11.5px; font-weight:800;" onclick="switchResultExam('consolidated')">📊 वार्षिक संचयी</button>
             </div>
@@ -5184,7 +5190,7 @@
           <div style="background:#ffffff; border:1.5px solid #cbd5e1; border-radius:8px; padding:10px 12px; display:flex; justify-content:space-between; align-items:center; box-shadow:0 1px 3px rgba(0,0,0,0.04);">
             <div>
               <div style="font-weight:800; font-size:13px; color:#d97706;">🏆 3. परीक्षा एवं परिणाम (Exam Result)</div>
-              <div style="font-size:11px; color:#64748b;">PA-1, Mid-Term, PA-2, Annual विषयवार प्राप्तांक व ग्रेड</div>
+              <div style="font-size:11px; color:#64748b;">PT-1, PT-2, Mid-Term, PT-3, PT-4, Annual विषयवार प्राप्तांक व ग्रेड</div>
             </div>
             <div style="display:flex; gap:4px;">
               <button class="action-btn" onclick="shareDocAction('result_sheet', 'excel')" style="background:#059669; padding:4px 7px; font-size:11px; font-weight:800;" title="Excel (.csv) में डाउनलोड करें">📊 Excel</button>
@@ -5404,7 +5410,7 @@ const DEFAULT_WORKSHEETS = [
   { id: 'ws_ma_3', subject: 'ws_maths', title: 'गणित - गुणा, भाग व दैनिक गणितीय संक्रिया वर्कशीट', isCustom: false, fileName: '', fileSize: '', uploadDate: '', pdfData: '' }
 ];
 
-/* 📋 12. PERIODIC ASSESSMENTS (PT-1, PT-2, PT-3, HALF-YEARLY, ANNUAL) */
+/* 📋 12. PERIODIC ASSESSMENTS (PT-1, PT-2, MID-TERM, PT-3, PT-4, ANNUAL) */
 const DEFAULT_PERIODIC_SUBJECTS = [
   { id: 'pt_hindi', title: '1. हिंदी आवधिक परीक्षा (Hindi Periodic Assessments)', icon: '🇮🇳', color: '#b45309', headerBg: '#fef3c7', isCustom: false },
   { id: 'pt_english', title: '2. अंग्रेजी आवधिक परीक्षा (English Periodic Assessments)', icon: '🔤', color: '#15803d', headerBg: '#dcfce7', isCustom: false },
@@ -5419,6 +5425,7 @@ const DEFAULT_PERIODIC_TESTS = [
   { id: 'pt_hi_2', subject: 'pt_hindi', title: 'हिंदी - आवधिक परीक्षा 2 (Periodic Assessment PT-2)', isCustom: false, fileName: '', fileSize: '', uploadDate: '', pdfData: '' },
   { id: 'pt_hi_3', subject: 'pt_hindi', title: 'हिंदी - अर्धवार्षिक परीक्षा प्रश्न-पत्र (Mid-Term Exam)', isCustom: false, fileName: '', fileSize: '', uploadDate: '', pdfData: '' },
   { id: 'pt_hi_4', subject: 'pt_hindi', title: 'हिंदी - आवधिक परीक्षा 3 (Periodic Assessment PT-3)', isCustom: false, fileName: '', fileSize: '', uploadDate: '', pdfData: '' },
+  { id: 'pt_hi_6', subject: 'pt_hindi', title: 'हिंदी - आवधिक परीक्षा 4 (Periodic Assessment PT-4)', isCustom: false, fileName: '', fileSize: '', uploadDate: '', pdfData: '' },
   { id: 'pt_hi_5', subject: 'pt_hindi', title: 'हिंदी - वार्षिक परीक्षा प्रश्न-पत्र (Annual / Final Exam)', isCustom: false, fileName: '', fileSize: '', uploadDate: '', pdfData: '' },
 
   // English
@@ -5426,6 +5433,7 @@ const DEFAULT_PERIODIC_TESTS = [
   { id: 'pt_en_2', subject: 'pt_english', title: 'English - Periodic Assessment Test 2 (PT-2)', isCustom: false, fileName: '', fileSize: '', uploadDate: '', pdfData: '' },
   { id: 'pt_en_3', subject: 'pt_english', title: 'English - Mid-Term / Half-Yearly Examination Paper', isCustom: false, fileName: '', fileSize: '', uploadDate: '', pdfData: '' },
   { id: 'pt_en_4', subject: 'pt_english', title: 'English - Periodic Assessment Test 3 (PT-3)', isCustom: false, fileName: '', fileSize: '', uploadDate: '', pdfData: '' },
+  { id: 'pt_en_6', subject: 'pt_english', title: 'English - Periodic Assessment Test 4 (PT-4)', isCustom: false, fileName: '', fileSize: '', uploadDate: '', pdfData: '' },
   { id: 'pt_en_5', subject: 'pt_english', title: 'English - Annual / Final Examination Paper', isCustom: false, fileName: '', fileSize: '', uploadDate: '', pdfData: '' },
 
   // Maths
@@ -5433,6 +5441,7 @@ const DEFAULT_PERIODIC_TESTS = [
   { id: 'pt_ma_2', subject: 'pt_maths', title: 'गणित - आवधिक परीक्षा 2 (Periodic Assessment PT-2)', isCustom: false, fileName: '', fileSize: '', uploadDate: '', pdfData: '' },
   { id: 'pt_ma_3', subject: 'pt_maths', title: 'गणित - अर्धवार्षिक परीक्षा प्रश्न-पत्र (Mid-Term Exam)', isCustom: false, fileName: '', fileSize: '', uploadDate: '', pdfData: '' },
   { id: 'pt_ma_4', subject: 'pt_maths', title: 'गणित - आवधिक परीक्षा 3 (Periodic Assessment PT-3)', isCustom: false, fileName: '', fileSize: '', uploadDate: '', pdfData: '' },
+  { id: 'pt_ma_6', subject: 'pt_maths', title: 'गणित - आवधिक परीक्षा 4 (Periodic Assessment PT-4)', isCustom: false, fileName: '', fileSize: '', uploadDate: '', pdfData: '' },
   { id: 'pt_ma_5', subject: 'pt_maths', title: 'गणित - वार्षिक परीक्षा प्रश्न-पत्र (Annual / Final Exam)', isCustom: false, fileName: '', fileSize: '', uploadDate: '', pdfData: '' },
 
   // EVS
@@ -5440,13 +5449,15 @@ const DEFAULT_PERIODIC_TESTS = [
   { id: 'pt_evs_2', subject: 'pt_evs', title: 'EVS - आवधिक परीक्षा 2 (Periodic Assessment PT-2)', isCustom: false, fileName: '', fileSize: '', uploadDate: '', pdfData: '' },
   { id: 'pt_evs_3', subject: 'pt_evs', title: 'EVS - अर्धवार्षिक परीक्षा प्रश्न-पत्र (Mid-Term Exam)', isCustom: false, fileName: '', fileSize: '', uploadDate: '', pdfData: '' },
   { id: 'pt_evs_4', subject: 'pt_evs', title: 'EVS - आवधिक परीक्षा 3 (Periodic Assessment PT-3)', isCustom: false, fileName: '', fileSize: '', uploadDate: '', pdfData: '' },
+  { id: 'pt_evs_6', subject: 'pt_evs', title: 'EVS - आवधिक परीक्षा 4 (Periodic Assessment PT-4)', isCustom: false, fileName: '', fileSize: '', uploadDate: '', pdfData: '' },
   { id: 'pt_evs_5', subject: 'pt_evs', title: 'EVS - वार्षिक परीक्षा प्रश्न-पत्र (Annual / Final Exam)', isCustom: false, fileName: '', fileSize: '', uploadDate: '', pdfData: '' },
 
-  // Drawing & Co-Curricular (Exact 5 Exams)
+  // Drawing & Co-Curricular (Exact 6 Exams)
   { id: 'pt_dr_1', subject: 'pt_drawing', title: 'Drawing / कला - आवधिक परीक्षा 1 (Periodic Assessment PT-1)', isCustom: false, fileName: '', fileSize: '', uploadDate: '', pdfData: '' },
   { id: 'pt_dr_2', subject: 'pt_drawing', title: 'Drawing / कला - आवधिक परीक्षा 2 (Periodic Assessment PT-2)', isCustom: false, fileName: '', fileSize: '', uploadDate: '', pdfData: '' },
   { id: 'pt_dr_3', subject: 'pt_drawing', title: 'Drawing / कला - अर्धवार्षिक परीक्षा प्रश्न-पत्र (Mid-Term Exam)', isCustom: false, fileName: '', fileSize: '', uploadDate: '', pdfData: '' },
   { id: 'pt_dr_4', subject: 'pt_drawing', title: 'Drawing / कला - आवधिक परीक्षा 3 (Periodic Assessment PT-3)', isCustom: false, fileName: '', fileSize: '', uploadDate: '', pdfData: '' },
+  { id: 'pt_dr_6', subject: 'pt_drawing', title: 'Drawing / कला - आवधिक परीक्षा 4 (Periodic Assessment PT-4)', isCustom: false, fileName: '', fileSize: '', uploadDate: '', pdfData: '' },
   { id: 'pt_dr_5', subject: 'pt_drawing', title: 'Drawing / कला - वार्षिक परीक्षा प्रश्न-पत्र (Annual / Final Exam)', isCustom: false, fileName: '', fileSize: '', uploadDate: '', pdfData: '' }
 ];
 
@@ -5949,7 +5960,7 @@ var DB = window.DB = {
 
 let historyStack = [];
 let redoStack = [];
-const MAX_HISTORY = 20;
+const MAX_HISTORY = 8;
 
 function pushHistory() {
   historyStack.push(JSON.stringify(DB));
@@ -6006,7 +6017,7 @@ window.addEventListener('keydown', (e) => {
     e.preventDefault(); redo();
   } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
     e.preventDefault(); manualSaveNow();
-  } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f') {
+  } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
     e.preventDefault();
     const searchInput = document.getElementById('masterRosterSearch');
     if (searchInput) searchInput.focus();
@@ -8613,13 +8624,16 @@ function sortStudentsByRoll() {
 
 /* ================= 📋 SMART MULTI-CELL EXCEL PASTE & KEYBOARD ARROW NAVIGATION ================= */
 function handleGridKeyNavigation(e, gridName, row, col) {
-  const maxRows = 60;
+  const maxRows = Math.max(60, (typeof DB !== 'undefined' && DB.students) ? DB.students.length : 60);
   let maxCols = 5;
   if (gridName === 'master') maxCols = 5;
   else if (gridName === 'result') maxCols = 7;
-  else if (gridName === 'fln') {
+  else if (gridName === 'fln' || gridName === 'fln-p2') {
     let count = 7;
-    if (typeof currentFlnPart !== 'undefined' && currentFlnPart === 3) count = 6;
+    if (typeof currentFlnPart !== 'undefined') {
+      if (currentFlnPart === 0) count = 20;
+      else if (currentFlnPart === 3) count = 6;
+    }
     maxCols = 1 + count * 3;
   }
 
@@ -8670,17 +8684,16 @@ function handleGridKeyNavigation(e, gridName, row, col) {
   const selector = `input[data-grid="${gridName}"][data-row="${nextRow}"][data-col="${nextCol}"]`;
   const nextInput = document.querySelector(selector);
   if (nextInput) {
-    nextInput.focus();
-    if (nextInput.select) nextInput.select();
+    nextInput.focus({ preventScroll: false });
+    try {
+      const len = (nextInput.value || '').length;
+      if (nextInput.setSelectionRange) nextInput.setSelectionRange(len, len);
+    } catch(_e) {}
     if (nextInput.scrollIntoViewIfNeeded) {
       nextInput.scrollIntoViewIfNeeded(false);
     } else if (nextInput.scrollIntoView) {
-      nextInput.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+      nextInput.scrollIntoView({ behavior: 'auto', block: 'nearest', inline: 'nearest' });
     }
-  }
-  if (nextInput) {
-    nextInput.focus();
-    if (nextInput.select) nextInput.select();
   }
 }
 
@@ -8782,7 +8795,10 @@ function handleFlnGridPaste(e, startRow, startCol) {
 
   let startIndex = 0;
   let count = 7;
-  if (currentFlnPart === 2) {
+  if (currentFlnPart === 0) {
+    startIndex = 0;
+    count = 20;
+  } else if (currentFlnPart === 2) {
     startIndex = 7;
     count = 7;
   } else if (currentFlnPart === 3) {
@@ -8792,7 +8808,7 @@ function handleFlnGridPaste(e, startRow, startCol) {
 
   lines.forEach((line, rOffset) => {
     const targetRow = startRow + rOffset;
-    if (targetRow >= 60) return;
+    if (targetRow >= 200) return;
 
     while (DB.students.length <= targetRow) {
       DB.students.push(createNewStudent(DB.students.length + 1));
@@ -8878,7 +8894,7 @@ function handleResultGridPaste(e, startRow, startCol) {
       if (targetCol >= 2 && targetCol <= 6) {
         const subKey = colKeys[targetCol - 2];
         const scoreKey = `res_${currentResultExam}_s_${targetRow}_${subKey}`;
-        const currentMax = parseFloat(DB.classSettings && DB.classSettings.resultMaxMarks && DB.classSettings.resultMaxMarks[currentResultExam]) || (['pt1','pt2','pt3'].includes(currentResultExam) ? 20 : 60);
+        const currentMax = getResultExamMaxMarks(currentResultExam);
         let numVal = parseFloat(val);
         if (!isNaN(numVal)) {
           numVal = Math.min(currentMax, Math.max(0, numVal));
@@ -8926,7 +8942,7 @@ function handleMasterStudentPhotoSelected(e) {
       canvas.width = w;
       canvas.height = h;
       canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-      const dataUrl = canvas.toDataURL('image/jpeg', 0.9);
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.75);
 
       if (!st.cover) st.cover = {};
       if (!st.f1) st.f1 = {};
@@ -9132,7 +9148,7 @@ function renderMasterRosterTable(query) {
         <!-- Col 7: Mother Name -->
         <td><input type="text" value="${mName}" data-grid="master" data-row="${r}" data-col="7" ${roAttr} onkeydown="handleGridKeyNavigation(event, 'master', ${r}, 7)" onpaste="handleMasterGridPaste(event, ${r}, 7)" oninput="handleMasterFieldInput(${r}, 'motherName', this.value)" placeholder="" style="width:160px; font-weight:600; font-size:12px; border:1px solid #cbd5e1; border-radius:3px; padding:2px 6px; ${lockStyle}"></td>
         <!-- Col 8: Bank Acc -->
-        <td><input type="text" value="${bAcc}" data-grid="master" data-row="${r}" data-col="8" ${roAttr} onkeydown="handleGridKeyNavigation(event, 'master', ${r}, 8)" onpaste="handleMasterGridPaste(event, ${r}, 8)" oninput="handleMasterFieldInput(${r}, 'bankAcc', this.value)" placeholder="" style="width:140px; font-size:11.5px; border:1px solid #cbd5e1; border-radius:3px; padding:2px 4px; ${lockStyle}"></td>
+        <td><input type="text" value="${bAcc}" data-grid="master" data-row="${r}" data-col="8" ${roAttr} onkeydown="handleGridKeyNavigation(event, 'master', ${r}, 8)" onpaste="handleMasterGridPaste(event, ${r}, 8)" oninput="handleMasterFieldInput(${r}, 'bankAcc', this.value, this)" placeholder="" title="${(typeof isScientificNotationVal==='function'&&isScientificNotationVal(bAcc))?'⚠️ Excel का E+ फॉर्मेट मिला — कृपया केवल इस सेल में सही खाता संख्या भरें':''}" style="width:140px; font-size:11.5px; border:${(typeof isScientificNotationVal==='function'&&isScientificNotationVal(bAcc))?'2px solid #dc2626; background:#fee2e2; color:#991b1b; font-weight:800':'1px solid #cbd5e1'}; border-radius:3px; padding:2px 4px; ${lockStyle}"></td>
         <!-- Col 9: Bank Name -->
         <td><input type="text" value="${bName}" data-grid="master" data-row="${r}" data-col="9" ${roAttr} onkeydown="handleGridKeyNavigation(event, 'master', ${r}, 9)" onpaste="handleMasterGridPaste(event, ${r}, 9)" oninput="handleMasterFieldInput(${r}, 'bankName', this.value)" placeholder="" style="width:155px; font-size:10.5px; border:1px solid #cbd5e1; border-radius:3px; padding:2px 4px; ${lockStyle}"></td>
         <!-- Col 10: IFSC -->
@@ -9140,7 +9156,7 @@ function renderMasterRosterTable(query) {
         <!-- Col 11: MICR -->
         <td><input type="text" value="${micr}" data-grid="master" data-row="${r}" data-col="11" ${roAttr} onkeydown="handleGridKeyNavigation(event, 'master', ${r}, 11)" onpaste="handleMasterGridPaste(event, ${r}, 11)" oninput="handleMasterFieldInput(${r}, 'micr', this.value)" placeholder="" style="width:80px; font-size:11px; border:1px solid #cbd5e1; border-radius:3px; padding:2px; ${lockStyle}"></td>
         <!-- Col 12: Aadhar -->
-        <td><input type="text" value="${aadhar}" data-grid="master" data-row="${r}" data-col="12" ${roAttr} onkeydown="handleGridKeyNavigation(event, 'master', ${r}, 12)" onpaste="handleMasterGridPaste(event, ${r}, 12)" oninput="handleMasterFieldInput(${r}, 'aadhar', this.value)" placeholder="" style="width:120px; font-size:11.5px; text-align:center; border:1px solid #cbd5e1; border-radius:3px; padding:2px; ${lockStyle}"></td>
+        <td><input type="text" value="${aadhar}" data-grid="master" data-row="${r}" data-col="12" ${roAttr} onkeydown="handleGridKeyNavigation(event, 'master', ${r}, 12)" onpaste="handleMasterGridPaste(event, ${r}, 12)" oninput="handleMasterFieldInput(${r}, 'aadhar', this.value, this)" placeholder="" title="${(typeof isScientificNotationVal==='function'&&isScientificNotationVal(aadhar))?'⚠️ Excel का E+ फॉर्मेट मिला — कृपया केवल इस सेल में सही आधार या अंतिम 4 अंक भरें':''}" style="width:120px; font-size:11.5px; text-align:center; border:${(typeof isScientificNotationVal==='function'&&isScientificNotationVal(aadhar))?'2px solid #dc2626; background:#fee2e2; color:#991b1b; font-weight:800':'1px solid #cbd5e1'}; border-radius:3px; padding:2px; ${lockStyle}"></td>
         <!-- Col 13: Category -->
         <td>
           <select data-grid="master" data-row="${r}" data-col="13" ${disAttr} onchange="handleMasterFieldInput(${r}, 'category', this.value)" style="width:90px; font-size:11.5px; font-weight:700; border:1px solid #cbd5e1; border-radius:3px; padding:2px; ${lockStyle}">
@@ -9242,7 +9258,18 @@ function isDeviceAuthorized() {
 }
 window.isDeviceAuthorized = isDeviceAuthorized;
 
-function handleMasterFieldInput(studentIdx, fieldKey, rawVal) {
+function handleMasterFieldInput(studentIdx, fieldKey, rawVal, inputEl) {
+  if ((fieldKey === 'aadhar' || fieldKey === 'bankAcc') && inputEl && typeof isScientificNotationVal === 'function') {
+    const isBad = isScientificNotationVal(rawVal);
+    inputEl.style.border = isBad ? '2px solid #dc2626' : '1px solid #cbd5e1';
+    inputEl.style.background = isBad ? '#fee2e2' : '';
+    inputEl.style.color = isBad ? '#991b1b' : '';
+    inputEl.style.fontWeight = isBad ? '800' : '';
+    inputEl.title = isBad ? '⚠️ Excel का E+ फॉर्मेट मिला — कृपया केवल इस सेल में सही नंबर या अंतिम 4 अंक भरें' : '';
+    if (isBad && typeof showToast === 'function') {
+      showToast('⚠️ इस सेल में Excel का E+ फॉर्मेट है (लाल रंग में चिह्नित) — केवल इसी सेल को ठीक करें।', 'warning');
+    }
+  }
   if (typeof isClassAccessBlocked === 'function' && isClassAccessBlocked(typeof getActiveClassId === 'function' ? getActiveClassId() : 'cls_default')) {
     if (typeof enforceActiveClassLockState === 'function') enforceActiveClassLockState();
     renderMasterRosterTable();
@@ -9284,9 +9311,10 @@ function handleMasterFieldInput(studentIdx, fieldKey, rawVal) {
         inpEl.title = '';
       }
     }
-    // Update name in FLN sheet input
-    const flnNameInp = document.querySelector(`input[data-grid="fln"][data-row="${studentIdx}"][data-col="0"]`);
-    if (flnNameInp && flnNameInp.value !== val) flnNameInp.value = val;
+    // Update name in FLN sheet inputs (both Page 1 & Page 2)
+    document.querySelectorAll(`input[data-grid="fln"][data-row="${studentIdx}"][data-col="0"], input[data-grid="fln-p2"][data-row="${studentIdx}"][data-col="0"]`).forEach(flnNameInp => {
+      if (flnNameInp.value !== val) flnNameInp.value = val;
+    });
     // Update name in Attendance table row if present
     const attNameEl = document.querySelector(`#att_name_${studentIdx}`);
     if (attNameEl) attNameEl.textContent = val;
@@ -10272,6 +10300,12 @@ function handleStudentCsvSelected(e) {
   const file = e.target.files[0];
   if (!file) return;
 
+  const lowerName = (file.name || '').toLowerCase();
+  if (lowerName.endsWith('.xlsx') || lowerName.endsWith('.xls')) {
+    showAlert('⚠️ यह .xlsx/.xls फाइल है। कृपया Excel में File → Save As → "CSV UTF-8 (.csv)" चुनकर सेव करें और फिर .csv फाइल अपलोड करें।', 'warning');
+    return;
+  }
+
   const reader = new FileReader();
   reader.onload = function(ev) {
     try {
@@ -10307,7 +10341,12 @@ function parseAndLoadStudentCsv(csvText) {
     for (let i = 0; i < line.length; i++) {
       const c = line[i];
       if (c === '"') {
-        inQuotes = !inQuotes;
+        if (inQuotes && line[i + 1] === '"') {
+          cur += '"';
+          i++;
+        } else {
+          inQuotes = !inQuotes;
+        }
       } else if (c === ',' && !inQuotes) {
         res.push(cur.trim());
         cur = '';
@@ -10545,7 +10584,7 @@ function copyAttendanceForExcel() {
 }
 
 function copyResultForExcel() {
-  const currentMax = parseFloat(DB.classSettings.resultMaxMarks[currentResultExam]) || (['pt1','pt2','pt3'].includes(currentResultExam) ? 20 : 60);
+  const currentMax = getResultExamMaxMarks(currentResultExam);
   const examName = EXAM_LABELS[currentResultExam] || currentResultExam.toUpperCase();
   
   const headers = [
@@ -10645,7 +10684,7 @@ function exportStudentsRosterExcel() {
     'Mobile No', 'Alt Mobile No', 'Address', 'PIN Code', 'Class & Section', 'School Name', 'Status'
   ];
 
-  let csv = '\ufeff' + headers.map(h => `"${h}"`).join(',') + '\n\n';
+  let csv = '\ufeff' + headers.map(h => `"${h}"`).join(',') + '\n';
   const cls = (DB.classSettings && DB.classSettings.classSec) || '';
   const sch = (DB.classSettings && DB.classSettings.schoolName) || '';
 
@@ -10663,11 +10702,11 @@ function exportStudentsRosterExcel() {
       s.dob || '',
       s.fatherName || '',
       s.motherName || '',
-      s.bankAcc || '',
+      (s.bankAcc ? '\t' + s.bankAcc : ''),
       s.bankName || '',
       s.ifsc || '',
       s.micr || '',
-      s.aadhar || '',
+      (s.aadhar ? '\t' + s.aadhar : ''),
       s.category || '',
       s.gender || '',
       s.religion || '',
@@ -10853,34 +10892,154 @@ function triggerUploadPlannerPdf(plannerId) {
   inp.click();
 }
 
-function handlePlannerPdfSelected(e) {
-  const file = e.target.files[0];
-  if (!file || !activePlannerTargetId) return;
+function _loadExternalScriptOnce(url) {
+  return new Promise((resolve, reject) => {
+    if (document.querySelector(`script[src="${url}"]`)) { resolve(true); return; }
+    const sc = document.createElement('script');
+    sc.src = url;
+    sc.async = true;
+    sc.onload = () => resolve(true);
+    sc.onerror = () => reject(new Error('Script load failed: ' + url));
+    document.head.appendChild(sc);
+  });
+}
 
+function _formatBytesShort(bytes) {
+  if (bytes >= 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+  return (bytes / 1024).toFixed(1) + ' KB';
+}
+
+function _readFileAsDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = (ev) => resolve(ev.target.result);
+    reader.onerror = () => reject(new Error('File read failed'));
+    reader.readAsDataURL(file);
+  });
+}
+
+async function _compressPdfFileSmart(file) {
+  const origBytes = file.size || 0;
+  if (origBytes <= 1.5 * 1024 * 1024) {
+    const dataUrl = await _readFileAsDataUrl(file);
+    return { ok: true, dataUrl, sizeBytes: origBytes, sizeFormatted: _formatBytesShort(origBytes), compressed: false };
+  }
+  try {
+    if (typeof showToast === 'function') {
+      showToast('🗜️ PDF (' + _formatBytesShort(origBytes) + ') को ऑटो-कंप्रेस किया जा रहा है...', 'info');
+    }
+    const PDFJS_URL = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+    const PDFJS_WORKER = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    const JSPDF_URL = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+    await _loadExternalScriptOnce(PDFJS_URL);
+    await _loadExternalScriptOnce(JSPDF_URL);
+    const pdfjsLib = window.pdfjsLib;
+    const jsPDFCtor = window.jspdf && window.jspdf.jsPDF;
+    if (!pdfjsLib || !jsPDFCtor) throw new Error('PDF libraries unavailable');
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER;
+    const arrayBuf = await file.arrayBuffer();
+    const pdfDoc = await pdfjsLib.getDocument({ data: arrayBuf }).promise;
+    const pageCount = pdfDoc.numPages;
+    let outPdf = null;
+    for (let p = 1; p <= pageCount; p++) {
+      const page = await pdfDoc.getPage(p);
+      const viewport = page.getViewport({ scale: 1.35 });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const imgData = canvas.toDataURL('image/jpeg', 0.62);
+      const ptW = viewport.width * 0.75;
+      const ptH = viewport.height * 0.75;
+      const orient = ptW > ptH ? 'landscape' : 'portrait';
+      if (!outPdf) {
+        outPdf = new jsPDFCtor({ orientation: orient, unit: 'pt', format: [ptW, ptH], compress: true });
+      } else {
+        outPdf.addPage([ptW, ptH], orient);
+      }
+      outPdf.addImage(imgData, 'JPEG', 0, 0, ptW, ptH, undefined, 'FAST');
+      canvas.width = 0; canvas.height = 0;
+    }
+    const blob = outPdf.output('blob');
+    const newBytes = blob.size || 0;
+    if (newBytes > 0 && newBytes < origBytes) {
+      const compressedDataUrl = await _readFileAsDataUrl(blob);
+      if (newBytes > 4 * 1024 * 1024) {
+        if (typeof showAlert === 'function') {
+          showAlert('⚠️ ऑटो-कंप्रेस के बाद भी PDF 4 MB से बड़ी है (' + _formatBytesShort(origBytes) + ' → ' + _formatBytesShort(newBytes) + ')। कृपया कम पेज या और छोटी PDF चुनें।', 'warning');
+        }
+        return { ok: false };
+      }
+      if (typeof showToast === 'function') {
+        showToast('✅ PDF कंप्रेस हो गई: ' + _formatBytesShort(origBytes) + ' → ' + _formatBytesShort(newBytes), 'success');
+      }
+      return { ok: true, dataUrl: compressedDataUrl, sizeBytes: newBytes, sizeFormatted: _formatBytesShort(newBytes), compressed: true };
+    }
+  } catch (compErr) {
+    console.warn('Auto PDF compression fallback to original:', compErr);
+  }
+  if (origBytes > 4 * 1024 * 1024) {
+    if (typeof showAlert === 'function') {
+      showAlert('⚠️ PDF फाइल 4 MB से बड़ी है (' + _formatBytesShort(origBytes) + ') और अभी कंप्रेस नहीं हो सकी (इंटरनेट जांचें या पहले छोटी PDF बनाएं)।', 'warning');
+    }
+    return { ok: false };
+  }
+  const origUrl = await _readFileAsDataUrl(file);
+  return { ok: true, dataUrl: origUrl, sizeBytes: origBytes, sizeFormatted: _formatBytesShort(origBytes), compressed: false };
+}
+
+function _openPdfDataInFrame(frame, pdfData) {
+  if (!frame || !pdfData) return;
+  try {
+    if (window._activePdfBlobUrl) {
+      URL.revokeObjectURL(window._activePdfBlobUrl);
+      window._activePdfBlobUrl = null;
+    }
+    if (typeof pdfData === 'string' && pdfData.startsWith('data:application/pdf')) {
+      const b64 = pdfData.split(',')[1] || '';
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const blob = new Blob([bytes], { type: 'application/pdf' });
+      const blobUrl = URL.createObjectURL(blob);
+      window._activePdfBlobUrl = blobUrl;
+      frame.src = blobUrl;
+      return;
+    }
+  } catch(_e) {}
+  frame.src = pdfData;
+}
+
+async function _processPdfUploadTarget(e, item, renderFn, successLabel) {
+  const file = e && e.target && e.target.files ? e.target.files[0] : null;
+  if (!file || !item) return;
   if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
     showAlert('कृपया केवल वैध PDF फाइल चुनें!', 'warning');
     return;
   }
+  if (file.size > 15 * 1024 * 1024) {
+    showAlert('⚠️ यह PDF बहुत बड़ी है (15 MB से ज्यादा)। कृपया छोटी PDF चुनें।', 'warning');
+    return;
+  }
+  const pdfRes = await _compressPdfFileSmart(file);
+  if (!pdfRes || !pdfRes.ok) return;
+  pushHistory();
+  item.pdfData = pdfRes.dataUrl;
+  item.fileName = file.name;
+  item.fileSize = pdfRes.sizeFormatted;
+  item.uploadDate = new Date().toLocaleDateString('hi-IN', { day:'2-digit', month:'short', year:'numeric' });
+  if (typeof renderFn === 'function') renderFn();
+  saveDBDirect();
+  showAlert('✓ सफलता! ' + successLabel + ' (' + pdfRes.sizeFormatted + ') सफलतापूर्वक सेव हो गया है!', 'success');
+}
 
+function handlePlannerPdfSelected(e) {
+  if (!activePlannerTargetId) return;
   const planner = DB.planners.find(p => p.id === activePlannerTargetId);
-  if (!planner) return;
-
-  const sizeKb = (file.size / 1024).toFixed(1);
-  const sizeFormatted = file.size > 1024 * 1024 ? (file.size / (1024 * 1024)).toFixed(2) + ' MB' : sizeKb + ' KB';
-
-  const reader = new FileReader();
-  reader.onload = function(ev) {
-    pushHistory();
-    planner.pdfData = ev.target.result;
-    planner.fileName = file.name;
-    planner.fileSize = sizeFormatted;
-    planner.uploadDate = new Date().toLocaleDateString('hi-IN', { day:'2-digit', month:'short', year:'numeric' });
-
-    renderPlannerGrid();
-    saveDBDirect();
-    showAlert('✓ सफलता! "' + planner.month + '" का प्लानर PDF (' + sizeFormatted + ') सफलतापूर्वक सेव हो गया है!', 'success');
-  };
-  reader.readAsDataURL(file);
+  if (planner) _processPdfUploadTarget(e, planner, renderPlannerGrid, '"' + planner.month + '" का प्लानर PDF');
 }
 
 function viewPlannerPdf(plannerId) {
@@ -10892,7 +11051,7 @@ function viewPlannerPdf(plannerId) {
   const btnDl = document.getElementById('btnDownloadFromViewer');
 
   if (title) title.textContent = '📄 ' + planner.month + ' - ' + planner.fileName;
-  if (frame) frame.src = planner.pdfData;
+  if (frame) _openPdfDataInFrame(frame, planner.pdfData);
   if (btnDl) {
     btnDl.onclick = () => downloadPlannerPdf(plannerId);
   }
@@ -10905,6 +11064,10 @@ function closePdfViewerModal() {
   const modal = document.getElementById('pdfViewerModal');
   const frame = document.getElementById('pdfViewerFrame');
   if (frame) frame.src = '';
+  if (window._activePdfBlobUrl) {
+    try { URL.revokeObjectURL(window._activePdfBlobUrl); } catch(_e) {}
+    window._activePdfBlobUrl = null;
+  }
   if (modal) modal.style.display = 'none';
 }
 
@@ -11074,33 +11237,9 @@ function triggerUploadDiaryPdf(diaryId) {
 }
 
 function handleDiaryPdfSelected(e) {
-  const file = e.target.files[0];
-  if (!file || !activeDiaryTargetId) return;
-
-  if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
-    showAlert('कृपया केवल वैध PDF फाइल चुनें!', 'warning');
-    return;
-  }
-
+  if (!activeDiaryTargetId) return;
   const diary = DB.diaries.find(d => d.id === activeDiaryTargetId);
-  if (!diary) return;
-
-  const sizeKb = (file.size / 1024).toFixed(1);
-  const sizeFormatted = file.size > 1024 * 1024 ? (file.size / (1024 * 1024)).toFixed(2) + ' MB' : sizeKb + ' KB';
-
-  const reader = new FileReader();
-  reader.onload = function(ev) {
-    pushHistory();
-    diary.pdfData = ev.target.result;
-    diary.fileName = file.name;
-    diary.fileSize = sizeFormatted;
-    diary.uploadDate = new Date().toLocaleDateString('hi-IN', { day:'2-digit', month:'short', year:'numeric' });
-
-    renderDiaryGrid();
-    saveDBDirect();
-    showAlert('✓ सफलता! "' + diary.month + '" की शिक्षक डायरी PDF (' + sizeFormatted + ') सफलतापूर्वक सेव हो गई है!', 'success');
-  };
-  reader.readAsDataURL(file);
+  if (diary) _processPdfUploadTarget(e, diary, renderDiaryGrid, '"' + diary.month + '" की शिक्षक डायरी PDF');
 }
 
 function viewDiaryPdf(diaryId) {
@@ -11112,7 +11251,7 @@ function viewDiaryPdf(diaryId) {
   const btnDl = document.getElementById('btnDownloadFromViewer');
 
   if (title) title.textContent = '📖 ' + diary.month + ' - ' + diary.fileName;
-  if (frame) frame.src = diary.pdfData;
+  if (frame) _openPdfDataInFrame(frame, diary.pdfData);
   if (btnDl) {
     btnDl.onclick = () => downloadDiaryPdf(diaryId);
   }
@@ -11381,33 +11520,9 @@ function triggerUploadFlnToolPdf(toolId) {
 }
 
 function handleFlnToolPdfSelected(e) {
-  const file = e.target.files[0];
-  if (!file || !activeFlnToolTargetId) return;
-
-  if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
-    showAlert('कृपया केवल वैध PDF फाइल चुनें!', 'warning');
-    return;
-  }
-
+  if (!activeFlnToolTargetId) return;
   const tool = DB.flnTools.find(t => t.id === activeFlnToolTargetId);
-  if (!tool) return;
-
-  const sizeKb = (file.size / 1024).toFixed(1);
-  const sizeFormatted = file.size > 1024 * 1024 ? (file.size / (1024 * 1024)).toFixed(2) + ' MB' : sizeKb + ' KB';
-
-  const reader = new FileReader();
-  reader.onload = function(ev) {
-    pushHistory();
-    tool.pdfData = ev.target.result;
-    tool.fileName = file.name;
-    tool.fileSize = sizeFormatted;
-    tool.uploadDate = new Date().toLocaleDateString('hi-IN', { day:'2-digit', month:'short', year:'numeric' });
-
-    renderFlnToolsGrid();
-    saveDBDirect();
-    showAlert('✓ सफलता! "' + tool.title + '" का PDF (' + sizeFormatted + ') सफलतापूर्वक सेव हो गया है!', 'success');
-  };
-  reader.readAsDataURL(file);
+  if (tool) _processPdfUploadTarget(e, tool, renderFlnToolsGrid, '"' + tool.title + '" का PDF');
 }
 
 function viewFlnToolPdf(toolId) {
@@ -11419,7 +11534,7 @@ function viewFlnToolPdf(toolId) {
   const btnDl = document.getElementById('btnDownloadFromViewer');
 
   if (title) title.textContent = '🎯 ' + tool.title + ' - ' + tool.fileName;
-  if (frame) frame.src = tool.pdfData;
+  if (frame) _openPdfDataInFrame(frame, tool.pdfData);
   if (btnDl) {
     btnDl.onclick = () => downloadFlnToolPdf(toolId);
   }
@@ -11688,33 +11803,9 @@ function triggerUploadModulePdf(moduleId) {
 }
 
 function handleModulePdfSelected(e) {
-  const file = e.target.files[0];
-  if (!file || !activeModuleTargetId) return;
-
-  if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
-    showAlert('कृपया केवल वैध PDF फाइल चुनें!', 'warning');
-    return;
-  }
-
+  if (!activeModuleTargetId) return;
   const mod = DB.modules.find(m => m.id === activeModuleTargetId);
-  if (!mod) return;
-
-  const sizeKb = (file.size / 1024).toFixed(1);
-  const sizeFormatted = file.size > 1024 * 1024 ? (file.size / (1024 * 1024)).toFixed(2) + ' MB' : sizeKb + ' KB';
-
-  const reader = new FileReader();
-  reader.onload = function(ev) {
-    pushHistory();
-    mod.pdfData = ev.target.result;
-    mod.fileName = file.name;
-    mod.fileSize = sizeFormatted;
-    mod.uploadDate = new Date().toLocaleDateString('hi-IN', { day:'2-digit', month:'short', year:'numeric' });
-
-    renderModulesGrid();
-    saveDBDirect();
-    showAlert('✓ सफलता! "' + mod.title + '" का PDF (' + sizeFormatted + ') सफलतापूर्वक सेव हो गया है!', 'success');
-  };
-  reader.readAsDataURL(file);
+  if (mod) _processPdfUploadTarget(e, mod, renderModulesGrid, '"' + mod.title + '" का PDF');
 }
 
 function viewModulePdf(moduleId) {
@@ -11726,7 +11817,7 @@ function viewModulePdf(moduleId) {
   const btnDl = document.getElementById('btnDownloadFromViewer');
 
   if (title) title.textContent = '📚 ' + mod.title + ' - ' + mod.fileName;
-  if (frame) frame.src = mod.pdfData;
+  if (frame) _openPdfDataInFrame(frame, mod.pdfData);
   if (btnDl) {
     btnDl.onclick = () => downloadModulePdf(moduleId);
   }
@@ -11995,33 +12086,9 @@ function triggerUploadWorksheetPdf(wsId) {
 }
 
 function handleWorksheetPdfSelected(e) {
-  const file = e.target.files[0];
-  if (!file || !activeWorksheetTargetId) return;
-
-  if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
-    showAlert('कृपया केवल वैध PDF फाइल चुनें!', 'warning');
-    return;
-  }
-
+  if (!activeWorksheetTargetId) return;
   const ws = DB.worksheets.find(w => w.id === activeWorksheetTargetId);
-  if (!ws) return;
-
-  const sizeKb = (file.size / 1024).toFixed(1);
-  const sizeFormatted = file.size > 1024 * 1024 ? (file.size / (1024 * 1024)).toFixed(2) + ' MB' : sizeKb + ' KB';
-
-  const reader = new FileReader();
-  reader.onload = function(ev) {
-    pushHistory();
-    ws.pdfData = ev.target.result;
-    ws.fileName = file.name;
-    ws.fileSize = sizeFormatted;
-    ws.uploadDate = new Date().toLocaleDateString('hi-IN', { day:'2-digit', month:'short', year:'numeric' });
-
-    renderWorksheetsGrid();
-    saveDBDirect();
-    showAlert('✓ सफलता! "' + ws.title + '" का PDF (' + sizeFormatted + ') सफलतापूर्वक सेव हो गया है!', 'success');
-  };
-  reader.readAsDataURL(file);
+  if (ws) _processPdfUploadTarget(e, ws, renderWorksheetsGrid, '"' + ws.title + '" का PDF');
 }
 
 function viewWorksheetPdf(wsId) {
@@ -12033,7 +12100,7 @@ function viewWorksheetPdf(wsId) {
   const btnDl = document.getElementById('btnDownloadFromViewer');
 
   if (title) title.textContent = '📝 ' + ws.title + ' - ' + ws.fileName;
-  if (frame) frame.src = ws.pdfData;
+  if (frame) _openPdfDataInFrame(frame, ws.pdfData);
   if (btnDl) {
     btnDl.onclick = () => downloadWorksheetPdf(wsId);
   }
@@ -12054,7 +12121,7 @@ function downloadWorksheetPdf(wsId) {
   link.remove();
 }
 
-/* ================= 📋 12. PERIODIC ASSESSMENTS (PT-1, PT-2, PT-3 & EXAMS) ================= */
+/* ================= 📋 12. PERIODIC ASSESSMENTS (PT-1, PT-2, PT-3, PT-4 & EXAMS) ================= */
 let activePeriodicTargetId = null;
 
 // renderPeriodicGrid merged into Accordion
@@ -12137,33 +12204,9 @@ function triggerUploadPeriodicPdf(testId) {
 }
 
 function handlePeriodicPdfSelected(e) {
-  const file = e.target.files[0];
-  if (!file || !activePeriodicTargetId) return;
-
-  if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
-    showAlert('कृपया केवल वैध PDF फाइल चुनें!', 'warning');
-    return;
-  }
-
+  if (!activePeriodicTargetId) return;
   const test = DB.periodicTests.find(t => t.id === activePeriodicTargetId);
-  if (!test) return;
-
-  const sizeKb = (file.size / 1024).toFixed(1);
-  const sizeFormatted = file.size > 1024 * 1024 ? (file.size / (1024 * 1024)).toFixed(2) + ' MB' : sizeKb + ' KB';
-
-  const reader = new FileReader();
-  reader.onload = function(ev) {
-    pushHistory();
-    test.pdfData = ev.target.result;
-    test.fileName = file.name;
-    test.fileSize = sizeFormatted;
-    test.uploadDate = new Date().toLocaleDateString('hi-IN', { day:'2-digit', month:'short', year:'numeric' });
-
-     renderExamPapersAccordion();
-    saveDBDirect();
-    showAlert('✓ सफलता! "' + test.title + '" का टेस्ट पेपर PDF (' + sizeFormatted + ') सफलतापूर्वक सेव हो गया है!', 'success');
-  };
-  reader.readAsDataURL(file);
+  if (test) _processPdfUploadTarget(e, test, renderExamPapersAccordion, '"' + test.title + '" का टेस्ट पेपर PDF');
 }
 
 function viewPeriodicPdf(testId) {
@@ -12175,7 +12218,7 @@ function viewPeriodicPdf(testId) {
   const btnDl = document.getElementById('btnDownloadFromViewer');
 
   if (title) title.textContent = '📋 ' + test.title + ' - ' + test.fileName;
-  if (frame) frame.src = test.pdfData;
+  if (frame) _openPdfDataInFrame(frame, test.pdfData);
   if (btnDl) btnDl.onclick = () => downloadPeriodicPdf(testId);
 
   const modal = document.getElementById('pdfViewerModal');
@@ -12435,33 +12478,9 @@ function triggerUploadUnitPdf(testId) {
 }
 
 function handleUnitPdfSelected(e) {
-  const file = e.target.files[0];
-  if (!file || !activeUnitTargetId) return;
-
-  if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
-    showAlert('कृपया केवल वैध PDF फाइल चुनें!', 'warning');
-    return;
-  }
-
+  if (!activeUnitTargetId) return;
   const test = DB.unitTests.find(t => t.id === activeUnitTargetId);
-  if (!test) return;
-
-  const sizeKb = (file.size / 1024).toFixed(1);
-  const sizeFormatted = file.size > 1024 * 1024 ? (file.size / (1024 * 1024)).toFixed(2) + ' MB' : sizeKb + ' KB';
-
-  const reader = new FileReader();
-  reader.onload = function(ev) {
-    pushHistory();
-    test.pdfData = ev.target.result;
-    test.fileName = file.name;
-    test.fileSize = sizeFormatted;
-    test.uploadDate = new Date().toLocaleDateString('hi-IN', { day:'2-digit', month:'short', year:'numeric' });
-
-    renderUnitGrid();
-    saveDBDirect();
-    showAlert('✓ सफलता! "' + test.title + '" का टेस्ट पेपर PDF (' + sizeFormatted + ') सफलतापूर्वक सेव हो गया है!', 'success');
-  };
-  reader.readAsDataURL(file);
+  if (test) _processPdfUploadTarget(e, test, renderUnitGrid, '"' + test.title + '" का टेस्ट पेपर PDF');
 }
 
 function viewUnitPdf(testId) {
@@ -12473,7 +12492,7 @@ function viewUnitPdf(testId) {
   const btnDl = document.getElementById('btnDownloadFromViewer');
 
   if (title) title.textContent = '📑 ' + test.title + ' - ' + test.fileName;
-  if (frame) frame.src = test.pdfData;
+  if (frame) _openPdfDataInFrame(frame, test.pdfData);
   if (btnDl) btnDl.onclick = () => downloadUnitPdf(testId);
 
   const modal = document.getElementById('pdfViewerModal');
@@ -12699,33 +12718,9 @@ function triggerUploadTimeTablePdf(ttId) {
 }
 
 function handleTimeTablePdfSelected(e) {
-  const file = e.target.files[0];
-  if (!file || !activeTimeTableTargetId) return;
-
-  if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
-    showAlert('कृपया केवल वैध PDF फाइल चुनें!', 'warning');
-    return;
-  }
-
+  if (!activeTimeTableTargetId) return;
   const tt = DB.timeTableCards.find(t => t.id === activeTimeTableTargetId);
-  if (!tt) return;
-
-  const sizeKb = (file.size / 1024).toFixed(1);
-  const sizeFormatted = file.size > 1024 * 1024 ? (file.size / (1024 * 1024)).toFixed(2) + ' MB' : sizeKb + ' KB';
-
-  const reader = new FileReader();
-  reader.onload = function(ev) {
-    pushHistory();
-    tt.pdfData = ev.target.result;
-    tt.fileName = file.name;
-    tt.fileSize = sizeFormatted;
-    tt.uploadDate = new Date().toLocaleDateString('hi-IN', { day:'2-digit', month:'short', year:'numeric' });
-
-    renderTimeTableGrid();
-    saveDBDirect();
-    showAlert('✓ सफलता! "' + tt.title + '" का PDF (' + sizeFormatted + ') सफलतापूर्वक सेव हो गया है!', 'success');
-  };
-  reader.readAsDataURL(file);
+  if (tt) _processPdfUploadTarget(e, tt, renderTimeTableGrid, '"' + tt.title + '" का PDF');
 }
 
 function viewTimeTablePdf(ttId) {
@@ -12737,7 +12732,7 @@ function viewTimeTablePdf(ttId) {
   const btnDl = document.getElementById('btnDownloadFromViewer');
 
   if (title) title.textContent = '🕒 ' + tt.title + ' - ' + tt.fileName;
-  if (frame) frame.src = tt.pdfData;
+  if (frame) _openPdfDataInFrame(frame, tt.pdfData);
   if (btnDl) btnDl.onclick = () => downloadTimeTablePdf(ttId);
 
   const modal = document.getElementById('pdfViewerModal');
@@ -12764,10 +12759,12 @@ function switchFlnSheetPart(partNum) {
   const b1 = document.getElementById('btnPart1');
   const b2 = document.getElementById('btnPart2');
   const b3 = document.getElementById('btnPart3');
+  const bAll = document.getElementById('btnPartAll');
 
   if (b1) { b1.style.background = (partNum === 1) ? '#0284c7' : '#64748b'; }
   if (b2) { b2.style.background = (partNum === 2) ? '#0284c7' : '#64748b'; }
   if (b3) { b3.style.background = (partNum === 3) ? '#0284c7' : '#64748b'; }
+  if (bAll) { bAll.style.background = (partNum === 0) ? '#0f766e' : '#64748b'; }
 
   renderFlnAssessmentSheet();
 }
@@ -12786,9 +12783,18 @@ function renderFlnAssessmentSheet() {
   }
   if (!DB.flnSheetScores) DB.flnSheetScores = {};
 
+  const activeEl = document.activeElement;
+  const activeFlnGrid = (activeEl && activeEl.dataset && (activeEl.dataset.grid === 'fln' || activeEl.dataset.grid === 'fln-p2')) ? activeEl.dataset.grid : null;
+  const activeFlnRow = activeFlnGrid ? activeEl.dataset.row : null;
+  const activeFlnCol = activeFlnGrid ? activeEl.dataset.col : null;
+  const activeSelPos = (activeFlnRow !== null && typeof activeEl.selectionStart === 'number') ? activeEl.selectionStart : null;
+
   let startIndex = 0;
   let count = 7;
-  if (currentFlnPart === 2) {
+  if (currentFlnPart === 0) {
+    startIndex = 0;
+    count = 20;
+  } else if (currentFlnPart === 2) {
     startIndex = 7;
     count = 7;
   } else if (currentFlnPart === 3) {
@@ -12842,14 +12848,17 @@ function renderFlnAssessmentSheet() {
       const nameDecor = isSlcRow ? 'text-decoration:line-through;' : '';
       const slcTag = isSlcRow ? ' 🚩' : '';
 
-      html += `<tr id="fln_tr_${r}" class="${rowClass}" style="background:${rowBgColor};">
+      const safeName = (typeof escapeHtml === 'function') ? escapeHtml(sName) : sName;
+      const trId = isPage1Unified ? `fln_tr_${r}` : `fln_tr_p2_${r}`;
+      const gridAttr = isPage1Unified ? 'fln' : 'fln-p2';
+      html += `<tr id="${trId}" class="${rowClass}" style="background:${rowBgColor};">
         <td class="fln-sticky-sr" style="font-weight:800; background:${isSlcRow ? '#fee2e2' : '#f8fafc'}; font-size:11px; color:${nameColor};">${displayRoll}</td>
         <td class="fln-sticky-name" style="text-align:left; font-weight:700; background:${rowBgColor}; padding-left:6px;">
-          ${isSlcRow ? `<span style="font-weight:800; font-size:12px; color:#991b1b; ${nameDecor}">${sName}${slcTag}</span>` : `<input type="text" value="${sName}" 
-            data-grid="fln" data-row="${r}" data-col="0"
+          ${isSlcRow ? `<span style="font-weight:800; font-size:12px; color:#991b1b; ${nameDecor}">${safeName}${slcTag}</span>` : `<input type="text" value="${safeName}" 
+            data-grid="${gridAttr}" data-row="${r}" data-col="0"
             onfocus="handleFlnInputFocus(${r}, this)"
             onblur="handleFlnInputBlur(${r})"
-            onkeydown="handleGridKeyNavigation(event, 'fln', ${r}, 0)"
+            onkeydown="handleGridKeyNavigation(event, '${gridAttr}', ${r}, 0)"
             onpaste="handleFlnGridPaste(event, ${r}, 0)"
             oninput="handleMasterNameInput(${r}, this.value)" 
             style="text-align:left; font-size:12px; font-weight:700; padding-left:4px; width:100%; border:none; background:transparent;">`}
@@ -12876,28 +12885,31 @@ function renderFlnAssessmentSheet() {
             <td style="background:#fee2e2;"><input type="text" value="${vE}" disabled readonly style="font-size:12.5px; font-weight:800; color:#991b1b; width:100%; text-align:center; border:none; background:transparent; cursor:not-allowed;" title="SLC (नाम कटा) - संपादन अवरुद्ध"></td>
           `;
         } else {
+          const sVH = (typeof escapeHtml === 'function') ? escapeHtml(vH) : vH;
+          const sVM = (typeof escapeHtml === 'function') ? escapeHtml(vM) : vM;
+          const sVE = (typeof escapeHtml === 'function') ? escapeHtml(vE) : vE;
           html += `
-            <td><input type="text" maxlength="4" value="${vH}" 
-              data-grid="fln" data-row="${r}" data-col="${colIdxH}"
+            <td><input type="text" maxlength="4" value="${sVH}" 
+              data-grid="${gridAttr}" data-row="${r}" data-col="${colIdxH}"
               onfocus="handleFlnInputFocus(${r}, this)"
               onblur="handleFlnInputBlur(${r})"
-              onkeydown="handleGridKeyNavigation(event, 'fln', ${r}, ${colIdxH})"
+              onkeydown="handleGridKeyNavigation(event, '${gridAttr}', ${r}, ${colIdxH})"
               onpaste="handleFlnGridPaste(event, ${r}, ${colIdxH})"
               oninput="handleFlnScoreChange('${kH}', this.value)" 
               style="font-size:12.5px; font-weight:800; color:#15803d; width:100%; text-align:center; border:none; background:transparent;"></td>
-            <td><input type="text" maxlength="4" value="${vM}" 
-              data-grid="fln" data-row="${r}" data-col="${colIdxM}"
+            <td><input type="text" maxlength="4" value="${sVM}" 
+              data-grid="${gridAttr}" data-row="${r}" data-col="${colIdxM}"
               onfocus="handleFlnInputFocus(${r}, this)"
               onblur="handleFlnInputBlur(${r})"
-              onkeydown="handleGridKeyNavigation(event, 'fln', ${r}, ${colIdxM})"
+              onkeydown="handleGridKeyNavigation(event, '${gridAttr}', ${r}, ${colIdxM})"
               onpaste="handleFlnGridPaste(event, ${r}, ${colIdxM})"
               oninput="handleFlnScoreChange('${kM}', this.value)" 
               style="font-size:12.5px; font-weight:800; color:#0284c7; width:100%; text-align:center; border:none; background:transparent;"></td>
-            <td><input type="text" maxlength="4" value="${vE}" 
-              data-grid="fln" data-row="${r}" data-col="${colIdxE}"
+            <td><input type="text" maxlength="4" value="${sVE}" 
+              data-grid="${gridAttr}" data-row="${r}" data-col="${colIdxE}"
               onfocus="handleFlnInputFocus(${r}, this)"
               onblur="handleFlnInputBlur(${r})"
-              onkeydown="handleGridKeyNavigation(event, 'fln', ${r}, ${colIdxE})"
+              onkeydown="handleGridKeyNavigation(event, '${gridAttr}', ${r}, ${colIdxE})"
               onpaste="handleFlnGridPaste(event, ${r}, ${colIdxE})"
               oninput="handleFlnScoreChange('${kE}', this.value)" 
               style="font-size:12.5px; font-weight:800; color:#dc2626; width:100%; text-align:center; border:none; background:transparent;"></td>
@@ -12915,17 +12927,31 @@ function renderFlnAssessmentSheet() {
 
   bodyP2.innerHTML = buildFlnRows(30, totalStudentsCount, false);
   renderExactFlnSummaryFooter(footP2, currentDates, startIndex, totalStudentsCount);
+
+  if (activeFlnGrid && activeFlnRow !== null && activeFlnCol !== null) {
+    const restored = document.querySelector(`input[data-grid="${activeFlnGrid}"][data-row="${activeFlnRow}"][data-col="${activeFlnCol}"]`);
+    if (restored) {
+      restored.focus({ preventScroll: true });
+      try {
+        const pos = (activeSelPos !== null) ? activeSelPos : (restored.value || '').length;
+        if (restored.setSelectionRange) restored.setSelectionRange(pos, pos);
+      } catch(_e) {}
+    }
+  }
 }
 
 function handleFlnInputFocus(rowIdx, inputEl) {
-  if (inputEl && inputEl.select) inputEl.select();
-  const tr = document.getElementById('fln_tr_' + rowIdx);
-  if (tr) tr.classList.add('fln-row-focused');
+  ['fln_tr_', 'fln_tr_p2_'].forEach(p => {
+    const tr = document.getElementById(p + rowIdx);
+    if (tr) tr.classList.add('fln-row-focused');
+  });
 }
 
 function handleFlnInputBlur(rowIdx) {
-  const tr = document.getElementById('fln_tr_' + rowIdx);
-  if (tr) tr.classList.remove('fln-row-focused');
+  ['fln_tr_', 'fln_tr_p2_'].forEach(p => {
+    const tr = document.getElementById(p + rowIdx);
+    if (tr) tr.classList.remove('fln-row-focused');
+  });
 }
 
 function updateFlnDate(dateIdx, val) {
@@ -13045,8 +13071,8 @@ function syncAllFlnAssessmentData(targetDateIdx) {
     std.cs.fln.englishL2 = latestE;
   }
 
-  // Also auto-sync Attendance to Case Study
-  try { if (typeof syncAttendanceToCaseStudy === 'function') syncAttendanceToCaseStudy(); } catch(e){}
+  // Also auto-sync Attendance to Case Study silently (never dirty cloud sync or fire toast on passive load/switch)
+  try { if (typeof syncAttendanceToCaseStudy === 'function') syncAttendanceToCaseStudy(true); } catch(e){}
 
   // 2. Sync to Annexure F2 (Class Summary Table) for all 20 Dates (100% Exactly from FLN Sheet Date Columns)
   for (let d = 1; d <= 20; d++) {
@@ -13135,14 +13161,12 @@ function syncAllFlnAssessmentData(targetDateIdx) {
   // 3. Sync to Class Board (CB - Foundational / Preparatory)
   autoSyncFlnToClassBoard(targetDateIdx);
 
-  // 4. Live update any visible DOM fields on active sheet
-  document.querySelectorAll('.fld').forEach(inp => {
+  // 4. Live update only targeted F1/F2/CB fields (avoids scanning 20,915 DOM nodes)
+  document.querySelectorAll('.fld[data-path^="student.f1."], .fld[data-path^="classSettings.f2."], .fld[data-path^="classSettings.cb."]').forEach(inp => {
     const path = inp.getAttribute('data-path');
     if (path) {
-      if (path.startsWith('student.f1.') || path.startsWith('classSettings.f2.') || path.startsWith('classSettings.cb.')) {
-        const val = getByPath(DB, path);
-        inp.value = val || '';
-      }
+      const val = getByPath(DB, path);
+      if (inp.value !== (val || '')) inp.value = val || '';
     }
   });
 }
@@ -13352,34 +13376,44 @@ let flnSyncDebounceTimer = null;
 
 function handleFlnScoreChange(scoreKey, val) {
   if (!DB.flnSheetScores) DB.flnSheetScores = {};
-  DB.flnSheetScores[scoreKey] = (val || '').trim().toUpperCase();
-
-  // Ultra-fast 60FPS footer recalculation debounce (16ms)
-  if (!flnFooterDebounceTimer) {
-    flnFooterDebounceTimer = setTimeout(() => {
-      flnFooterDebounceTimer = null;
-      let startIndex = 0;
-      let count = 7;
-      if (currentFlnPart === 2) {
-        startIndex = 7;
-        count = 7;
-      } else if (currentFlnPart === 3) {
-        startIndex = 14;
-        count = 6;
-      }
-      const currentDates = (DB.flnSheetDates || []).slice(startIndex, startIndex + count);
-      const footP2 = document.getElementById('flnFootP2');
-      const totalStudentsCount = Math.max(60, (DB.students ? DB.students.length : 60));
-      renderExactFlnSummaryFooter(footP2, currentDates, startIndex, totalStudentsCount);
-    }, 16);
+  const cleanVal = (val || '').trim().toUpperCase();
+  DB.flnSheetScores[scoreKey] = cleanVal;
+  if (typeof window !== 'undefined') {
+    window._fbPendingCloudSync = true;
+    if (!window._mcdDirtyFlnKeys) window._mcdDirtyFlnKeys = {};
+    window._mcdDirtyFlnKeys[scoreKey] = cleanVal;
   }
 
-  // Persistent storage & full sync debounce (150ms)
+  // Smooth debounced footer recalculation (120ms) for both visible P1 and print P2
+  if (flnFooterDebounceTimer) clearTimeout(flnFooterDebounceTimer);
+  flnFooterDebounceTimer = setTimeout(() => {
+    flnFooterDebounceTimer = null;
+    let startIndex = 0;
+    let count = 7;
+    if (currentFlnPart === 0) {
+      startIndex = 0;
+      count = 20;
+    } else if (currentFlnPart === 2) {
+      startIndex = 7;
+      count = 7;
+    } else if (currentFlnPart === 3) {
+      startIndex = 14;
+      count = 6;
+    }
+    const currentDates = (DB.flnSheetDates || []).slice(startIndex, startIndex + count);
+    const footP1 = document.getElementById('flnFootP1');
+    const footP2 = document.getElementById('flnFootP2');
+    const totalStudentsCount = Math.max(60, (DB.students ? DB.students.length : 60));
+    if (footP1) renderExactFlnSummaryFooter(footP1, currentDates, startIndex, totalStudentsCount);
+    if (footP2) renderExactFlnSummaryFooter(footP2, currentDates, startIndex, totalStudentsCount);
+  }, 120);
+
+  // Non-blocking persistent storage & full sync debounce (800ms)
   if (flnSyncDebounceTimer) clearTimeout(flnSyncDebounceTimer);
   flnSyncDebounceTimer = setTimeout(() => {
     syncAllFlnAssessmentData();
     saveDBDirect();
-  }, 150);
+  }, 800);
 }
 
 function renderExactFlnSummaryFooter(footP2, currentDates, startIndex, totalRows) {
@@ -13528,12 +13562,7 @@ function renderExamPapersAccordion() {
   container.innerHTML = '';
   container.className = 'vault-grid';
 
-  if (!DB.periodicSubjects || DB.periodicSubjects.length === 0) {
-    DB.periodicSubjects = JSON.parse(JSON.stringify(DEFAULT_PERIODIC_SUBJECTS));
-  }
-  if (!DB.periodicTests || DB.periodicTests.length === 0) {
-    DB.periodicTests = JSON.parse(JSON.stringify(DEFAULT_PERIODIC_TESTS));
-  }
+  _syncMissingDefaultPeriodicTests(DB);
 
   DB.periodicSubjects.forEach((sub, idx) => {
     const card = document.createElement('div');
@@ -14013,10 +14042,15 @@ function changeAttendanceMonth(monthKey) {
   renderAttendanceRegister();
 }
 
+function isScientificNotationVal(val) {
+  if (val === null || val === undefined) return false;
+  return /^\s*\d+(?:\.\d+)?e\+\d+\s*$/i.test(String(val));
+}
+
 function isValidAadhaarNumber(val) {
   if (!val) return false;
   const str = String(val).trim();
-  if (!str) return false;
+  if (!str || isScientificNotationVal(str)) return false;
 
   // Extract all numerical digits (0-9)
   const digits = str.replace(/\D/g, '');
@@ -14037,7 +14071,7 @@ function isValidAadhaarNumber(val) {
 function isValidBankAccount(val) {
   if (!val) return false;
   const str = String(val).trim();
-  if (!str) return false;
+  if (!str || isScientificNotationVal(str)) return false;
 
   // Extract all numerical digits (0-9)
   const digits = str.replace(/\D/g, '');
@@ -14813,8 +14847,9 @@ function handleFieldInput(e) {
         }
 
         if (canonicalProp === 'studentName') {
-          const flnInp = document.querySelector(`input[data-grid="fln"][data-row="${activeIdx}"][data-col="0"]`);
-          if (flnInp) flnInp.value = val;
+          document.querySelectorAll(`input[data-grid="fln"][data-row="${activeIdx}"][data-col="0"], input[data-grid="fln-p2"][data-row="${activeIdx}"][data-col="0"]`).forEach(flnInp => {
+            flnInp.value = val;
+          });
           const attEl = document.querySelector(`#att_name_${activeIdx}`);
           if (attEl) attEl.textContent = val;
           const resEl = document.querySelector(`#res_name_${activeIdx}`);
@@ -14979,7 +15014,7 @@ function handlePhotoSelected(e) {
       canvas.width = w;
       canvas.height = h;
       canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-      const dataUrl = canvas.toDataURL('image/jpeg', 0.9);
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.75);
 
       if (activePhotoTarget === 'cover') {
         st.cover.photo = dataUrl;
@@ -15234,28 +15269,33 @@ function saveDB() {
 
 function saveDBDirect(isSilent) {
   try {
-    // 1. High-Capacity IndexedDB Save (Primary 500 MB+ Engine)
+    // 1. High-Capacity IndexedDB Save (Primary 500 MB+ Async Engine — zero UI freeze)
     saveToIndexedDB(DB);
     try { if (typeof syncCurrentClassProfileOnSave === 'function') syncCurrentClassProfileOnSave(!isSilent); } catch(e){}
     try { if (typeof scheduleAutoTimeMachineSnapshot === 'function') scheduleAutoTimeMachineSnapshot(); } catch(e){}
-    try { queueCloudSync(); } catch(syncErr){}
     // 2. Apps Script Drive Auto-Sync
     try { _asAutoSync(); } catch(asErr){}
-    // 3. Firebase Cloud Auto-Sync (if signed in & online)
-    try { if (typeof scheduleFirebaseCloudSync === 'function') scheduleFirebaseCloudSync(); } catch(fbErr){}
-
-    // 3. Secondary LocalStorage Save (Fallback)
-    try {
-      localStorage.setItem(PERMANENT_STORAGE_KEY, JSON.stringify(DB));
-      localStorage.setItem('mcd_official_portfolio_backup_latest', JSON.stringify(DB));
-    } catch(quotaErr) {
-      console.warn('LocalStorage quota reached, saved securely in IndexedDB', quotaErr);
+    // 3. Firebase Cloud Auto-Sync (only for editable, allowlist-verified classes)
+    const curCid = (typeof getActiveClassId === 'function') ? getActiveClassId() : 'cls_default';
+    const blocked = (typeof isClassAccessBlocked === 'function') ? isClassAccessBlocked(curCid) : false;
+    const isVerifiedUser = Boolean(typeof _fbAuth !== 'undefined' && _fbAuth && _fbAuth.currentUser && typeof _fbAllowlistVerifiedUid !== 'undefined' && _fbAllowlistVerifiedUid);
+    if (!blocked && !String(curCid || '').startsWith('school_') && !isSilent) {
+      if (isVerifiedUser) window._fbPendingCloudSync = true;
+      try { if (typeof scheduleFirebaseCloudSync === 'function') scheduleFirebaseCloudSync(); } catch(fbErr){}
     }
 
     const s = document.getElementById('saveStatus');
     if (s) {
-      s.textContent = isAsConnected() ? '☁️ Drive सुरक्षित' : '💾 सुरक्षित';
-      s.style.color = '#15803d';
+      if (blocked) {
+        s.textContent = '👁️ केवल देखने का मोड';
+        s.style.color = '#475569';
+      } else if (typeof _fbAuth !== 'undefined' && _fbAuth && _fbAuth.currentUser) {
+        s.textContent = (typeof navigator === 'undefined' || navigator.onLine !== false) ? '🟡 क्लाउड सिंक हो रहा...' : '⚠️ ऑफ़लाइन सेव (सिंक बाकी)';
+        s.style.color = '#b45309';
+      } else {
+        s.textContent = isAsConnected() ? '☁️ Drive सुरक्षित' : '💾 लोकल सुरक्षित';
+        s.style.color = '#15803d';
+      }
     }
   } catch(e) {
     console.error('Direct save failed', e);
@@ -15349,7 +15389,9 @@ function handleRestoreFileSelected(e) {
         if (confirm(msg)) {
           pushHistory();
           DB = restored;
-          
+          window.DB = DB;
+          if (typeof _preserveSlcIntegrity === 'function') _preserveSlcIntegrity(DB);
+          try { recalcActiveRollNumbers(); } catch(_e) {}
           renderAllViews();
           saveDBDirect();
           alert('✓ सफलता! ' + restored.students.length + ' विद्यार्थियों का रिकॉर्ड, फोटो, प्लानर्स, डायरी, FLN टूल्स, शिक्षण मॉड्यूल, वर्कशीट्स एवं टेस्ट सीरीज सफलतापूर्वक लोड हो गए हैं!');
@@ -15826,10 +15868,17 @@ function saveActivePageAsImage() {
   const docPrefix = docNames[activeTab] || 'Portfolio_Page';
   const fileName = `${docPrefix}_Roll${rNo}_${Date.now()}.jpg`;
 
+  const fullW = Math.max(sheet.scrollWidth || 0, sheet.offsetWidth || 0);
+  const fullH = Math.max(sheet.scrollHeight || 0, sheet.offsetHeight || 0);
   html2canvas(sheet, {
     scale: 2,
     useCORS: true,
-    allowTaint: true,
+    allowTaint: false,
+    width: fullW || undefined,
+    height: fullH || undefined,
+    windowWidth: fullW || undefined,
+    scrollX: 0,
+    scrollY: 0,
     backgroundColor: '#ffffff',
     ignoreElements: function(el) {
       return el.classList && (
@@ -16398,7 +16447,7 @@ window.addEventListener('DOMContentLoaded', async () => {
     // ===== End language toggle init =====
 
   
-    document.querySelectorAll('.fld').forEach(inp => inp.addEventListener('input', handleFieldInput));
+    // Direct .fld listener removed: universal delegation handles all .fld inputs once (no double firing)
     
     // 1. Initialize IndexedDB High-Capacity Storage Engine
     await initIndexedDB();
@@ -16448,12 +16497,13 @@ window.addEventListener('DOMContentLoaded', async () => {
     console.log('✓ Migration complete! SLC students are now frozen in-place.');
   }
   
-  // Ensure all students have a status field
+  // Ensure all students have a status field & preserve SLC status if slcDate is set
   if (DB.students) {
     DB.students.forEach(s => {
-      if (s && !s.status) s.status = 'active';
+      if (s && !s.status) s.status = (s.slcDate && String(s.slcDate).trim() !== '') ? 'slc' : 'active';
     });
   }
+  if (typeof _preserveSlcIntegrity === 'function') _preserveSlcIntegrity(DB);
   
   compactStudentsRoster();
   recalcActiveRollNumbers();
@@ -16636,7 +16686,7 @@ function applyDayAttendanceFromModal() {
   showToast(`✓ दिन ${day} के ${countApplied} विद्यार्थियों की उपस्थिति ${statusLabel} दर्ज हो गई!`, 'success', true);
 }
 
-function syncAttendanceToCaseStudy() {
+function syncAttendanceToCaseStudy(isSilent) {
   if (!DB.attendance || !DB.students) return;
   pushHistory();
 
@@ -16672,13 +16722,15 @@ function syncAttendanceToCaseStudy() {
     count++;
   });
 
-  saveDBDirect();
-  if (typeof renderAllViews === 'function') renderAllViews();
-  const successMsg = '✓ सफलता! कक्षा के ' + count + ' विद्यार्थियों की 12 माह की कुल उपस्थिति Annexure CS (Case Study) में स्वतः भर दी गई है!';
-  if (typeof showToast === 'function') {
-    showToast(successMsg, 'success', true);
-  } else if (typeof alert === 'function') {
-    showAlert(successMsg, 'success', 'success');
+  if (!isSilent) {
+    saveDBDirect();
+    if (typeof renderAllViews === 'function') renderAllViews();
+    const successMsg = '✓ सफलता! कक्षा के ' + count + ' विद्यार्थियों की 12 माह की कुल उपस्थिति Annexure CS (Case Study) में स्वतः भर दी गई है!';
+    if (typeof showToast === 'function') {
+      showToast(successMsg, 'success', true);
+    } else if (typeof alert === 'function') {
+      showAlert(successMsg, 'success', 'success');
+    }
   }
 }
 
@@ -16979,9 +17031,7 @@ function exportAttendanceToExcel() {
   for (let d = 1; d <= info.days; d++) {
     csv += `,Day_${d}`;
   }
-  csv += `,Total_Present
-
-`;
+  csv += `,Total_Present\n`;
 
   (DB.students || []).forEach((std, r) => {
     if (!std || !std.studentName) return;
@@ -17419,7 +17469,40 @@ function applyPortalAttendanceToRegister() {
   showAlert(`✓ सफलता! कुल ${appliedCount} विद्यार्थियों (उपस्थित: ${pApplied}, अनुपस्थित: ${aApplied}, अवकाश: ${lApplied}) की उपस्थिति दिनांक ${day}/${mIdx+1} हेतु पंजिका में सफलतापूर्वक दर्ज कर दी गई है!`, 'success');
 }
 /* ================= 🏆 16. EXAMINATION RESULT REGISTER & EXCEL SYSTEM ================= */
-let currentResultExam = 'pt1'; // 'pt1', 'mid', 'pt2', 'pt3', 'final', 'consolidated'
+let currentResultExam = 'pt1'; // 'pt1', 'pt2', 'mid', 'pt3', 'pt4', 'final', 'consolidated'
+const PERIODIC_ASSESSMENT_KEYS = ['pt1', 'pt2', 'pt3', 'pt4'];
+
+/** Returns configured max marks per subject for an exam key, defaulting to 20 for PT-1..PT-4 and 60 otherwise. */
+function getResultExamMaxMarks(examKey) {
+  const key = examKey || currentResultExam || 'pt1';
+  const defaultMax = PERIODIC_ASSESSMENT_KEYS.includes(key) ? 20 : 60;
+  return parseFloat(DB.classSettings && DB.classSettings.resultMaxMarks && DB.classSettings.resultMaxMarks[key]) || defaultMax;
+}
+
+/** Backfills newly added default periodic test slots (e.g. PT-4) into existing saved class DBs without overwriting PDFs. */
+function _syncMissingDefaultPeriodicTests(targetDb) {
+  if (!targetDb) return;
+  if (!Array.isArray(targetDb.periodicSubjects) || targetDb.periodicSubjects.length === 0) {
+    targetDb.periodicSubjects = JSON.parse(JSON.stringify(DEFAULT_PERIODIC_SUBJECTS));
+  }
+  if (!Array.isArray(targetDb.periodicTests) || targetDb.periodicTests.length === 0) {
+    targetDb.periodicTests = JSON.parse(JSON.stringify(DEFAULT_PERIODIC_TESTS));
+    return;
+  }
+  const existingIds = new Set(targetDb.periodicTests.map(t => t && t.id).filter(Boolean));
+  DEFAULT_PERIODIC_TESTS.forEach(def => {
+    if (existingIds.has(def.id)) return;
+    const clone = JSON.parse(JSON.stringify(def));
+    const finalId = def.id.replace(/_6$/, '_5');
+    const finalIdx = targetDb.periodicTests.findIndex(t => t && t.id === finalId);
+    if (finalIdx !== -1) {
+      targetDb.periodicTests.splice(finalIdx, 0, clone);
+    } else {
+      targetDb.periodicTests.push(clone);
+    }
+    existingIds.add(def.id);
+  });
+}
 
 
 const DEFAULT_EXAM_DATES = {
@@ -17427,6 +17510,7 @@ const DEFAULT_EXAM_DATES = {
   mid: '20/09/2026',
   pt2: '25/11/2026',
   pt3: '15/01/2027',
+  pt4: '15/02/2027',
   final: '15/03/2027',
   consolidated: '31/03/2027'
 };
@@ -17459,6 +17543,7 @@ const EXAM_LABELS = {
   mid: 'अर्धवार्षिक परीक्षा (Mid-Term / Half-Yearly Exam)',
   pt2: 'आवधिक परीक्षा 2 (Periodic Assessment PT-2)',
   pt3: 'आवधिक परीक्षा 3 (Periodic Assessment PT-3)',
+  pt4: 'आवधिक परीक्षा 4 (Periodic Assessment PT-4)',
   final: 'वार्षिक परीक्षा (Annual / Final Exam)',
   consolidated: 'सम्पूर्ण वार्षिक संचयी परीक्षा परिणाम (Consolidated Annual Result)'
 };
@@ -17473,7 +17558,7 @@ function goToQuestionPapersVault() {
 function switchResultExam(examKey) {
   currentResultExam = examKey;
   
-  const allBtns = ['pt1', 'pt2', 'mid', 'pt3', 'final', 'consolidated'];
+  const allBtns = ['pt1', 'pt2', 'mid', 'pt3', 'pt4', 'final', 'consolidated'];
   allBtns.forEach(k => {
     const btn = document.getElementById('btnExam_' + k);
     if (btn) {
@@ -17489,18 +17574,14 @@ function switchResultExam(examKey) {
   // Update default max marks based on exam type
   const maxInp = document.getElementById('resultMaxMarks');
   if (maxInp) {
-    if (examKey === 'pt1' || examKey === 'pt2' || examKey === 'pt3') {
-      maxInp.value = (DB.classSettings && DB.classSettings.resultMaxMarks && DB.classSettings.resultMaxMarks[examKey]) || '20';
-    } else {
-      maxInp.value = (DB.classSettings && DB.classSettings.resultMaxMarks && DB.classSettings.resultMaxMarks[examKey]) || '60';
-    }
+    maxInp.value = String(getResultExamMaxMarks(examKey));
   }
 
   renderResultTable();
 }
 
 function updateResultMaxMarks(val) {
-  const defaultMax = (['pt1', 'pt2', 'pt3'].includes(currentResultExam)) ? 20 : 60;
+  const defaultMax = PERIODIC_ASSESSMENT_KEYS.includes(currentResultExam) ? 20 : 60;
   const max = parseFloat(val) || defaultMax;
   if (!DB.classSettings) DB.classSettings = {};
   if (!DB.classSettings.resultMaxMarks) DB.classSettings.resultMaxMarks = {};
@@ -17536,7 +17617,7 @@ function renderResultTable() {
   if (!DB.classSettings) DB.classSettings = {};
   if (!DB.classSettings.resultMaxMarks) DB.classSettings.resultMaxMarks = {};
 
-  const currentMax = parseFloat(DB.classSettings.resultMaxMarks[currentResultExam]) || (['pt1','pt2','pt3'].includes(currentResultExam) ? 20 : 60);
+  const currentMax = getResultExamMaxMarks(currentResultExam);
   const examDateStr = getExamDate(currentResultExam);
 
   // Update header subtitle with live exam date and active cohort count
@@ -17799,7 +17880,7 @@ function handleResultScoreChange(key, val) {
   let clean = val.trim();
   if (clean !== '') {
     let num = parseFloat(clean);
-    const currentMax = parseFloat(DB.classSettings && DB.classSettings.resultMaxMarks && DB.classSettings.resultMaxMarks[currentResultExam]) || (['pt1','pt2','pt3'].includes(currentResultExam) ? 20 : 60);
+    const currentMax = getResultExamMaxMarks(currentResultExam);
     if (isNaN(num) || num < 0) {
       clean = '0';
     } else if (num > currentMax) {
@@ -17814,7 +17895,7 @@ function handleResultScoreChange(key, val) {
   renderResultTable();
 }
 function exportResultToExcel() {
-  const currentMax = parseFloat(DB.classSettings.resultMaxMarks[currentResultExam]) || (['pt1','pt2','pt3'].includes(currentResultExam) ? 20 : 60);
+  const currentMax = getResultExamMaxMarks(currentResultExam);
   const examName = EXAM_LABELS[currentResultExam] || 'Exam_Result';
 
   let csvContent = `﻿`; // UTF-8 BOM for Hindi & Excel support
@@ -17829,9 +17910,7 @@ function exportResultToExcel() {
 `;
 
   // Header Row
-  csvContent += `Sr No,Admission No,Student Name,Hindi Marks,Hindi Grade,English Marks,English Grade,Maths Marks,Maths Grade,EVS Marks,EVS Grade,Co-Curricular Marks,Co-Curricular Grade,Total Marks,Percentage (%),Overall Grade,Status
-
-`;
+  csvContent += `Sr No,Admission No,Student Name,Hindi Marks,Hindi Grade,English Marks,English Grade,Maths Marks,Maths Grade,EVS Marks,EVS Grade,Co-Curricular Marks,Co-Curricular Grade,Total Marks,Percentage (%),Overall Grade,Status\n`;
 
   const totalStudentsCount = Math.max(60, (DB.students ? DB.students.length : 60));
 
@@ -18275,9 +18354,14 @@ function exportFlnSheetToExcel() {
 
   const dates = (DB.flnSheetDates && DB.flnSheetDates.length === 20) ? DB.flnSheetDates : DEFAULT_FLN_DATES;
   let headers = ['Sr No', 'Roll No', 'Admission No', 'Student Name', 'Status'];
+  const _safeCsvCell = (v) => {
+    let str = String(v == null ? '' : v).replace(/"/g, '""');
+    if (/^[=+\-@]/.test(str)) str = "'" + str;
+    return '"' + str + '"';
+  };
   dates.forEach((d, idx) => {
-    const label = (d.dateStr || ('Date_' + (idx + 1))).replace(/"/g, '""');
-    headers.push(`"${label} - Hindi"`, `"${label} - Maths"`, `"${label} - English"`);
+    const rawLabel = (d.defaultDate || d.dateStr || ('Date_' + (idx + 1))).replace(/"/g, '""');
+    headers.push(`"${rawLabel} - Hindi"`, `"${rawLabel} - Maths"`, `"${rawLabel} - English"`);
   });
 
   let csv = '\ufeff' + headers.join(',') + '\n';
@@ -18289,9 +18373,9 @@ function exportFlnSheetToExcel() {
     const rNo = s.status === 'slc' ? (s.frozenRollNo || s.rollNo || (r + 1)) : (s.rollNo || (r + 1));
     let row = [
       r + 1,
-      `"${rNo}"`,
-      `"${(s.admissionNo || '').replace(/"/g, '""')}"`,
-      `"${(s.studentName || '').replace(/"/g, '""')}"`,
+      _safeCsvCell(rNo),
+      _safeCsvCell(s.admissionNo || ''),
+      _safeCsvCell(s.studentName || ''),
       s.status === 'slc' ? '"SLC"' : '"Active"'
     ];
 
@@ -18319,7 +18403,7 @@ function copyExamResultForExcel() {
 
   const examKey = currentResultExam || 'pt1';
   const examLabel = EXAM_LABELS[examKey] || examKey.toUpperCase();
-  const maxMarks = parseFloat(DB.classSettings && DB.classSettings.resultMaxMarks && DB.classSettings.resultMaxMarks[examKey]) || (['pt1','pt2','pt3'].includes(examKey) ? 20 : 60);
+  const maxMarks = getResultExamMaxMarks(examKey);
 
   const headers = [
     'Sr No', 'Roll No', 'Admission No', 'Student Name', 'Exam',
@@ -18390,7 +18474,7 @@ function exportExamResultToExcel() {
 
   const examKey = currentResultExam || 'pt1';
   const examLabel = EXAM_LABELS[examKey] || examKey.toUpperCase();
-  const maxMarks = parseFloat(DB.classSettings && DB.classSettings.resultMaxMarks && DB.classSettings.resultMaxMarks[examKey]) || (['pt1','pt2','pt3'].includes(examKey) ? 20 : 60);
+  const maxMarks = getResultExamMaxMarks(examKey);
 
   const headers = [
     'Sr No', 'Roll No', 'Admission No', 'Student Name', 'Exam',
@@ -19265,18 +19349,23 @@ function printFlnAnalyticsReport() {
   if (!content) return;
 
   const printWin = window.open('', '', 'width=900,height=700');
+  if (!printWin) {
+    showAlert('⚠️ ब्राउज़र ने प्रिंट पॉपअप ब्लॉक कर दिया है। कृपया Pop-ups allow करके फिर से प्रयास करें।', 'warning');
+    return;
+  }
+  const _esc = (typeof escapeHtml === 'function') ? escapeHtml : (v => String(v || ''));
   const d = activeAnalyticsDateIdx;
-  const dVal = (DB.flnSheetDates && DB.flnSheetDates[d - 1] && DB.flnSheetDates[d - 1].defaultDate) || `Date ${d}`;
-  const school = (DB.classSettings && DB.classSettings.schoolName) || 'MCD School';
-  const cls = (DB.classSettings && DB.classSettings.classSec) || 'Class';
-  const teacher = (DB.classSettings && DB.classSettings.f2 && DB.classSettings.f2.classTeacher) || '';
+  const dVal = _esc((DB.flnSheetDates && DB.flnSheetDates[d - 1] && DB.flnSheetDates[d - 1].defaultDate) || `Date ${d}`);
+  const school = _esc((DB.classSettings && DB.classSettings.schoolName) || 'MCD School');
+  const cls = _esc((DB.classSettings && DB.classSettings.classSec) || 'Class');
+  const teacher = _esc((DB.classSettings && DB.classSettings.f2 && DB.classSettings.f2.classTeacher) || '');
 
   printWin.document.write(`
     <html>
       <head>
         <title>MCD FLN Analytics & Remedial Report - ${cls}</title>
         <style>
-          body { font-family: 'Segoe UI', Arial, sans-serif; padding: 20px; color: #000; }
+          body { font-family: 'Noto Sans Devanagari', 'Segoe UI', Arial, sans-serif; padding: 20px; color: #000; }
           table { width: 100%; border-collapse: collapse; margin-top: 10px; }
           th, td { border: 1px solid #000; padding: 5px 8px; font-size: 12px; }
           th { background: #f1f5f9; font-weight: 800; }
@@ -19297,10 +19386,10 @@ function printFlnAnalyticsReport() {
   `);
   printWin.document.close();
   printWin.focus();
+  printWin.onafterprint = () => { try { printWin.close(); } catch(_e) {} };
   setTimeout(() => {
-    printWin.print();
-    printWin.close();
-  }, 400);
+    try { printWin.print(); } catch(_e) {}
+  }, 450);
 }
 </script>
 
@@ -21751,7 +21840,7 @@ window.toggleOfflineAiChat = function() {
 
       // Also scan live DOM table inputs in real-time (even before blur / auto-save!)
       if (typeof document !== 'undefined') {
-        const domNameInputs = document.querySelectorAll('input[data-grid="fln"][data-col="0"], input[data-path$=".studentName"], #rosterTable tbody tr td:nth-child(2) input, .fln-name-input');
+        const domNameInputs = document.querySelectorAll('input[data-grid="fln"][data-col="0"], input[data-grid="fln-p2"][data-col="0"], input[data-path$=".studentName"], #rosterTable tbody tr td:nth-child(2) input, .fln-name-input');
         domNameInputs.forEach((inp, idx) => {
           const val = (inp.value || '').trim();
           if (val && /^\d+$/.test(val)) {
@@ -23280,17 +23369,12 @@ function syncCurrentClassProfileOnSave(allowOwnerClaim) {
     if (typeof saveClassToIndexedDB === 'function') {
       saveClassToIndexedDB(curId, DB);
     }
-    // 2. Safe Secondary Save into LocalStorage
-    try {
-      localStorage.setItem(CLASS_DATA_PREFIX + curId, JSON.stringify(DB));
-    } catch(quotaErr) {
-      console.warn('LocalStorage quota reached for class data, safely persisted in IndexedDB');
-    }
+    // 2. IndexedDB is the primary high-capacity store (avoids main-thread localStorage JSON.stringify freeze)
     // 3. Update Registry Metadata
     const reg = getClassRegistry();
     const item = reg.find(c => c.id === curId);
     if (item) {
-      item.updatedAt = Date.now();
+      if (allowOwnerClaim) item.updatedAt = Date.now();
       if (DB.classSettings && DB.classSettings.classSec) item.name = DB.classSettings.classSec;
       if (allowOwnerClaim && (item.id !== 'cls_default' || item.fromCloud === true) && typeof _fbAuth !== 'undefined' && _fbAuth && _fbAuth.currentUser) {
         if (!item.ownerUid) {
@@ -23307,6 +23391,9 @@ function syncCurrentClassProfileOnSave(allowOwnerClaim) {
 }
 
 function updateClassSwitcherLabel() {
+  if (typeof window.startRealtimeClassListener === 'function') {
+    setTimeout(() => window.startRealtimeClassListener(), 400);
+  }
   const reg = getClassRegistry();
   const activeId = getActiveClassId();
   const current = reg.find(c => c.id === activeId) || reg[0];
@@ -23703,17 +23790,20 @@ function submitRenameClassProfile() {
       if (typeof saveDBDirect === 'function') saveDBDirect(true);
     }
   } else {
-    // Sync into storage for non-active class
-    try {
-      const raw = localStorage.getItem(CLASS_DATA_PREFIX + classId);
-      if (raw) {
-        const parsed = JSON.parse(raw);
+    // Sync into IndexedDB (primary) + localStorage (legacy) for non-active class
+    (async () => {
+      try {
+        let parsed = (typeof loadClassFromIndexedDB === 'function') ? await loadClassFromIndexedDB(classId) : null;
+        if (!parsed) {
+          const raw = localStorage.getItem(CLASS_DATA_PREFIX + classId);
+          if (raw) parsed = JSON.parse(raw);
+        }
         if (parsed && parsed.classSettings) {
           applyClassIdentityToDB(parsed, newName, false);
-          localStorage.setItem(CLASS_DATA_PREFIX + classId, JSON.stringify(parsed));
+          if (typeof saveClassToIndexedDB === 'function') await saveClassToIndexedDB(classId, parsed);
         }
-      }
-    } catch(e){}
+      } catch(e){}
+    })();
   }
   
   closeRenameClassModal();
@@ -23797,17 +23887,39 @@ function createFreshClassDB(className, sessionStr, skipGlobalInherit) {
   return newDB;
 }
 
-async function switchActiveClass(classId) {
+function _preserveSlcIntegrity(dbObj) {
+  if (!dbObj || !Array.isArray(dbObj.students)) return;
+  for (let i = 0; i < dbObj.students.length; i++) {
+    const st = dbObj.students[i];
+    if (!st) continue;
+    if (st.slcDate && String(st.slcDate).trim() !== '' && st.status !== 'slc') {
+      st.status = 'slc';
+      if (!st.frozenRollNo) st.frozenRollNo = String(i + 1);
+    }
+  }
+}
+
+async function switchActiveClass(classId, forceReloadFromStorage) {
   const currentId = getActiveClassId();
-  if (classId === currentId) {
+  if (classId === currentId && !forceReloadFromStorage) {
     closeClassSwitcherDropdown();
     return;
   }
   
-  // 1. Immediately save current active class & auto-lock it when switching away
-  try {
-    saveDBDirect(true);
-    localStorage.setItem(CLASS_DATA_PREFIX + currentId, JSON.stringify(DB));
+  // 1. Flush any pending FLN debounce + sync current class to IndexedDB & Firebase BEFORE switching away
+  // (Skip when forceReloadFromStorage=true so stale screen state NEVER overwrites freshly downloaded cloud SLC/locks!)
+  if (!forceReloadFromStorage) try {
+    if (typeof flnSyncDebounceTimer !== 'undefined' && flnSyncDebounceTimer) {
+      clearTimeout(flnSyncDebounceTimer);
+      flnSyncDebounceTimer = null;
+      if (typeof syncAllFlnAssessmentData === 'function') syncAllFlnAssessmentData();
+    }
+    saveToIndexedDB(DB);
+    try { localStorage.setItem(CLASS_DATA_PREFIX + currentId, JSON.stringify(DB)); } catch(_e) {}
+    if (typeof syncCurrentClassProfileOnSave === 'function') syncCurrentClassProfileOnSave(true);
+    if (window._fbPendingCloudSync && typeof syncActiveClassToFirebaseNow === 'function') {
+      await syncActiveClassToFirebaseNow(true);
+    }
   } catch(e) {
     console.error('Error saving current class before switch:', e);
   }
@@ -23871,13 +23983,26 @@ async function switchActiveClass(classId) {
     applyClassIdentityToDB(targetData, clsName, true);
   }
   
-  // 3. Switch active pointer and DB
+  // 3. Switch active pointer and DB (guarantee SLC status & locks are intact)
+  _preserveSlcIntegrity(targetData);
   setActiveClassId(classId);
   DB = targetData;
   window.DB = DB;
   
-  // 4. Save to primary keys
-  saveDBDirect(true);
+  // 4. Save to primary keys (avoid pushing back during force cloud reload)
+  if (forceReloadFromStorage) {
+    try { saveToIndexedDB(DB); } catch(_e) {}
+    try { localStorage.setItem(CLASS_DATA_PREFIX + classId, JSON.stringify(DB)); } catch(_e) {}
+    try { updateClassSwitcherLabel(); } catch(_e) {}
+    const stEl = document.getElementById('saveStatus');
+    if (stEl && !window._fbPendingCloudSync) {
+      const blkNow = (typeof isClassAccessBlocked === 'function') ? isClassAccessBlocked(classId) : false;
+      stEl.textContent = blkNow ? '👁️ केवल देखने का मोड' : '☁️ क्लाउड सुरक्षित';
+      stEl.style.color = blkNow ? '#475569' : '#15803d';
+    }
+  } else {
+    saveDBDirect(true);
+  }
   
   // 5. Re-render UI
   try { compactStudentsRoster(); } catch(e){}
@@ -24684,7 +24809,7 @@ function restoreTrashItem(trashId) {
 async function captureTimeMachineSnapshot(reason, force) {
   if (!DB || typeof dbInstance === 'undefined' || !dbInstance) return false;
   const now = Date.now();
-  if (!force && (now - _lastTmAutoTs) < 120000) return false;
+  if (!force && (now - _lastTmAutoTs) < 300000) return false;
   _lastTmAutoTs = now;
   const classId = (typeof getActiveClassId === 'function') ? getActiveClassId() : 'cls_default';
   const key = TM_SNAPSHOT_PREFIX + classId;
@@ -24699,7 +24824,7 @@ async function captureTimeMachineSnapshot(reason, force) {
       studentCount: activeCount,
       payload: JSON.parse(JSON.stringify(DB))
     };
-    const nextList = [snap].concat(Array.isArray(existing) ? existing : []).slice(0, 12);
+    const nextList = [snap].concat(Array.isArray(existing) ? existing : []).slice(0, 5);
     await _idbPutRaw(key, nextList);
     return true;
   } catch(e) { return false; }
@@ -24776,6 +24901,7 @@ async function restoreTimeMachineSnapshot(snapId) {
     DB = Object.assign({}, JSON.parse(JSON.stringify(snap.payload)));
     window.DB = DB;
     if (typeof applyClassIdentityToDB === 'function') applyClassIdentityToDB(DB, snap.classSec || '', true);
+    if (typeof _preserveSlcIntegrity === 'function') _preserveSlcIntegrity(DB);
     try { recalcActiveRollNumbers(); } catch(e){}
     renderAllViews();
     try { renderAttendanceRegister(); } catch(e){}
@@ -25635,6 +25761,7 @@ async function initFirebaseSDKIfConfigured() {
         enforceActiveClassLockState();
         if (typeof updateClassSwitcherUI === 'function') updateClassSwitcherUI();
         if (user && _fbAllowlistVerifiedUid && typeof refreshSecuritySettingsUI === 'function') refreshSecuritySettingsUI();
+        if (user && _fbAllowlistVerifiedUid && typeof window.startRealtimeClassListener === 'function') setTimeout(() => window.startRealtimeClassListener(), 1500);
       });
       return true;
     } catch(e) {
@@ -25979,6 +26106,17 @@ async function firebaseLogout() {
   }
   _fbAllowlistVerifiedUid = null;
   _fbCurrentUserProfile = null;
+  clearTimeout(_fbSyncTimer);
+  if (typeof window !== 'undefined') {
+    window._fbPendingCloudSync = false;
+    window._mcdDirtyFlnKeys = {};
+    window._mcdRealtimeDocId = null;
+    if (typeof window._mcdRealtimeUnsub === 'function') {
+      try { window._mcdRealtimeUnsub(); } catch(_e) {}
+      window._mcdRealtimeUnsub = null;
+    }
+  }
+  try { localStorage.removeItem('mcd_pending_cloud_sync'); } catch(_e) {}
   _setCachedAllowlistUser(null);
   clearFirebaseAuthInputs();
   const onbM = document.getElementById('onboardingClassModal');
@@ -26009,14 +26147,20 @@ function splitPayloadIntoChunks(str, size) {
 
 async function syncActiveClassToFirebaseNow(isSilent) {
   if (!_fbDb || !_fbAuth || !_fbAuth.currentUser) return false;
+  if (window._fbSyncInFlight) {
+    window._fbSyncNeedsRerun = true;
+    return false;
+  }
+  window._fbSyncInFlight = true;
+  window._fbSyncNeedsRerun = false;
   const user = _fbAuth.currentUser;
   const classId = (typeof getActiveClassId === 'function') ? getActiveClassId() : 'cls_default';
-  if (String(classId || '').startsWith('school_')) return false;
-  if (typeof isClassAccessBlocked === 'function' && isClassAccessBlocked(classId)) return false;
+  if (String(classId || '').startsWith('school_')) { window._fbSyncInFlight = false; return false; }
+  if (typeof isClassAccessBlocked === 'function' && isClassAccessBlocked(classId)) { window._fbSyncInFlight = false; return false; }
   if (classId === 'cls_default') {
     const curReg = (typeof getClassRegistry === 'function') ? getClassRegistry() : [];
     const defMeta = curReg.find(c => c.id === 'cls_default');
-    if (!(defMeta && defMeta.fromCloud === true)) return false;
+    if (!(defMeta && defMeta.fromCloud === true)) { window._fbSyncInFlight = false; return false; }
   }
   const docId = user.uid + '__' + classId;
   const schoolCode = getCurrentUserSchoolCode();
@@ -26032,6 +26176,7 @@ async function syncActiveClassToFirebaseNow(isSilent) {
       classId: classId,
       className: (DB.classSettings && DB.classSettings.classSec) || 'कक्षा',
       updatedAt: Date.now(),
+      lastDeviceId: (window._mcdDeviceId || (window._mcdDeviceId = 'dev_' + Math.random().toString(36).slice(2, 10) + '_' + Date.now())),
       isChunk: false
     };
 
@@ -26075,21 +26220,205 @@ async function syncActiveClassToFirebaseNow(isSilent) {
         saveClassRegistry(reg);
       }
     }
+    window._fbPendingCloudSync = false;
+    window._mcdDirtyFlnKeys = {};
+    window._mcdLastSyncedAt = metaDoc.updatedAt;
+    try { localStorage.removeItem('mcd_pending_cloud_sync'); } catch(_e) {}
+    const statusEl = document.getElementById('saveStatus');
+    if (statusEl) {
+      statusEl.textContent = '☁️ क्लाउड सुरक्षित';
+      statusEl.style.color = '#15803d';
+    }
     if (!isSilent && typeof showToast === 'function') {
       const mbStr = (jsonStr.length / (1024 * 1024)).toFixed(2);
       showToast(`☁️ कक्षा (${mbStr} MB फोटो/डेटा सहित) Firebase पर सुरक्षित सेव हो गई!`, 'success');
     }
     return true;
   } catch(e) {
+    window._fbPendingCloudSync = true;
+    try { localStorage.setItem('mcd_pending_cloud_sync', classId); } catch(_e) {}
+    const statusEl = document.getElementById('saveStatus');
+    if (statusEl) {
+      statusEl.textContent = '⚠️ क्लाउड सिंक बाकी';
+      statusEl.style.color = '#dc2626';
+    }
     if (!isSilent && typeof showToast === 'function') showToast('⚠️ क्लाउड सेव त्रुटि: ' + e.message, 'warning');
     return false;
+  } finally {
+    window._fbSyncInFlight = false;
+    if (window._fbSyncNeedsRerun) {
+      window._fbSyncNeedsRerun = false;
+      setTimeout(() => { syncActiveClassToFirebaseNow(true); }, 300);
+    }
   }
 }
 
 function scheduleFirebaseCloudSync() {
   if (!_fbDb || !_fbAuth || !_fbAuth.currentUser || !_fbAllowlistVerifiedUid) return;
+  const curCid = (typeof getActiveClassId === 'function') ? getActiveClassId() : 'cls_default';
+  if (String(curCid || '').startsWith('school_')) return;
+  if (typeof isClassAccessBlocked === 'function' && isClassAccessBlocked(curCid)) return;
+  window._fbPendingCloudSync = true;
+  try { localStorage.setItem('mcd_pending_cloud_sync', curCid); } catch(_e) {}
   clearTimeout(_fbSyncTimer);
-  _fbSyncTimer = setTimeout(() => { syncActiveClassToFirebaseNow(true); }, 2500);
+  _fbSyncTimer = setTimeout(() => { syncActiveClassToFirebaseNow(true); }, 1800);
+}
+
+// Reliable flush on tab switch, page hide, exit warning, online reconnect + Real-Time Live Sync + Safe PWA SW
+if (typeof window !== 'undefined' && !window._mcdReliableSyncHooksInstalled) {
+  window._mcdReliableSyncHooksInstalled = true;
+  const _flushPendingCloudSync = () => {
+    try {
+      if (typeof flnSyncDebounceTimer !== 'undefined' && flnSyncDebounceTimer) {
+        clearTimeout(flnSyncDebounceTimer);
+        flnSyncDebounceTimer = null;
+        if (typeof syncAllFlnAssessmentData === 'function') syncAllFlnAssessmentData();
+        if (typeof saveToIndexedDB === 'function') saveToIndexedDB(DB);
+        if (typeof syncCurrentClassProfileOnSave === 'function') syncCurrentClassProfileOnSave(true);
+      }
+    } catch(_e) {}
+    if (window._fbPendingCloudSync && typeof syncActiveClassToFirebaseNow === 'function') {
+      clearTimeout(_fbSyncTimer);
+      syncActiveClassToFirebaseNow(true);
+    }
+  };
+
+  window.startRealtimeClassListener = function() {
+    if (!_fbDb || !_fbAuth || !_fbAuth.currentUser || !_fbAllowlistVerifiedUid) return;
+    if (!window._mcdDeviceId) {
+      window._mcdDeviceId = 'dev_' + Math.random().toString(36).slice(2, 10) + '_' + Date.now();
+    }
+    const user = _fbAuth.currentUser;
+    const classId = (typeof getActiveClassId === 'function') ? getActiveClassId() : 'cls_default';
+    if (!classId || String(classId).startsWith('school_')) return;
+    if (typeof isClassAccessBlocked === 'function' && isClassAccessBlocked(classId)) return;
+    const docId = user.uid + '__' + classId;
+    if (window._mcdRealtimeDocId === docId && typeof window._mcdRealtimeUnsub === 'function') return;
+    if (typeof window._mcdRealtimeUnsub === 'function') {
+      try { window._mcdRealtimeUnsub(); } catch(_e) {}
+    }
+    if (typeof _fbDb.collection('classes').doc(docId).onSnapshot !== 'function') return;
+    window._mcdRealtimeDocId = docId;
+    window._mcdRealtimeUnsub = _fbDb.collection('classes').doc(docId).onSnapshot(async (snap) => {
+      try {
+        if (!snap || !snap.exists) return;
+        const d = snap.data();
+        if (!d) return;
+        if (d.lastDeviceId && d.lastDeviceId === window._mcdDeviceId) return;
+        const remoteTs = Number(d.updatedAt) || 0;
+        if (window._mcdLastSyncedAt && remoteTs <= window._mcdLastSyncedAt) return;
+
+        let fullJson = d.payloadJson || '';
+        if (d.isChunked && d.chunkCount > 0) {
+          const cSnap = await _fbDb.collection('classes')
+            .where('ownerUid', '==', user.uid)
+            .where('parentClassId', '==', classId)
+            .get();
+          const cMap = {};
+          cSnap.docs.forEach(cd => {
+            const cdData = cd.data();
+            if (cdData && cdData.isChunk) cMap[Number(cdData.chunkIndex)] = cdData.chunkData || '';
+          });
+          const assembled = [];
+          for (let i = 0; i < d.chunkCount; i++) {
+            if (typeof cMap[i] !== 'string') return;
+            assembled.push(cMap[i]);
+          }
+          fullJson = assembled.join('');
+        }
+        if (!fullJson) return;
+        const remoteDB = JSON.parse(fullJson);
+        if (!remoteDB || typeof remoteDB !== 'object') return;
+
+        // Defer overwrite if user is actively typing in non-FLN inputs or unsaved local changes exist
+        const activeEl = (typeof document !== 'undefined') ? document.activeElement : null;
+        const activeTag = (activeEl && activeEl.tagName) ? activeEl.tagName.toUpperCase() : '';
+        const isTypingInFln = Boolean(activeEl && activeEl.dataset && (activeEl.dataset.grid === 'fln' || activeEl.dataset.grid === 'fln-p2'));
+        const isTypingElsewhere = (activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT') && !isTypingInFln;
+        if (isTypingElsewhere) return;
+
+        const dirtyKeys = (window._mcdDirtyFlnKeys && typeof window._mcdDirtyFlnKeys === 'object') ? Object.keys(window._mcdDirtyFlnKeys) : [];
+        if (dirtyKeys.length > 0) {
+          if (!remoteDB.flnSheetScores) remoteDB.flnSheetScores = {};
+          dirtyKeys.forEach(k => { remoteDB.flnSheetScores[k] = window._mcdDirtyFlnKeys[k]; });
+        }
+
+        _preserveSlcIntegrity(remoteDB);
+        window._mcdLastSyncedAt = remoteTs;
+        DB = Object.assign(DB, remoteDB);
+        if (dirtyKeys.length > 0 && typeof syncAllFlnAssessmentData === 'function') {
+          syncAllFlnAssessmentData();
+        }
+        if (typeof saveToIndexedDB === 'function') saveToIndexedDB(DB);
+        if (typeof saveClassToIndexedDB === 'function') saveClassToIndexedDB(classId, DB);
+        if (typeof renderFlnAssessmentSheet === 'function') renderFlnAssessmentSheet();
+        if (typeof renderAllViews === 'function' && !isTypingInFln) renderAllViews();
+        const statusEl = document.getElementById('saveStatus');
+        if (statusEl) {
+          statusEl.textContent = '🔄 लाइव सिंक अपडेट';
+          statusEl.style.color = '#0284c7';
+        }
+        if (typeof showToast === 'function') {
+          showToast('🔄 दूसरे डिवाइस से नया डेटा लाइव अपडेट हो गया!', 'info');
+        }
+        if (dirtyKeys.length > 0 && typeof scheduleFirebaseCloudSync === 'function') {
+          scheduleFirebaseCloudSync();
+        }
+      } catch(rtErr) {
+        console.warn('Realtime sync merge notice:', rtErr);
+      }
+    }, (err) => {
+      console.warn('Realtime listener error:', err);
+    });
+  };
+  if (typeof document !== 'undefined' && document.addEventListener) {
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') _flushPendingCloudSync();
+    });
+  }
+  window.addEventListener('pagehide', _flushPendingCloudSync);
+  window.addEventListener('beforeunload', (e) => {
+    if (window._fbPendingCloudSync) {
+      _flushPendingCloudSync();
+      e.preventDefault();
+      e.returnValue = '';
+    }
+  });
+  window.addEventListener('online', () => {
+    const pendingVal = (typeof localStorage !== 'undefined') ? localStorage.getItem('mcd_pending_cloud_sync') : '';
+    const curCidNow = (typeof getActiveClassId === 'function') ? getActiveClassId() : '';
+    const hasPending = window._fbPendingCloudSync || Boolean(pendingVal && (pendingVal === curCidNow || pendingVal === '1'));
+    if (hasPending && typeof syncActiveClassToFirebaseNow === 'function') {
+      syncActiveClassToFirebaseNow(true);
+    }
+  });
+  if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && typeof location !== 'undefined' && location.protocol === 'https:') {
+    let _swRefreshing = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (_swRefreshing) return;
+      const activeEl = (typeof document !== 'undefined') ? document.activeElement : null;
+      const activeTag = (activeEl && activeEl.tagName) ? activeEl.tagName.toUpperCase() : '';
+      const isTyping = (activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT');
+      if (isTyping || window._fbPendingCloudSync) {
+        if (typeof showAppUpdateBanner === 'function') showAppUpdateBanner(CURRENT_APP_BUILD_ID);
+        return;
+      }
+      _swRefreshing = true;
+      window.location.reload();
+    });
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').then((reg) => {
+        try { reg.update(); } catch(_e) {}
+        if (typeof document !== 'undefined' && document.addEventListener) {
+          document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') {
+              try { reg.update(); } catch(_e) {}
+            }
+          });
+        }
+      }).catch(() => {});
+    });
+  }
 }
 
 async function loadMyClassesFromFirebase(isSilent) {
@@ -26124,6 +26453,7 @@ async function loadMyClassesFromFirebase(isSilent) {
     const ownSchoolPrefix = 'school_' + user.uid + '__';
     let ownedCount = 0;
     let firstLoadedId = null;
+    let pendingUnsyncedId = null;
     let bestLoadedScore = -1;
     let needsSchoolStamp = false;
     const resolvedByCleanCid = {};
@@ -26154,6 +26484,10 @@ async function loadMyClassesFromFirebase(isSilent) {
       if (cleanCid !== rawCid || !d.schoolCode || d.schoolCode !== mySchool) needsSchoolStamp = true;
       const parsed = JSON.parse(fullJson);
       const existing = reg.find(c => c.id === cleanCid);
+      const cloudTs = Number(d.updatedAt) || 0;
+      const localTs = existing ? (Number(existing.updatedAt) || 0) : 0;
+      const pendingCid = (typeof localStorage !== 'undefined') ? localStorage.getItem('mcd_pending_cloud_sync') : '';
+      const localHasNewerUnsynced = Boolean(existing && existing.ownerUid === user.uid && localTs > cloudTs + 5000 && (pendingCid === cleanCid || (pendingCid === '1' && window._fbPendingCloudSync)));
       if (!existing) {
         reg.push({
           id: cleanCid,
@@ -26164,7 +26498,7 @@ async function loadMyClassesFromFirebase(isSilent) {
           schoolCode: mySchool,
           fromCloud: true,
           isSchoolViewOnly: false,
-          updatedAt: d.updatedAt || Date.now()
+          updatedAt: cloudTs || Date.now()
         });
       } else {
         existing.ownerUid = user.uid;
@@ -26173,11 +26507,16 @@ async function loadMyClassesFromFirebase(isSilent) {
         existing.schoolCode = mySchool;
         existing.fromCloud = true;
         existing.isSchoolViewOnly = false;
-        existing.updatedAt = d.updatedAt || existing.updatedAt || Date.now();
+        if (!localHasNewerUnsynced) existing.updatedAt = cloudTs || existing.updatedAt || Date.now();
       }
-      await saveClassToIndexedDB(cleanCid, parsed);
-      try { localStorage.setItem(CLASS_DATA_PREFIX + cleanCid, fullJson); } catch(e){}
-      const filledStudents = (parsed && Array.isArray(parsed.students)) ? parsed.students.filter(s => s && s.name && String(s.name).trim()).length : 0;
+      _preserveSlcIntegrity(parsed);
+      if (!localHasNewerUnsynced) {
+        await saveClassToIndexedDB(cleanCid, parsed);
+        try { localStorage.setItem(CLASS_DATA_PREFIX + cleanCid, fullJson); } catch(e){}
+      } else {
+        pendingUnsyncedId = cleanCid;
+      }
+      const filledStudents = (parsed && Array.isArray(parsed.students)) ? parsed.students.filter(st => st && ((st.studentName && String(st.studentName).trim()) || (st.name && String(st.name).trim()))).length : 0;
       const score = (filledStudents * 10000000000000) + (cleanCid !== 'cls_default' ? 1000 : 0) + (Number(d.updatedAt) || 0);
       if (!firstLoadedId || score > bestLoadedScore) {
         firstLoadedId = cleanCid;
@@ -26275,9 +26614,11 @@ async function loadMyClassesFromFirebase(isSilent) {
     if (ownedCount > 0) _purgeUnusedDefaultClass();
     else if (principalMode && schoolCount > 0) _purgeUnusedDefaultClass(true);
 
-    const targetAutoSwitchId = firstLoadedId || (principalMode ? firstSchoolId : null);
-    if (targetAutoSwitchId) await switchActiveClass(targetAutoSwitchId);
-    if (needsSchoolStamp && firstLoadedId) {
+    const targetAutoSwitchId = pendingUnsyncedId || firstLoadedId || (principalMode ? firstSchoolId : null);
+    if (targetAutoSwitchId) await switchActiveClass(targetAutoSwitchId, true);
+    if (pendingUnsyncedId) {
+      try { if (typeof scheduleFirebaseCloudSync === 'function') scheduleFirebaseCloudSync(); } catch(_e) {}
+    } else if (needsSchoolStamp && firstLoadedId) {
       setTimeout(() => { try { syncActiveClassToFirebaseNow(true); } catch(e){} }, 1200);
     }
     updateClassSwitcherUI();
@@ -26348,7 +26689,7 @@ function refreshSecuritySettingsUI() {
   }
 }
 
-const CURRENT_APP_BUILD_ID = '20261212200820';
+const CURRENT_APP_BUILD_ID = '20261217222302';
 let _pendingUpdateBuildId = '';
 let _lastUpdateCheckTs = 0;
 
@@ -26366,14 +26707,26 @@ function applyAppUpdateNow(targetId) {
   const ver = targetId || _pendingUpdateBuildId || String(Date.now());
   const cb = String(Date.now());
   try { sessionStorage.setItem('mcd_reloaded_build', ver); } catch(e){}
-  try {
-    const u = new URL(window.location.href);
-    u.searchParams.set('v', ver);
-    u.searchParams.set('_cb', cb);
-    window.location.replace(u.toString());
-  } catch(e) {
-    window.location.replace((window.location.pathname || '/') + '?v=' + encodeURIComponent(ver) + '&_cb=' + cb + (window.location.hash || ''));
+  const doNav = () => {
+    try {
+      const u = new URL(window.location.href);
+      u.searchParams.set('v', ver);
+      u.searchParams.set('_cb', cb);
+      window.location.replace(u.toString());
+    } catch(e) {
+      window.location.replace((window.location.pathname || '/') + '?v=' + encodeURIComponent(ver) + '&_cb=' + cb + (window.location.hash || ''));
+    }
+  };
+  if (typeof window !== 'undefined' && 'caches' in window && window.caches && typeof window.caches.keys === 'function') {
+    Promise.all([
+      window.caches.keys().then(ks => Promise.all(ks.map(k => window.caches.delete(k)))).catch(() => {}),
+      (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && navigator.serviceWorker.getRegistrations)
+        ? navigator.serviceWorker.getRegistrations().then(rs => Promise.all(rs.map(r => r.update().catch(() => {})))).catch(() => {})
+        : Promise.resolve()
+    ]).finally(doNav);
+    return;
   }
+  doNav();
 }
 
 function showAppUpdateBanner(remoteId) {
