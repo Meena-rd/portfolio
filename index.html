@@ -2,7 +2,7 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="app-build-id" content="20261219221850">
+<meta name="app-build-id" content="20261219224558">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
 <!-- 📱 iOS & Android Progressive Web App (PWA) Capabilities -->
 <meta name="mobile-web-app-capable" content="yes">
@@ -7197,7 +7197,8 @@ function renderPeerDeskBadges(targetGroupId = 'all') {
         cardBorderColor = '#f59e0b';
       }
 
-      const photoSrc = (st.photo && st.photo.startsWith('data:')) ? st.photo : '';
+      const rawPhoto = (typeof getUnifiedStudentPhoto === 'function') ? getUnifiedStudentPhoto(st) : ((st.cover && st.cover.photo) || (st.f1 && st.f1.photo) || (st.ss && st.ss.photo) || st.photo || '');
+      const photoSrc = (rawPhoto && rawPhoto.startsWith('data:')) ? rawPhoto : '';
 
       return `
         <div style="border:2px dashed ${cardBorderColor}; border-radius:8px; padding:8px 10px; background:#ffffff; box-sizing:border-box; display:flex; flex-direction:column; justify-content:space-between; height:58mm;">
@@ -15193,12 +15194,24 @@ function uploadPhoto(target) {
   }
 }
 
+function getUnifiedStudentPhoto(st) {
+  if (!st) return '';
+  return (
+    (st.cover && st.cover.photo) ||
+    (st.f1 && st.f1.photo) ||
+    (st.ss && st.ss.photo) ||
+    st.photo ||
+    ''
+  );
+}
+
 function updatePhotoViews() {
   const st = (typeof getActiveStudent === 'function') ? getActiveStudent() : (DB.students && DB.students[0]);
+  const unifiedPhoto = getUnifiedStudentPhoto(st);
   const targets = [
-    { key: 'cover', url: st ? (st.cover && st.cover.photo) : '' },
-    { key: 'f1', url: st ? (st.f1 && st.f1.photo) : '' },
-    { key: 'ss', url: st ? (st.ss && st.ss.photo) : '' }
+    { key: 'cover', url: (st && st.cover && st.cover.photo) || unifiedPhoto },
+    { key: 'f1', url: (st && st.f1 && st.f1.photo) || unifiedPhoto },
+    { key: 'ss', url: (st && st.ss && st.ss.photo) || unifiedPhoto }
   ];
 
   targets.forEach(t => {
@@ -15244,17 +15257,18 @@ function handlePhotoSelected(e) {
       canvas.getContext('2d').drawImage(img, 0, 0, w, h);
       const dataUrl = canvas.toDataURL('image/jpeg', 0.75);
 
-      if (activePhotoTarget === 'cover') {
-        st.cover.photo = dataUrl;
-        st.f1.photo = dataUrl;
-      } else if (activePhotoTarget === 'f1') {
-        st.f1.photo = dataUrl;
-      } else if (activePhotoTarget === 'ss') {
-        st.ss.photo = dataUrl;
-      }
+      if (!st.cover) st.cover = {};
+      if (!st.f1) st.f1 = {};
+      if (!st.ss) st.ss = {};
+      st.cover.photo = dataUrl;
+      st.f1.photo = dataUrl;
+      st.ss.photo = dataUrl;
 
       updatePhotoViews();
       saveDBDirect();
+      if (typeof showToast === 'function') {
+        showToast('✓ फोटो Cover, Annexure F1 और Success Story — तीनों में एक साथ अपडेट हो गई!', 'success', true);
+      }
     };
     img.src = ev.target.result;
   };
@@ -15267,17 +15281,19 @@ function removePhoto(event, target) {
   if (!st) return;
 
   pushHistory();
-  if (target === 'cover') {
-    st.cover.photo = '';
-    st.f1.photo = '';
-  } else if (target === 'f1') {
-    st.f1.photo = '';
-  } else if (target === 'ss') {
-    st.ss.photo = '';
-  }
+  if (!st.cover) st.cover = {};
+  if (!st.f1) st.f1 = {};
+  if (!st.ss) st.ss = {};
+  st.cover.photo = '';
+  st.f1.photo = '';
+  st.ss.photo = '';
+  if (st.photo) st.photo = '';
   updatePhotoViews();
   saveDBDirect();
   populateFlnDateSelectOptions();
+  if (typeof showToast === 'function') {
+    showToast('✓ फोटो Cover, Annexure F1 और Success Story — तीनों से हटा दी गई!', 'info', true);
+  }
 }
 
 function recalculateSingleF2Pct(rowIdx, c, forcedAssessed) {
@@ -19652,7 +19668,7 @@ function renderFlnAnalyticsDashboard() {
         name: sName,
         father: s.fatherName || '',
         admn: s.admissionNo || '',
-        photo: (s.cover && s.cover.photo) || (s.f1 && s.f1.photo) || '',
+        photo: (typeof getUnifiedStudentPhoto === 'function') ? getUnifiedStudentPhoto(s) : ((s.cover && s.cover.photo) || (s.f1 && s.f1.photo) || (s.ss && s.ss.photo) || ''),
         h: vH || '-',
         m: vM || '-',
         e: vE || '-',
@@ -27273,7 +27289,7 @@ function refreshSecuritySettingsUI() {
   }
 }
 
-const CURRENT_APP_BUILD_ID = '20261219221850';
+const CURRENT_APP_BUILD_ID = '20261219224558';
 let _pendingUpdateBuildId = '';
 let _lastUpdateCheckTs = 0;
 
