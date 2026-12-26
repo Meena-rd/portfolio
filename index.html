@@ -2,7 +2,7 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="app-build-id" content="20261219224558">
+<meta name="app-build-id" content="20261226201841">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
 <!-- 📱 iOS & Android Progressive Web App (PWA) Capabilities -->
 <meta name="mobile-web-app-capable" content="yes">
@@ -16,7 +16,7 @@
 <link rel="manifest" href="./manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Dekko&family=Kalam:wght@400;700&family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Noto+Serif:wght@400;600;700;900&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
 <style>
   :root {
@@ -1489,15 +1489,78 @@
     }
     #tab_fln_sheet.active .fln-a4-page {
       width: 297mm !important;
-      height: 209mm !important;
-      max-height: 209mm !important;
-      padding: 5mm 7mm !important;
+      height: auto !important;
+      max-height: none !important;
+      padding: 3mm 5mm !important;
       box-shadow: none !important;
       border: none !important;
       page-break-after: always !important;
       break-after: page !important;
-      overflow: hidden !important;
+      overflow: visible !important;
       box-sizing: border-box !important;
+    }
+    #tab_fln_sheet.active .fln-a4-page h2 {
+      font-size: 13.5px !important;
+      line-height: 1.2 !important;
+      margin: 0 0 3px 0 !important;
+    }
+    #tab_fln_sheet.active .fln-meta-table {
+      margin-bottom: 3px !important;
+      font-size: 10.5px !important;
+    }
+    #tab_fln_sheet.active .fln-meta-table td {
+      padding: 1.5px 6px !important;
+    }
+    #tab_fln_sheet.active .fln-meta-table input {
+      font-size: 11px !important;
+      line-height: 1.15 !important;
+      height: auto !important;
+    }
+    #tab_fln_sheet.active .fln-grid-table {
+      width: 100% !important;
+      font-size: 9.5px !important;
+      border-collapse: collapse !important;
+    }
+    #tab_fln_sheet.active .fln-grid-table th,
+    #tab_fln_sheet.active .fln-grid-table td {
+      height: 15px !important;
+      line-height: 1.05 !important;
+      padding: 0 1px !important;
+      font-size: 9.5px !important;
+    }
+    #tab_fln_sheet.active .fln-grid-table tbody tr,
+    #tab_fln_sheet.active .fln-grid-table tfoot tr {
+      height: 15px !important;
+    }
+    #tab_fln_sheet.active .fln-grid-table input {
+      height: 14px !important;
+      font-size: 9.5px !important;
+      line-height: 1 !important;
+      padding: 0 !important;
+    }
+    #tab_fln_sheet.active .fln-grid-table thead input {
+      font-size: 9px !important;
+      height: 13px !important;
+    }
+    #tab_fln_sheet.active .fln-grid-table td.fln-sticky-name,
+    #tab_fln_sheet.active .fln-grid-table th.fln-sticky-name {
+      white-space: nowrap !important;
+      border-right: 1.5px solid #000000 !important;
+      box-shadow: none !important;
+    }
+    #tab_fln_sheet.active .fln-grid-table td.fln-sticky-name span {
+      font-size: 9.5px !important;
+      line-height: 1 !important;
+    }
+    #tab_fln_sheet.active .fln-grid-table tfoot td.fln-sticky-name {
+      border-right: 1.5px solid #000000 !important;
+      font-size: 9.5px !important;
+      padding-right: 4px !important;
+    }
+    #tab_fln_sheet.active .fln-grid-table tfoot td[rowspan] {
+      font-size: 8.5px !important;
+      line-height: 1 !important;
+      padding: 1px !important;
     }
     #tab_fln_sheet.active .fln-a4-page:last-child {
       page-break-after: avoid !important;
@@ -1524,6 +1587,208 @@
     }
     .fln-a4-page, #tab_fln_sheet.active, #tab_attendance.active, #tab_result_sheet.active, #sheet_peer_wall_chart {
       page: landscape-page !important;
+    }
+  }
+
+  /* ================= ✨ CS & SS PRO STUDIO (ZERO-AI, ZERO-SIG, SCOPED CSS) ================= */
+  #sheet_cs, #sheet_ss {
+    --csss-font: 'Segoe UI', 'Nirmala UI', 'Noto Sans Devanagari', Arial, sans-serif;
+    --csss-ink: var(--ink-color, #111111);
+    --csss-base-size: 1;
+    --csss-ss-size: 13px;
+    --csss-ss-offset: 0px;
+    --csss-overlay-x: 0mm;
+    --csss-overlay-y: 0mm;
+  }
+  #sheet_cs .fld, #sheet_ss .fld {
+    font-family: var(--csss-font) !important;
+    color: var(--csss-ink) !important;
+  }
+  #sheet_cs .fld:not(.fld-sess-digit), #sheet_ss .fld:not(.fld-sess-digit) {
+    transform-origin: left center;
+  }
+  #sheet_ss .fld[data-path^="student.ss.storyLines."] {
+    font-size: var(--csss-ss-size) !important;
+    padding-top: var(--csss-ss-offset) !important;
+  }
+  #sheet_cs.csss-handwriting .fld,
+  #sheet_ss.csss-handwriting .fld,
+  #sheet_cs.csss-handwriting .chk-slot {
+    opacity: 0.91;
+    letter-spacing: 0.25px;
+  }
+  #sheet_cs.csss-overlay-mode .sheet-bg,
+  #sheet_ss.csss-overlay-mode .sheet-bg {
+    opacity: 0.14 !important;
+    transition: opacity 0.2s ease;
+  }
+  #csSsStudioBackdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.28);
+    z-index: 9490;
+    display: none;
+  }
+  #csSsStudioDrawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 400px;
+    max-width: 96vw;
+    height: 100vh;
+    background: #ffffff;
+    border-left: 2px solid #cbd5e1;
+    box-shadow: -8px 0 28px rgba(15, 23, 42, 0.18);
+    z-index: 9500;
+    display: none;
+    flex-direction: column;
+    font-family: 'Segoe UI', 'Nirmala UI', 'Noto Sans Devanagari', Arial, sans-serif;
+    color: #0f172a;
+  }
+  #csSsStudioDrawer.open { display: flex; }
+  .csss-hdr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #1e293b;
+    color: #ffffff;
+    padding: 10px 14px;
+    flex-shrink: 0;
+  }
+  .csss-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    background: #f1f5f9;
+    padding: 6px;
+    border-bottom: 1px solid #cbd5e1;
+  }
+  .csss-tab-btn {
+    border: 1px solid transparent;
+    background: transparent;
+    color: #475569;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 6px 4px;
+    border-radius: 7px;
+    cursor: pointer;
+    text-align: center;
+  }
+  .csss-tab-btn.active {
+    background: #ffffff;
+    color: #1d4ed8;
+    border-color: #bfdbfe;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  }
+  .csss-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .csss-pane { display: none; flex-direction: column; gap: 10px; }
+  .csss-pane.active { display: flex; }
+  .csss-card {
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    padding: 10px;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .csss-card-title {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #1e3a8a;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .csss-label { font-size: 11px; font-weight: 700; color: #334155; display: block; margin-bottom: 2px; }
+  .csss-input, .csss-select, .csss-textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 5px 8px;
+    font-size: 12px;
+    font-family: inherit;
+    color: #0f172a;
+    background: #ffffff;
+  }
+  .csss-textarea { resize: vertical; line-height: 1.4; }
+  .csss-row { display: flex; gap: 6px; align-items: center; }
+  .csss-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .csss-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+  .csss-btn {
+    border: none;
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .csss-btn-primary { background: #1d4ed8; color: #ffffff; }
+  .csss-btn-soft { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+  .csss-btn-green { background: #059669; color: #ffffff; }
+  .csss-btn-danger { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+  .csss-chip {
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #334155;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .csss-chip:hover { background: #dbeafe; color: #1e40af; border-color: #93c5fd; }
+  .csss-swatch {
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    border: 2px solid #cbd5e1;
+    cursor: pointer;
+    padding: 0;
+  }
+  .csss-swatch.active { box-shadow: 0 0 0 2px #2563eb; border-color: #ffffff; }
+  .csss-badge {
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+  }
+  .csss-badge.overflow { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; }
+  .csss-lock-btn {
+    border: 1px solid #cbd5e1;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  .csss-lock-btn.locked { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
+  @media print {
+    #csSsStudioDrawer, #csSsStudioBackdrop, .csss-no-print { display: none !important; }
+    #sheet_cs.csss-overlay-mode .sheet-bg,
+    #sheet_ss.csss-overlay-mode .sheet-bg,
+    .sheet.csss-overlay-mode .sheet-bg {
+      opacity: 0 !important;
+      visibility: hidden !important;
+    }
+    #sheet_cs.csss-overlay-mode .sheet-overlay,
+    #sheet_ss.csss-overlay-mode .sheet-overlay,
+    .sheet.csss-overlay-mode .sheet-overlay {
+      transform: translate(var(--csss-overlay-x, 0mm), var(--csss-overlay-y, 0mm)) !important;
     }
   }
 
@@ -2660,6 +2925,9 @@
           <button type="button" class="action-btn" onclick="openSingleStudentBooklet()" style="background:#7a1f2b; color:#ffffff; font-weight:800; padding:4px 10px; font-size:11.5px; border-radius:5px;" title="इस विद्यार्थी की 4-पेज कंबाइंड पोर्टफोलियो PDF बनाएं">
             📚 4-पेज बुकलेट
           </button>
+          <button type="button" class="action-btn no-print" id="btnOpenCsSsStudio" onclick="toggleCsSsStudio()" style="background:#4f46e5; color:#ffffff; font-weight:800; padding:4px 10px; font-size:11.5px; border-radius:5px;" title="Case Study व Success Story Studio (12 प्रीसेट, रियल डेटा पुल, बॉक्स लॉक, फ़ॉन्ट व ओवरले प्रिंट)">
+            ✨ CS/SS स्टूडियो
+          </button>
         </div>
       </div>
 
@@ -3318,6 +3586,229 @@
         </div>
       </div>
     </div>
+
+    <!-- ✨ CASE STUDY & SUCCESS STORY PRO STUDIO DRAWER (OFFLINE, ZERO-AI, ZERO-SIGNATURES) -->
+    <div id="csSsStudioBackdrop" class="no-print" onclick="closeCsSsStudio()"></div>
+    <aside id="csSsStudioDrawer" class="no-print" aria-label="CS और SS स्टूडियो">
+      <div class="csss-hdr">
+        <div>
+          <div style="font-size:13.5px; font-weight:900;">✨ Case Study &amp; Success Story Studio</div>
+          <div id="csssActiveStudentLabel" style="font-size:10.5px; color:#cbd5e1;">सक्रिय विद्यार्थी</div>
+        </div>
+        <button type="button" onclick="closeCsSsStudio()" style="background:transparent; border:none; color:#ffffff; font-size:18px; cursor:pointer; padding:2px 6px;" title="बंद करें">✕</button>
+      </div>
+
+      <div class="csss-tabs">
+        <button type="button" class="csss-tab-btn active" data-csss-tab="autofill" onclick="switchCsSsStudioTab('autofill')">✨ प्रीसेट</button>
+        <button type="button" class="csss-tab-btn" data-csss-tab="realdata" onclick="switchCsSsStudioTab('realdata')">📊 असली डेटा</button>
+        <button type="button" class="csss-tab-btn" data-csss-tab="boxes" onclick="switchCsSsStudioTab('boxes')">🧩 बॉक्स</button>
+        <button type="button" class="csss-tab-btn" data-csss-tab="style" onclick="switchCsSsStudioTab('style')">🖋️ स्टाइल</button>
+      </div>
+
+      <div class="csss-body">
+        <!-- TAB 1: OFFLINE SCENARIO PRESETS -->
+        <div class="csss-pane active" id="csss_pane_autofill">
+          <div class="csss-card" style="background:#f8fafc;">
+            <div class="csss-grid-2">
+              <div>
+                <label class="csss-label">भाषा (Language)</label>
+                <select id="csssLangSelect" class="csss-select" onchange="renderCsSsBoxBuilder()">
+                  <option value="hi">हिन्दी (Hindi)</option>
+                  <option value="en">English (Official)</option>
+                </select>
+              </div>
+              <div>
+                <label class="csss-label">सर्वनाम (Gender)</label>
+                <select id="csssGenderSelect" class="csss-select">
+                  <option value="boy">बालक (He / His)</option>
+                  <option value="girl">बालिका (She / Her)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="csss-card" style="background:#eff6ff; border-color:#bfdbfe;">
+            <div class="csss-card-title">
+              <span>12 MCD परिदृश्य (100% ऑफ़लाइन)</span>
+              <span id="csssVarBadge" class="csss-badge">Var 1/3</span>
+            </div>
+            <select id="csssPresetSelect" class="csss-select">
+              <option value="0">1. FLN हिन्दी पठन व मात्रा सुधार</option>
+              <option value="1">2. गणित संख्या ज्ञान व 2-अंकीय जोड़-घटाव</option>
+              <option value="2">3. अनियमित उपस्थिति से नियमितता</option>
+              <option value="3">4. संकोच दूर व मंच आत्मविश्वास</option>
+              <option value="4">5. बहुभाषी सेतु (क्षेत्रीय बोली सुधार)</option>
+              <option value="5">6. प्रथम पीढ़ी शिक्षार्थी (स्वावलंबी अधिगम)</option>
+              <option value="6">7. एकाग्रता व केंद्रित अधिगम सुधार</option>
+              <option value="7">8. सुंदर लेखन व पेंसिल पकड़</option>
+              <option value="8">9. कला, चित्रकला व समग्र विकास</option>
+              <option value="9">10. सहपाठी नेतृत्व व बडी-लर्निंग</option>
+              <option value="10">11. अंग्रेजी पठन व Phonics प्रगति</option>
+              <option value="11">12. सकारात्मक व्यवहार व कक्षा समायोजन</option>
+            </select>
+            <div class="csss-row">
+              <button type="button" id="csssBtnApplyPreset" class="csss-btn csss-btn-primary" style="flex:1;" onclick="applyCsSsPreset()">✨ CS &amp; SS भरें</button>
+              <button type="button" id="csssBtnShuffle" class="csss-btn csss-btn-soft" onclick="shuffleCsSsPresetVariation()">🔀 बदलें</button>
+              <button type="button" id="csssBtnClear" class="csss-btn csss-btn-danger" onclick="clearActiveCsSsForms()">साफ़</button>
+            </div>
+            <div style="font-size:10.5px; color:#334155; line-height:1.35;">
+              🔒 लॉक किए हुए बॉक्स और लॉक की गई उपस्थिति/FLN सुरक्षित रहेंगे। बॉक्स 5 में कोई भी क्लिनिकल रोग स्वतः नहीं भरा जाता।
+            </div>
+          </div>
+
+          <div class="csss-card">
+            <div class="csss-card-title">
+              <span>🌟 Success Story (ठीक 10 लाइनें)</span>
+              <span id="csssSsBadge" class="csss-badge">0 शब्द • 0 / 10 लाइन</span>
+            </div>
+            <textarea id="csssSsStoryEditor" class="csss-textarea" rows="5" placeholder="सफलता की कहानी यहाँ लिखें — यह नीचे 10 लाइनों (storyLines.0..9) में सुरक्षित फिट होगी..." oninput="handleCsSsStoryEditorInput(this.value)"></textarea>
+            <div class="csss-row">
+              <button type="button" class="csss-btn csss-btn-soft" style="flex:1;" onclick="autoFitCsSsStoryTenLines()">📐 Auto-Fit (10 लाइन)</button>
+              <button type="button" class="csss-btn" id="csssLockSsBtn" onclick="toggleCsSsBoxLock('ss_story')" style="background:#f1f5f9; color:#334155; border:1px solid #cbd5e1;">🔓 Auto</button>
+            </div>
+          </div>
+
+          <div class="csss-row">
+            <button type="button" class="csss-btn csss-btn-soft" style="flex:1;" onclick="switchTab('cs')">📝 CS देखें</button>
+            <button type="button" class="csss-btn csss-btn-soft" style="flex:1;" onclick="switchTab('ss')">🌟 SS देखें</button>
+            <button type="button" class="csss-btn csss-btn-green" style="flex:1;" onclick="printActivePage()">🖨️ प्रिंट</button>
+          </div>
+        </div>
+
+        <!-- TAB 2: 1-CLICK REAL ATTENDANCE & FLN PULL -->
+        <div class="csss-pane" id="csss_pane_realdata">
+          <div class="csss-card" style="background:#ecfdf5; border-color:#a7f3d0;">
+            <div class="csss-card-title" style="color:#065f46;">
+              <span>📅 1-क्लिक असली Attendance भरें</span>
+              <button type="button" class="csss-lock-btn" id="csssLockAttBtn" onclick="toggleCsSsBoxLock('att')">🔓 Auto</button>
+            </div>
+            <div style="font-size:11px; color:#065f46; line-height:1.35;">
+              सीधे इस बच्चे के Attendance रजिस्टर से वास्तविक डेटा लेता है। जून (0 कार्यदिवस) पर <b>—</b> रहेगा (कभी <code>NaN%</code> या <code>0/0</code> नहीं)।
+            </div>
+            <div class="csss-grid-2">
+              <div>
+                <label class="csss-label">फ़ॉर्मेट</label>
+                <select id="csssAttFormatSelect" class="csss-select">
+                  <option value="ratio">दिन/कुल (जैसे 18/22)</option>
+                  <option value="pct">प्रतिशत (जैसे 82%)</option>
+                  <option value="days">केवल उपस्थित (जैसे 18)</option>
+                </select>
+              </div>
+              <div style="display:flex; align-items:flex-end; padding-bottom:4px;">
+                <label style="display:flex; align-items:center; gap:6px; font-size:11px; font-weight:700; cursor:pointer;">
+                  <input type="checkbox" id="csssAttBlankFutureChk" checked>
+                  आने वाले महीने खाली रखें
+                </label>
+              </div>
+            </div>
+            <button type="button" id="csssBtnPullAtt" class="csss-btn csss-btn-green" onclick="pullRealAttendanceIntoCs()">📥 रजिस्टर से असली Attendance भरें</button>
+          </div>
+
+          <div class="csss-card" style="background:#eff6ff; border-color:#bfdbfe;">
+            <div class="csss-card-title">
+              <span>📊 1-क्लिक असली FLN स्तर भरें</span>
+              <button type="button" class="csss-lock-btn" id="csssLockFlnBtn" onclick="toggleCsSsBoxLock('fln')">🔓 Auto</button>
+            </div>
+            <div style="font-size:11px; color:#1e3a8a; line-height:1.35;">
+              FLN 20-तारीख शीट से बच्चे के पहले व नवीनतम स्तर (हिन्दी, गणित, अंग्रेज़ी) को सुरक्षित पढ़ता है (L1→L2 प्रगति सहित)।
+            </div>
+            <button type="button" id="csssBtnPullFln" class="csss-btn csss-btn-primary" onclick="pullRealFlnIntoCs()">📥 रजिस्टर से असली FLN भरें</button>
+          </div>
+
+          <div class="csss-card">
+            <div class="csss-card-title"><span>Success Story क्षेत्र (Field)</span></div>
+            <select id="csssSsFieldPreset" class="csss-select" onchange="applyCsSsFieldPreset(this.value)">
+              <option value="">-- त्वरित क्षेत्र चुनें --</option>
+              <option value="बुनियादी साक्षरता एवं संख्या ज्ञान (FLN)">बुनियादी साक्षरता एवं संख्या ज्ञान (FLN)</option>
+              <option value="नियमित उपस्थिति एवं शैक्षणिक प्रगति">नियमित उपस्थिति एवं शैक्षणिक प्रगति</option>
+              <option value="मंच आत्मविश्वास एवं मौखिक अभिव्यक्ति">मंच आत्मविश्वास एवं मौखिक अभिव्यक्ति</option>
+              <option value="कला, चित्रकला एवं समग्र विकास">कला, चित्रकला एवं समग्र विकास</option>
+              <option value="Foundational Literacy &amp; Numeracy (FLN)">Foundational Literacy &amp; Numeracy (FLN)</option>
+              <option value="Academic Turnaround &amp; Regularity">Academic Turnaround &amp; Regularity</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- TAB 3: BOX-BY-BOX BUILDER + PER-BOX LOCK -->
+        <div class="csss-pane" id="csss_pane_boxes">
+          <div class="csss-card">
+            <div class="csss-card-title">
+              <span>10. Efforts Chips (+Add)</span>
+              <button type="button" class="csss-lock-btn" id="csssLockEffortsBtn" onclick="toggleCsSsBoxLock('efforts')">🔓 Auto</button>
+            </div>
+            <div id="csssEffortChips" style="display:flex; flex-wrap:wrap; gap:5px;"></div>
+          </div>
+          <div id="csssBoxBuilderList" style="display:flex; flex-direction:column; gap:8px;"></div>
+        </div>
+
+        <!-- TAB 4: TYPOGRAPHY, INK, PHOTO FRAMING & OVERLAY PRINT -->
+        <div class="csss-pane" id="csss_pane_style">
+          <div class="csss-card">
+            <div class="csss-card-title"><span>फ़ॉन्ट और इंक (क्लास-स्तर पर सेव)</span></div>
+            <div>
+              <label class="csss-label">फ़ॉन्ट शैली</label>
+              <select id="csssFontSelect" class="csss-select" onchange="updateCsSsStylePref('fontFamily', this.value)">
+                <option value="'Segoe UI', 'Nirmala UI', 'Noto Sans Devanagari', Arial, sans-serif">Clean Sans (ऑफ़लाइन सेफ़)</option>
+                <option value="'Noto Serif', Georgia, 'Nirmala UI', 'Noto Sans Devanagari', serif">Official Print Serif</option>
+                <option value="'Kalam', 'Segoe Print', 'Nirmala UI', 'Noto Sans Devanagari', cursive">Blue Ball-Pen (Kalam)</option>
+                <option value="'Dekko', 'Segoe Print', 'Nirmala UI', 'Noto Sans Devanagari', cursive">Casual Gel Pen (Dekko)</option>
+                <option value="'Caveat', 'Segoe Script', 'Nirmala UI', 'Noto Sans Devanagari', cursive">Cursive Pen (Caveat)</option>
+              </select>
+            </div>
+            <div>
+              <label class="csss-label">इंक रंग</label>
+              <div class="csss-row">
+                <button type="button" class="csss-swatch" data-csss-color="#111111" style="background:#111111;" onclick="updateCsSsStylePref('inkColor', '#111111')" title="Official Black"></button>
+                <button type="button" class="csss-swatch" data-csss-color="#1a3a8a" style="background:#1a3a8a;" onclick="updateCsSsStylePref('inkColor', '#1a3a8a')" title="Royal Ballpoint Blue"></button>
+                <button type="button" class="csss-swatch" data-csss-color="#0d255e" style="background:#0d255e;" onclick="updateCsSsStylePref('inkColor', '#0d255e')" title="Deep Navy Gel"></button>
+                <button type="button" class="csss-swatch" data-csss-color="#1e40af" style="background:#1e40af;" onclick="updateCsSsStylePref('inkColor', '#1e40af')" title="Classic Blue"></button>
+                <input type="color" id="csssCustomInk" value="#111111" onchange="updateCsSsStylePref('inkColor', this.value)" style="width:32px; height:26px; border:1px solid #cbd5e1; border-radius:5px; padding:0; cursor:pointer;">
+              </div>
+            </div>
+            <div>
+              <div class="csss-row" style="justify-content:space-between;"><label class="csss-label">Success Story फ़ॉन्ट साइज</label><span id="csssLblSsSize" style="font-size:11px; font-weight:800;">13px</span></div>
+              <input type="range" id="csssSsSizeSlider" min="9" max="16" step="0.5" value="13" oninput="updateCsSsStylePref('ssSize', parseFloat(this.value))" style="width:100%;">
+            </div>
+            <div>
+              <div class="csss-row" style="justify-content:space-between;"><label class="csss-label">Story लाइन टॉप-ऑफ़सेट</label><span id="csssLblSsOffset" style="font-size:11px; font-weight:800;">0px</span></div>
+              <input type="range" id="csssSsOffsetSlider" min="-4" max="6" step="0.5" value="0" oninput="updateCsSsStylePref('ssOffset', parseFloat(this.value))" style="width:100%;">
+            </div>
+            <label style="display:flex; align-items:center; gap:7px; font-size:11.5px; font-weight:700; cursor:pointer;">
+              <input type="checkbox" id="csssHandwritingChk" onchange="updateCsSsStylePref('handwriting', this.checked)">
+              हल्का नैचुरल हैंडराइटिंग लुक
+            </label>
+          </div>
+
+          <div class="csss-card">
+            <div class="csss-card-title"><span>📷 फोटो फ़्रेमिंग (Zoom / Position)</span></div>
+            <div class="csss-grid-3">
+              <div><label class="csss-label">Zoom</label><input type="range" id="csssPhotoZoom" min="1" max="2.2" step="0.05" value="1" oninput="updateCsSsStylePref('photoZoom', parseFloat(this.value))" style="width:100%;"></div>
+              <div><label class="csss-label">Pos X</label><input type="range" id="csssPhotoX" min="0" max="100" step="1" value="50" oninput="updateCsSsStylePref('photoX', parseInt(this.value,10))" style="width:100%;"></div>
+              <div><label class="csss-label">Pos Y</label><input type="range" id="csssPhotoY" min="0" max="100" step="1" value="50" oninput="updateCsSsStylePref('photoY', parseInt(this.value,10))" style="width:100%;"></div>
+            </div>
+          </div>
+
+          <div class="csss-card" style="background:#fffbeb; border-color:#fcd34d;">
+            <div class="csss-card-title" style="color:#92400e;"><span>🖨️ Pre-Printed Form Overlay Print</span></div>
+            <label style="display:flex; align-items:flex-start; gap:7px; font-size:11.5px; font-weight:700; cursor:pointer; color:#78350f;">
+              <input type="checkbox" id="csssOverlayModeChk" onchange="updateCsSsStylePref('overlayMode', this.checked)" style="margin-top:2px;">
+              <span>प्रिंट में फॉर्म का बैकग्राउंड छिपाएँ (सिर्फ़ भरा हुआ टेक्स्ट छपे)</span>
+            </label>
+            <div class="csss-grid-2">
+              <div>
+                <div class="csss-row" style="justify-content:space-between;"><label class="csss-label">Left Offset (mm)</label><span id="csssLblOx" style="font-size:10.5px; font-weight:800;">0mm</span></div>
+                <input type="range" id="csssOverlayX" min="-10" max="10" step="0.5" value="0" oninput="updateCsSsStylePref('overlayXMm', parseFloat(this.value))" style="width:100%;">
+              </div>
+              <div>
+                <div class="csss-row" style="justify-content:space-between;"><label class="csss-label">Top Offset (mm)</label><span id="csssLblOy" style="font-size:10.5px; font-weight:800;">0mm</span></div>
+                <input type="range" id="csssOverlayY" min="-10" max="10" step="0.5" value="0" oninput="updateCsSsStylePref('overlayYMm', parseFloat(this.value))" style="width:100%;">
+              </div>
+            </div>
+            <button type="button" class="csss-btn csss-btn-soft" onclick="resetCsSsStylePrefs()">↺ डिफ़ॉल्ट स्टाइल रीसेट करें</button>
+          </div>
+        </div>
+      </div>
+    </aside>
 
     <!-- TAB 6: ANNEXURE CB -->
     <div class="tab-pane" id="tab_cb">
@@ -4974,7 +5465,7 @@
             <label style="display:block; font-weight:800; color:#1e293b; margin-bottom:4px; font-size:12.5px;">
               📅 नाम कटने / SLC की तारीख (Exit Date):
             </label>
-            <input type="text" id="slcExitDateInput" placeholder="" 
+            <input type="text" id="slcExitDateInput" placeholder="DD/MM/YYYY" oninput="syncSlcLastActiveDateFromInput()" onchange="syncSlcLastActiveDateFromInput()"
                    style="width:100%; padding:6px 10px; font-size:13px; font-weight:700; border:1.5px solid #cbd5e1; border-radius:5px; box-sizing:border-box;">
           </div>
 
@@ -5801,6 +6292,90 @@ function isStudentEnrolledInMonth(student, year, monthIdx) {
   }
 
   return true;
+}
+
+function isStudentVisibleInAttendanceMonth(student, year, monthIdx) {
+  if (!student) return false;
+  if (student.status === 'slc') {
+    const slcDt = parseStandardDate(student.slcDate);
+    if (!slcDt) return false;
+    const monthStart = new Date(year, monthIdx, 1).getTime();
+    const slcMs = new Date(slcDt.getFullYear(), slcDt.getMonth(), slcDt.getDate()).getTime();
+    // Same month as SLC (or before SLC month): visible! Next month onwards: hidden!
+    if (slcMs < monthStart) return false;
+  }
+  return true;
+}
+
+function isFlnCellLockedForSlc(student, globalDateIdx, flnDateStr) {
+  if (!student || student.status !== 'slc') return false;
+  const slcDt = parseStandardDate(student.slcDate);
+  const flnDt = parseStandardDate(flnDateStr || '');
+  if (slcDt && flnDt) {
+    const sMs = new Date(slcDt.getFullYear(), slcDt.getMonth(), slcDt.getDate()).getTime();
+    const fMs = new Date(flnDt.getFullYear(), flnDt.getMonth(), flnDt.getDate()).getTime();
+    // Locked ON and AFTER SLC date; unlocked & preserved BEFORE SLC date
+    return fMs >= sMs;
+  }
+  if (student.slcLastActiveDateIdx !== undefined && student.slcLastActiveDateIdx !== null && student.slcLastActiveDateIdx !== '') {
+    return globalDateIdx > parseInt(student.slcLastActiveDateIdx, 10);
+  }
+  return true;
+}
+
+function remapRowKeysByIndexMap(indexMap) {
+  if (!indexMap || typeof indexMap !== 'object') return;
+  let moved = false;
+  Object.keys(indexMap).forEach(oldKey => {
+    if (parseInt(oldKey, 10) !== indexMap[oldKey]) moved = true;
+  });
+  if (!moved) return;
+
+  // 1. Remap DB.attendance atomically
+  if (DB.attendance && typeof DB.attendance === 'object') {
+    Object.keys(DB.attendance).forEach(mKey => {
+      const mAtt = DB.attendance[mKey];
+      if (!mAtt || typeof mAtt !== 'object') return;
+      const nextAtt = {};
+      Object.keys(mAtt).forEach(k => {
+        const m = k.match(/^s_(\d+)_(.*)$/);
+        if (m && indexMap[m[1]] !== undefined) {
+          nextAtt[`s_${indexMap[m[1]]}_${m[2]}`] = mAtt[k];
+        } else {
+          nextAtt[k] = mAtt[k];
+        }
+      });
+      DB.attendance[mKey] = nextAtt;
+    });
+  }
+
+  // 2. Remap DB.flnSheetScores atomically
+  if (DB.flnSheetScores && typeof DB.flnSheetScores === 'object') {
+    const nextFln = {};
+    Object.keys(DB.flnSheetScores).forEach(k => {
+      const m = k.match(/^s_(\d+)_(.*)$/);
+      if (m && indexMap[m[1]] !== undefined) {
+        nextFln[`s_${indexMap[m[1]]}_${m[2]}`] = DB.flnSheetScores[k];
+      } else {
+        nextFln[k] = DB.flnSheetScores[k];
+      }
+    });
+    DB.flnSheetScores = nextFln;
+  }
+
+  // 3. Remap DB.resultScores atomically
+  if (DB.resultScores && typeof DB.resultScores === 'object') {
+    const nextRes = {};
+    Object.keys(DB.resultScores).forEach(k => {
+      const m = k.match(/^res_([^_]+)_s_(\d+)_(.*)$/);
+      if (m && indexMap[m[2]] !== undefined) {
+        nextRes[`res_${m[1]}_s_${indexMap[m[2]]}_${m[3]}`] = DB.resultScores[k];
+      } else {
+        nextRes[k] = DB.resultScores[k];
+      }
+    });
+    DB.resultScores = nextRes;
+  }
 }
 
 // 📅 SESSION-AWARE BOUNDS (Dynamic — reads from DB.classSettings.session)
@@ -8812,12 +9387,22 @@ function createNewStudent(rollNo) {
 
 /* ================= SORT & REFRESH STUDENT DROPDOWN WITH LIVE SEARCH ================= */
 function sortStudentsByRoll() {
-  DB.students.sort((a, b) => {
-    const numA = parseInt(a.rollNo, 10);
-    const numB = parseInt(b.rollNo, 10);
-    if (!isNaN(numA) && !isNaN(numB)) return numA - numB;
-    return (a.rollNo || '').localeCompare(b.rollNo || '');
+  if (!DB.students || DB.students.length <= 1) return;
+  const tagged = DB.students.map((s, oldIdx) => ({ s, oldIdx }));
+  tagged.sort((x, y) => {
+    const numA = parseInt(x.s && x.s.rollNo, 10);
+    const numB = parseInt(y.s && y.s.rollNo, 10);
+    if (!isNaN(numA) && !isNaN(numB)) {
+      if (numA !== numB) return numA - numB;
+      return x.oldIdx - y.oldIdx;
+    }
+    const cmp = ((x.s && x.s.rollNo) || '').localeCompare((y.s && y.s.rollNo) || '');
+    return cmp !== 0 ? cmp : (x.oldIdx - y.oldIdx);
   });
+  const indexMap = {};
+  tagged.forEach((item, newIdx) => { indexMap[item.oldIdx] = newIdx; });
+  DB.students = tagged.map(item => item.s);
+  remapRowKeysByIndexMap(indexMap);
 }
 
 
@@ -8825,9 +9410,10 @@ function sortStudentsByRoll() {
 /* ================= 📋 SMART MULTI-CELL EXCEL PASTE & KEYBOARD ARROW NAVIGATION ================= */
 function handleGridKeyNavigation(e, gridName, row, col) {
   const maxRows = Math.max(60, (typeof DB !== 'undefined' && DB.students) ? DB.students.length : 60);
+  let minCol = 0;
   let maxCols = 5;
   if (gridName === 'master') maxCols = 5;
-  else if (gridName === 'result') maxCols = 7;
+  else if (gridName === 'result') { minCol = 2; maxCols = 7; }
   else if (gridName === 'fln' || gridName === 'fln-p2') {
     let count = 7;
     if (typeof currentFlnPart !== 'undefined') {
@@ -8839,42 +9425,48 @@ function handleGridKeyNavigation(e, gridName, row, col) {
 
   let nextRow = row;
   let nextCol = col;
+  let rowDir = 0;
 
   if (e.key === 'Enter' || e.key === 'ArrowDown') {
     e.preventDefault();
     if (e.shiftKey) {
       nextRow = Math.max(0, row - 1);
+      rowDir = -1;
     } else {
       nextRow = Math.min(maxRows - 1, row + 1);
+      rowDir = 1;
     }
   } else if (e.key === 'ArrowUp') {
     e.preventDefault();
     nextRow = Math.max(0, row - 1);
+    rowDir = -1;
   } else if (e.key === 'ArrowRight') {
     if (col < maxCols - 1) {
       e.preventDefault();
       nextCol = col + 1;
     }
   } else if (e.key === 'ArrowLeft') {
-    if (col > 0) {
+    if (col > minCol) {
       e.preventDefault();
       nextCol = col - 1;
     }
   } else if (e.key === 'Tab') {
     e.preventDefault();
     if (e.shiftKey) {
-      if (col > 0) {
+      if (col > minCol) {
         nextCol = col - 1;
       } else if (row > 0) {
         nextRow = row - 1;
         nextCol = maxCols - 1;
+        rowDir = -1;
       }
     } else {
       if (col < maxCols - 1) {
         nextCol = col + 1;
       } else if (row < maxRows - 1) {
         nextRow = row + 1;
-        nextCol = 0;
+        nextCol = minCol;
+        rowDir = 1;
       }
     }
   } else {
@@ -8882,7 +9474,16 @@ function handleGridKeyNavigation(e, gridName, row, col) {
   }
 
   const selector = `input[data-grid="${gridName}"][data-row="${nextRow}"][data-col="${nextCol}"]`;
-  const nextInput = document.querySelector(selector);
+  let nextInput = document.querySelector(selector);
+  // Skip missing/hidden rows (e.g., SLC students excluded from Result table) cleanly
+  if (!nextInput && rowDir !== 0) {
+    let probe = nextRow + rowDir;
+    while (probe >= 0 && probe < maxRows) {
+      nextInput = document.querySelector(`input[data-grid="${gridName}"][data-row="${probe}"][data-col="${nextCol}"]`);
+      if (nextInput) break;
+      probe += rowDir;
+    }
+  }
   if (nextInput) {
     nextInput.focus({ preventScroll: false });
     try {
@@ -9029,6 +9630,10 @@ function handleFlnGridPaste(e, startRow, startCol) {
           const dateOffset = Math.floor(dSubIdx / 3);
           const subKey = ['h', 'm', 'e'][dSubIdx % 3];
           const globalDateIdx = startIndex + dateOffset + 1;
+          const dateEntry = (DB.flnSheetDates && DB.flnSheetDates[globalDateIdx - 1]) || null;
+          if (typeof isFlnCellLockedForSlc === 'function' && isFlnCellLockedForSlc(DB.students[targetRow], globalDateIdx, dateEntry && dateEntry.defaultDate)) {
+            return;
+          }
           const scoreKey = `s_${targetRow}_d_${globalDateIdx}_${subKey}`;
           DB.flnSheetScores[scoreKey] = val;
         }
@@ -9692,10 +10297,28 @@ function openStudentSlcModal(studentIdx) {
     const mm = String(today.getMonth() + 1).padStart(2, '0');
     const yyyy = today.getFullYear();
     dateInp.value = `${dd}/${mm}/${yyyy}`;
+    syncSlcLastActiveDateFromInput();
   }
 
   const m = document.getElementById('studentSlcModal');
   if (m) m.style.display = 'flex';
+}
+
+function syncSlcLastActiveDateFromInput() {
+  const dateInp = document.getElementById('slcExitDateInput');
+  const sel = document.getElementById('slcLastActiveDateSelect');
+  if (!dateInp || !sel || !DB.flnSheetDates) return;
+  const slcDt = parseStandardDate(dateInp.value.trim());
+  if (!slcDt) return;
+  const slcMs = new Date(slcDt.getFullYear(), slcDt.getMonth(), slcDt.getDate()).getTime();
+  let lastActive = 0;
+  for (let i = 0; i < DB.flnSheetDates.length; i++) {
+    const dDt = parseStandardDate(DB.flnSheetDates[i] && DB.flnSheetDates[i].defaultDate);
+    if (dDt && new Date(dDt.getFullYear(), dDt.getMonth(), dDt.getDate()).getTime() < slcMs) {
+      lastActive = i + 1;
+    }
+  }
+  sel.value = String(lastActive > 0 ? lastActive : 1);
 }
 
 function closeStudentSlcModal() {
@@ -9707,28 +10330,32 @@ function closeStudentSlcModal() {
 /* ================= 🧹 COMPACT STUDENTS ROSTER (NO EMPTY GAPS) ================= */
 function compactStudentsRoster() {
   if (!DB.students || DB.students.length === 0) return;
-  
+
   const filled = [];
   const empty = [];
-  
-  DB.students.forEach(s => {
+
+  DB.students.forEach((s, oldIdx) => {
     if (!s) return;
-    const hasData = (s.studentName && s.studentName.trim().length > 0) || 
-                    (s.admissionNo && s.admissionNo.trim().length > 0) || 
+    const hasData = (s.studentName && s.studentName.trim().length > 0) ||
+                    (s.admissionNo && s.admissionNo.trim().length > 0) ||
                     s.status === 'slc';
     if (hasData) {
-      filled.push(s);
+      filled.push({ s, oldIdx });
     } else {
-      empty.push(s);
+      empty.push({ s, oldIdx });
     }
   });
-  
-  // Filled students first, then empty slots
-  DB.students = filled.concat(empty);
+
+  const combined = filled.concat(empty);
+  const indexMap = {};
+  combined.forEach((item, newIdx) => { indexMap[item.oldIdx] = newIdx; });
+  remapRowKeysByIndexMap(indexMap);
+
+  DB.students = combined.map(item => item.s);
   while (DB.students.length < 60) {
     DB.students.push(createNewStudent(DB.students.length + 1));
   }
-  
+
   recalcActiveRollNumbers();
 }
 
@@ -9756,19 +10383,26 @@ function applyStudentSlcFromModal() {
   if (isNaN(studentIdx) || !DB.students || !DB.students[studentIdx]) return;
 
   const st = DB.students[studentIdx];
-  const exitDate = document.getElementById('slcExitDateInput').value.trim() || '18/08/2026';
-  const lastActiveDateIdx = parseInt(document.getElementById('slcLastActiveDateSelect').value, 10) || 6;
-
-  // 📅 SESSION VALIDATION: SLC date must be within current session
-  const slcDt = parseStandardDate(exitDate);
-  if (slcDt) {
-    const bounds = getSessionBounds();
-    const slcMs = slcDt.getTime();
-    if (slcMs < bounds.start.getTime() || slcMs > bounds.end.getTime()) {
-      showAlert(`⚠️ SLC तारीख "${exitDate}" सत्र ${bounds.sessionStr} (${bounds.startYear} अप्रैल - ${bounds.endYear} मार्च) के बाहर है!\\n\\nकृपया सही तारीख दर्ज करें।`);
-      return;
-    }
+  const exitDate = document.getElementById('slcExitDateInput').value.trim();
+  if (!exitDate) {
+    showAlert('⚠️ कृपया नाम कटने / SLC की सही तारीख (DD/MM/YYYY) दर्ज करें!');
+    return;
   }
+
+  // 📅 SESSION VALIDATION: SLC date must be valid and within current session
+  const slcDt = parseStandardDate(exitDate);
+  if (!slcDt) {
+    showAlert(`⚠️ अमान्य SLC तारीख "${exitDate}"! कृपया DD/MM/YYYY फॉर्मेट में सही तारीख भरें।`);
+    return;
+  }
+  const bounds = getSessionBounds();
+  const slcMs = slcDt.getTime();
+  if (slcMs < bounds.start.getTime() || slcMs > bounds.end.getTime()) {
+    showAlert(`⚠️ SLC तारीख "${exitDate}" सत्र ${bounds.sessionStr} (${bounds.startYear} अप्रैल - ${bounds.endYear} मार्च) के बाहर है!\\n\\nकृपया सही तारीख दर्ज करें।`);
+    return;
+  }
+
+  const lastActiveDateIdx = parseInt(document.getElementById('slcLastActiveDateSelect').value, 10) || 0;
 
   pushHistory();
 
@@ -10261,6 +10895,8 @@ function jumpToStudentForm(studentIdx, targetTab) {
 
   updatePhotoViews();
   updateStudentNavBanner();
+  if (typeof applyCsSsStylePrefs === 'function') applyCsSsStylePrefs();
+  if (typeof syncCsSsStudioFromActiveStudent === 'function') syncCsSsStudioFromActiveStudent();
   saveDBDirect();
   
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -10395,22 +11031,32 @@ function updateStudentNavBanner() {
 
 function navigatePrevStudent() {
   if (!DB.students || DB.students.length === 0) return;
-  sortStudentsByRoll();
-  let curIdx = DB.students.findIndex(s => s.id === DB.activeStudentId);
-  if (curIdx <= 0) curIdx = DB.students.length - 1;
-  else curIdx--;
-  
-  jumpToStudentForm(curIdx, DB.activeTab || 'cover');
+  const ordered = DB.students.map((s, idx) => ({ s, idx })).sort((a, b) => {
+    const nA = parseInt(a.s && a.s.rollNo, 10);
+    const nB = parseInt(b.s && b.s.rollNo, 10);
+    if (!isNaN(nA) && !isNaN(nB) && nA !== nB) return nA - nB;
+    return a.idx - b.idx;
+  });
+  let pos = ordered.findIndex(item => item.s && item.s.id === DB.activeStudentId);
+  if (pos <= 0) pos = ordered.length - 1;
+  else pos--;
+
+  jumpToStudentForm(ordered[pos].idx, DB.activeTab || 'cover');
 }
 
 function navigateNextStudent() {
   if (!DB.students || DB.students.length === 0) return;
-  sortStudentsByRoll();
-  let curIdx = DB.students.findIndex(s => s.id === DB.activeStudentId);
-  if (curIdx === -1 || curIdx >= DB.students.length - 1) curIdx = 0;
-  else curIdx++;
-  
-  jumpToStudentForm(curIdx, DB.activeTab || 'cover');
+  const ordered = DB.students.map((s, idx) => ({ s, idx })).sort((a, b) => {
+    const nA = parseInt(a.s && a.s.rollNo, 10);
+    const nB = parseInt(b.s && b.s.rollNo, 10);
+    if (!isNaN(nA) && !isNaN(nB) && nA !== nB) return nA - nB;
+    return a.idx - b.idx;
+  });
+  let pos = ordered.findIndex(item => item.s && item.s.id === DB.activeStudentId);
+  if (pos === -1 || pos >= ordered.length - 1) pos = 0;
+  else pos++;
+
+  jumpToStudentForm(ordered[pos].idx, DB.activeTab || 'cover');
 }
 function handleMasterNameInput(studentIdx, newName) {
   while (DB.students.length <= studentIdx) {
@@ -10751,10 +11397,13 @@ function copyAttendanceForExcel() {
   let tsv = headers.join('\t') + '\n';
   let copiedCount = 0;
 
+  let monthDisplayRoll = 0;
   (DB.students || []).forEach((std, r) => {
     if (!std || !std.studentName || !std.studentName.trim()) return;
+    if (!isStudentVisibleInAttendanceMonth(std, info.year, info.monthIdx)) return;
+    monthDisplayRoll++;
     copiedCount++;
-    const rNo = std.status === 'slc' ? (std.frozenRollNo || std.rollNo || (r + 1)) : (std.rollNo || (r + 1));
+    const rNo = std.status === 'slc' ? ('SLC-' + monthDisplayRoll) : String(monthDisplayRoll);
     const row = [
       rNo,
       std.admissionNo || '',
@@ -13099,11 +13748,12 @@ function renderFlnAssessmentSheet() {
         const colIdxM = 2 + i * 3;
         const colIdxE = 3 + i * 3;
 
-        if (isSlcRow) {
+        const isLockedCell = isSlcRow && isFlnCellLockedForSlc(std, globalIdx, d.defaultDate);
+        if (isLockedCell) {
           html += `
-            <td style="background:#fee2e2;"><input type="text" value="${vH}" disabled readonly style="font-size:12.5px; font-weight:800; color:#991b1b; width:100%; text-align:center; border:none; background:transparent; cursor:not-allowed;" title="SLC (नाम कटा) - संपादन अवरुद्ध"></td>
-            <td style="background:#fee2e2;"><input type="text" value="${vM}" disabled readonly style="font-size:12.5px; font-weight:800; color:#991b1b; width:100%; text-align:center; border:none; background:transparent; cursor:not-allowed;" title="SLC (नाम कटा) - संपादन अवरुद्ध"></td>
-            <td style="background:#fee2e2;"><input type="text" value="${vE}" disabled readonly style="font-size:12.5px; font-weight:800; color:#991b1b; width:100%; text-align:center; border:none; background:transparent; cursor:not-allowed;" title="SLC (नाम कटा) - संपादन अवरुद्ध"></td>
+            <td style="background:#fee2e2;"><input type="text" value="${vH}" disabled readonly style="font-size:12.5px; font-weight:800; color:#991b1b; width:100%; text-align:center; border:none; background:transparent; cursor:not-allowed;" title="SLC (${std.slcDate || ''}) से अवरुद्ध — संपादन बंद"></td>
+            <td style="background:#fee2e2;"><input type="text" value="${vM}" disabled readonly style="font-size:12.5px; font-weight:800; color:#991b1b; width:100%; text-align:center; border:none; background:transparent; cursor:not-allowed;" title="SLC (${std.slcDate || ''}) से अवरुद्ध — संपादन बंद"></td>
+            <td style="background:#fee2e2;"><input type="text" value="${vE}" disabled readonly style="font-size:12.5px; font-weight:800; color:#991b1b; width:100%; text-align:center; border:none; background:transparent; cursor:not-allowed;" title="SLC (${std.slcDate || ''}) से अवरुद्ध — संपादन बंद"></td>
           `;
         } else {
           const sVH = (typeof escapeHtml === 'function') ? escapeHtml(vH) : vH;
@@ -13494,7 +14144,7 @@ function autoSyncFlnToClassBoard(specifiedDateIdx) {
   }
 
   // 1. Determine Assessment Date & Month-Year String
-  const dateObj = (DB.flnSheetDates || []).find(d => d.idx === activeDateIdx);
+  const dateObj = (DB.flnSheetDates || []).find(d => d && d.idx === activeDateIdx) || (DB.flnSheetDates && DB.flnSheetDates[activeDateIdx - 1]) || null;
   const dateStr = (dateObj && dateObj.defaultDate) ? dateObj.defaultDate : '';
   const dt = dateStr ? (parseStandardDate(dateStr) || new Date()) : new Date();
 
@@ -13512,6 +14162,8 @@ function autoSyncFlnToClassBoard(specifiedDateIdx) {
   };
 
   for (let r = 0; r < totalRows; r++) {
+    const stdFln = (DB.students && DB.students[r]) ? DB.students[r] : null;
+    if (isFlnCellLockedForSlc(stdFln, activeDateIdx, dateStr)) continue;
     const vH = (DB.flnSheetScores && DB.flnSheetScores[`s_${r}_d_${activeDateIdx}_h`]) || '';
     const vM = (DB.flnSheetScores && DB.flnSheetScores[`s_${r}_d_${activeDateIdx}_m`]) || '';
     const vE = (DB.flnSheetScores && DB.flnSheetScores[`s_${r}_d_${activeDateIdx}_e`]) || '';
@@ -13597,6 +14249,13 @@ let flnSyncDebounceTimer = null;
 
 function handleFlnScoreChange(scoreKey, val) {
   if (!DB.flnSheetScores) DB.flnSheetScores = {};
+  const km = String(scoreKey || '').match(/^s_(\d+)_d_(\d+)_([hme])$/);
+  if (km && DB.students) {
+    const rIdx = parseInt(km[1], 10);
+    const dIdx = parseInt(km[2], 10);
+    const dEntry = (DB.flnSheetDates && DB.flnSheetDates[dIdx - 1]) || null;
+    if (isFlnCellLockedForSlc(DB.students[rIdx], dIdx, dEntry && dEntry.defaultDate)) return;
+  }
   const cleanVal = (val || '').trim().toUpperCase();
   DB.flnSheetScores[scoreKey] = cleanVal;
   if (typeof window !== 'undefined') {
@@ -13657,12 +14316,13 @@ function renderExactFlnSummaryFooter(footP2, currentDates, startIndex, totalRows
         Total No. of Students =&gt;
       </td>`;
     }
-    footHtml += `<td class="fln-sticky-name" style="border:1.5px solid #000; font-weight:800; background:#f1f5f9; text-align:right; padding-right:8px; font-size:11.5px; position:sticky; left:30px; z-index:10; border-right:2px solid #0284c7 !important;">${lvl.label}</td>`;
+    footHtml += `<td class="fln-sticky-name" style="border:1.5px solid #000; font-weight:800; background:#f1f5f9; text-align:right; padding-right:8px; font-size:11.5px; position:sticky; left:36px; z-index:10;">${lvl.label}</td>`;
 
     currentDates.forEach((d, i) => {
       const globalIdx = startIndex + i + 1;
       let countH = 0, countM = 0, countE = 0;
       for (let r = 0; r < totalRows; r++) {
+        if (isFlnCellLockedForSlc(DB.students && DB.students[r], globalIdx, d && d.defaultDate)) continue;
         if (DB.flnSheetScores[`s_${r}_d_${globalIdx}_h`] === lvl.key) countH++;
         if (DB.flnSheetScores[`s_${r}_d_${globalIdx}_m`] === lvl.key) countM++;
         if (DB.flnSheetScores[`s_${r}_d_${globalIdx}_e`] === lvl.key) countE++;
@@ -13676,11 +14336,12 @@ function renderExactFlnSummaryFooter(footP2, currentDates, startIndex, totalRows
 
   // Long Absent Row (Calculates count of A, AB, LA)
   footHtml += `<tr style="height:17px;">
-    <td class="fln-sticky-name" style="border:1.5px solid #000; font-weight:800; background:#f1f5f9; text-align:right; padding-right:8px; font-size:11px; color:#b91c1c; position:sticky; left:30px; z-index:10; border-right:2px solid #0284c7 !important;">LONG ABSENT</td>`;
+    <td class="fln-sticky-name" style="border:1.5px solid #000; font-weight:800; background:#f1f5f9; text-align:right; padding-right:8px; font-size:11px; color:#b91c1c; position:sticky; left:36px; z-index:10;">LONG ABSENT</td>`;
   currentDates.forEach((d, i) => {
     const globalIdx = startIndex + i + 1;
     let absH = 0, absM = 0, absE = 0;
     for (let r = 0; r < totalRows; r++) {
+      if (isFlnCellLockedForSlc(DB.students && DB.students[r], globalIdx, d && d.defaultDate)) continue;
       const vH = DB.flnSheetScores[`s_${r}_d_${globalIdx}_h`];
       const vM = DB.flnSheetScores[`s_${r}_d_${globalIdx}_m`];
       const vE = DB.flnSheetScores[`s_${r}_d_${globalIdx}_e`];
@@ -13696,11 +14357,12 @@ function renderExactFlnSummaryFooter(footP2, currentDates, startIndex, totalRows
 
   // Total Row = Exactly (L1 + L2 + L3 + L4 + L5 + LONG ABSENT) dynamically calculated for that specific column!
   footHtml += `<tr style="background:#e2e8f0; height:18px;">
-    <td class="fln-sticky-name" style="border:1.5px solid #000; font-weight:900; text-align:right; padding-right:8px; font-size:11.5px; position:sticky; left:30px; z-index:10; border-right:2px solid #0284c7 !important;">TOTAL</td>`;
+    <td class="fln-sticky-name" style="border:1.5px solid #000; font-weight:900; text-align:right; padding-right:8px; font-size:11.5px; position:sticky; left:36px; z-index:10;">TOTAL</td>`;
   currentDates.forEach((d, i) => {
     const globalIdx = startIndex + i + 1;
     let totalH = 0, totalM = 0, totalE = 0;
     for (let r = 0; r < totalRows; r++) {
+      if (isFlnCellLockedForSlc(DB.students && DB.students[r], globalIdx, d && d.defaultDate)) continue;
       const vH = DB.flnSheetScores[`s_${r}_d_${globalIdx}_h`];
       const vM = DB.flnSheetScores[`s_${r}_d_${globalIdx}_m`];
       const vE = DB.flnSheetScores[`s_${r}_d_${globalIdx}_e`];
@@ -14483,6 +15145,7 @@ function renderAttendanceRegister() {
 
   let totalBoysAttSum = 0;
   let totalGirlsAttSum = 0;
+  let monthDisplayRoll = 0;
 
   for (let r = 0; r < totalRows; r++) {
     const std = DB.students[r];
@@ -14490,7 +15153,14 @@ function renderAttendanceRegister() {
 
     const hasName = Boolean((std.studentName && std.studentName.trim().length > 0) || (std.admissionNo && std.admissionNo.trim().length > 0));
     const isSlc = (std.status === 'slc');
-    const rNo = isSlc ? (std.frozenRollNo || std.rollNo || (r + 1)) : ((std.rollNo) ? std.rollNo : (r + 1));
+
+    // Exact SLC monthly visibility:
+    // - Same month as SLC (and prior months): visible & roll kept (locked from SLC date onwards)
+    // - Next month onwards after SLC month: completely hidden, active students re-numbered dynamically without shifting DB indices!
+    if (hasName && !isStudentVisibleInAttendanceMonth(std, info.year, info.monthIdx)) continue;
+
+    monthDisplayRoll++;
+    const rNo = isSlc ? ('🔒 ' + monthDisplayRoll) : String(monthDisplayRoll);
     const sId = std.studentId || '';
     const name = std.studentName || '';
     const admn = std.admissionNo || '';
@@ -14516,7 +15186,7 @@ function renderAttendanceRegister() {
 
         if (hasName && !isActiveThisDay) {
           const admDtObj = parseStandardDate(std.admissionDate || '');
-          const isPreAdm = admDtObj && (new Date(dt.getFullYear(), dt.getMonth(), dt.getDate()).getTime() < new Date(admDtObj.getFullYear(), admDtObj.getMonth(), admDtObj.getDate()).getTime());
+          const isPreAdm = admDtObj && (new Date(dt.getFullYear(), dt.getMonth(), dt.getDate()).getTime() <= new Date(admDtObj.getFullYear(), admDtObj.getMonth(), admDtObj.getDate()).getTime());
           
           if (isPreAdm) {
             dayCellsHtml += `<td colspan="2" style="background:#f1f5f9; color:#94a3b8; font-size:10px; cursor:not-allowed;" title="दाखिले से पूर्व (Not Enrolled)">-</td>`;
@@ -14788,6 +15458,14 @@ function handleAttendanceSessionInput(row, day, sessionIdx, rawVal) {
   if (!DB.attendance) DB.attendance = {};
   if (!DB.attendance[currentAttendanceMonth]) DB.attendance[currentAttendanceMonth] = {};
 
+  const infoAtt = ATT_MONTH_INFO[currentAttendanceMonth] || ATT_MONTH_INFO.apr;
+  const stdAtt = (DB.students && DB.students[row]) ? DB.students[row] : null;
+  if (stdAtt && stdAtt.studentName && stdAtt.studentName.trim()) {
+    if (!isStudentActiveOnDate(stdAtt, new Date(infoAtt.year, infoAtt.monthIdx, day))) {
+      return;
+    }
+  }
+
   let clean = rawVal.trim().toUpperCase();
   if (clean === '1' || clean === 'P' || clean === 'PRESENT') clean = 'P';
   else if (clean === '0' || clean === 'A' || clean === 'ABSENT') clean = 'A';
@@ -14970,6 +15648,8 @@ function renderAllViews() {
 
   updatePhotoViews();
   updateStudentNavBanner();
+  if (typeof applyCsSsStylePrefs === 'function') applyCsSsStylePrefs();
+  if (typeof syncCsSsStudioFromActiveStudent === 'function') syncCsSsStudioFromActiveStudent();
 
   renderPlannerGrid();
   renderDiaryGrid();
@@ -15214,14 +15894,19 @@ function updatePhotoViews() {
     { key: 'ss', url: (st && st.ss && st.ss.photo) || unifiedPhoto }
   ];
 
+  const activePhotoPrefs = (DB && DB.classSettings && DB.classSettings.csSsStylePrefs) || null;
   targets.forEach(t => {
     const target = t.key;
     const photoUrl = t.url;
     const slot = document.getElementById('slot_' + target);
     if (slot) {
       if (photoUrl) {
+        const z = (target === 'ss' && activePhotoPrefs && Number(activePhotoPrefs.photoZoom)) ? Number(activePhotoPrefs.photoZoom) : 1;
+        const px = (target === 'ss' && activePhotoPrefs && activePhotoPrefs.photoX !== undefined) ? Number(activePhotoPrefs.photoX) : 50;
+        const py = (target === 'ss' && activePhotoPrefs && activePhotoPrefs.photoY !== undefined) ? Number(activePhotoPrefs.photoY) : 50;
+        const imgExtra = (target === 'ss') ? ` object-position:${px}% ${py}%; transform:scale(${z}); transform-origin:center center;` : '';
         slot.innerHTML = `
-          <img src="${photoUrl}" style="width:100%; height:100%; object-fit:cover; display:block; border-radius:3px;">
+          <img src="${photoUrl}" style="width:100%; height:100%; object-fit:cover; display:block; border-radius:3px;${imgExtra}">
           <div class="photo-actions no-print">
             <button type="button" class="photo-btn" onclick="uploadPhoto('${target}')">🔄 बदलें</button>
             <button type="button" class="photo-btn del del-photo-btn" onclick="removePhoto(event, '${target}')">❌ हटाएं</button>
@@ -15792,6 +16477,8 @@ function switchTab(tabId) {
 
   updatePhotoViews();
   updateStudentNavBanner();
+  if (typeof applyCsSsStylePrefs === 'function') applyCsSsStylePrefs();
+  if (typeof syncCsSsStudioFromActiveStudent === 'function') syncCsSsStudioFromActiveStudent();
 
   if (tabId === 'master_roster') renderMasterRosterTable();
   else if (tabId === 'attendance') renderAttendanceRegister();
@@ -16140,6 +16827,7 @@ function _replaceInputsForCanvasClone(origRoot, clonedRoot) {
     div.style.fontSize = orig.style.fontSize || cs.fontSize || '13px';
     div.style.fontWeight = cs.fontWeight || '700';
     div.style.color = cs.color || '#111111';
+    div.style.opacity = cs.opacity || '1';
     div.style.letterSpacing = cs.letterSpacing || 'normal';
     div.style.lineHeight = isTextarea ? '1.42' : '1.38';
     div.style.padding = cs.padding || '0 3px 2px 3px';
@@ -17571,9 +18259,12 @@ function exportAttendanceToExcel() {
   }
   csv += `,Total_Present\n`;
 
+  let monthDisplayRoll = 0;
   (DB.students || []).forEach((std, r) => {
     if (!std || !std.studentName) return;
-    const rNo = std.rollNo || (r + 1);
+    if (!isStudentVisibleInAttendanceMonth(std, info.year, info.monthIdx)) return;
+    monthDisplayRoll++;
+    const rNo = std.status === 'slc' ? ('SLC-' + monthDisplayRoll) : String(monthDisplayRoll);
     const adm = (std.admissionNo || '').replace(/,/g, ' ');
     const sId = (std.studentId || '').replace(/,/g, ' ');
     const sName = (std.studentName || '').replace(/,/g, ' ');
@@ -18300,64 +18991,69 @@ function renderResultTable() {
 
         <!-- Hindi -->
         <td>
-          <input type="text" value="${val_h}" 
+          <input type="text" inputmode="decimal" value="${val_h}" 
             data-grid="result" data-row="${origIdx}" data-col="2"
+            onfocus="this.select()"
             onkeydown="handleGridKeyNavigation(event, 'result', ${origIdx}, 2)"
             onpaste="handleResultGridPaste(event, ${origIdx}, 2)"
-            oninput="handleResultScoreChange('${key_h}', this.value)" 
+            oninput="handleResultScoreChange('${key_h}', this.value, ${origIdx}, this)" 
             style="font-weight:800; color:#15803d; text-align:center; width:95%;">
         </td>
-        <td style="font-weight:800; color:#15803d; background:#f0fdf4;">${gr_h}</td>
+        <td id="res_row_${origIdx}_gr_hi" style="font-weight:800; color:#15803d; background:#f0fdf4;">${gr_h}</td>
 
         <!-- English -->
         <td>
-          <input type="text" value="${val_e}" 
+          <input type="text" inputmode="decimal" value="${val_e}" 
             data-grid="result" data-row="${origIdx}" data-col="3"
+            onfocus="this.select()"
             onkeydown="handleGridKeyNavigation(event, 'result', ${origIdx}, 3)"
             onpaste="handleResultGridPaste(event, ${origIdx}, 3)"
-            oninput="handleResultScoreChange('${key_e}', this.value)" 
+            oninput="handleResultScoreChange('${key_e}', this.value, ${origIdx}, this)" 
             style="font-weight:800; color:#0369a1; text-align:center; width:95%;">
         </td>
-        <td style="font-weight:800; color:#0369a1; background:#f0f9ff;">${gr_e}</td>
+        <td id="res_row_${origIdx}_gr_en" style="font-weight:800; color:#0369a1; background:#f0f9ff;">${gr_e}</td>
 
         <!-- Maths -->
         <td>
-          <input type="text" value="${val_m}" 
+          <input type="text" inputmode="decimal" value="${val_m}" 
             data-grid="result" data-row="${origIdx}" data-col="4"
+            onfocus="this.select()"
             onkeydown="handleGridKeyNavigation(event, 'result', ${origIdx}, 4)"
             onpaste="handleResultGridPaste(event, ${origIdx}, 4)"
-            oninput="handleResultScoreChange('${key_m}', this.value)" 
+            oninput="handleResultScoreChange('${key_m}', this.value, ${origIdx}, this)" 
             style="font-weight:800; color:#1d4ed8; text-align:center; width:95%;">
         </td>
-        <td style="font-weight:800; color:#1d4ed8; background:#eff6ff;">${gr_m}</td>
+        <td id="res_row_${origIdx}_gr_ma" style="font-weight:800; color:#1d4ed8; background:#eff6ff;">${gr_m}</td>
 
         <!-- EVS -->
         <td>
-          <input type="text" value="${val_evs}" 
+          <input type="text" inputmode="decimal" value="${val_evs}" 
             data-grid="result" data-row="${origIdx}" data-col="5"
+            onfocus="this.select()"
             onkeydown="handleGridKeyNavigation(event, 'result', ${origIdx}, 5)"
             onpaste="handleResultGridPaste(event, ${origIdx}, 5)"
-            oninput="handleResultScoreChange('${key_evs}', this.value)" 
+            oninput="handleResultScoreChange('${key_evs}', this.value, ${origIdx}, this)" 
             style="font-weight:800; color:#047857; text-align:center; width:95%;">
         </td>
-        <td style="font-weight:800; color:#047857; background:#ecfdf5;">${gr_evs}</td>
+        <td id="res_row_${origIdx}_gr_evs" style="font-weight:800; color:#047857; background:#ecfdf5;">${gr_evs}</td>
 
         <!-- Co-Curricular -->
         <td>
-          <input type="text" value="${val_co}" 
+          <input type="text" inputmode="decimal" value="${val_co}" 
             data-grid="result" data-row="${origIdx}" data-col="6"
+            onfocus="this.select()"
             onkeydown="handleGridKeyNavigation(event, 'result', ${origIdx}, 6)"
             onpaste="handleResultGridPaste(event, ${origIdx}, 6)"
-            oninput="handleResultScoreChange('${key_co}', this.value)" 
+            oninput="handleResultScoreChange('${key_co}', this.value, ${origIdx}, this)" 
             style="font-weight:800; color:#7e22ce; text-align:center; width:95%;">
         </td>
-        <td style="font-weight:800; color:#7e22ce; background:#faf5ff;">${gr_co}</td>
+        <td id="res_row_${origIdx}_gr_co" style="font-weight:800; color:#7e22ce; background:#faf5ff;">${gr_co}</td>
 
         <!-- Totals & Grades -->
-        <td style="font-weight:900; background:#fef3c7; color:#92400e;">${subjectsEntered ? rowTotal : ''}</td>
-        <td style="font-weight:800; background:${parseFloat(rowPctStr) > 100 ? '#fee2e2' : '#fef3c7'}; color:${parseFloat(rowPctStr) > 100 ? '#dc2626' : '#92400e'}; border:${parseFloat(rowPctStr) > 100 ? '1.5px solid #ef4444' : 'none'};">${rowPctStr}</td>
-        <td style="font-weight:900; background:#fef3c7; color:#92400e; font-size:12px;">${overallGrade}</td>
-        <td style="font-weight:800; font-size:10.5px; color:${statusColor}; background:#ffffff;">${statusText}</td>
+        <td id="res_row_${origIdx}_total" style="font-weight:900; background:#fef3c7; color:#92400e;">${subjectsEntered ? rowTotal : ''}</td>
+        <td id="res_row_${origIdx}_pct" style="font-weight:800; background:${parseFloat(rowPctStr) > 100 ? '#fee2e2' : '#fef3c7'}; color:${parseFloat(rowPctStr) > 100 ? '#dc2626' : '#92400e'}; border:${parseFloat(rowPctStr) > 100 ? '1.5px solid #ef4444' : 'none'};">${rowPctStr}</td>
+        <td id="res_row_${origIdx}_ovgrade" style="font-weight:900; background:#fef3c7; color:#92400e; font-size:12px;">${overallGrade}</td>
+        <td id="res_row_${origIdx}_status" style="font-weight:800; font-size:10.5px; color:${statusColor}; background:#ffffff;">${statusText}</td>
       </tr>
     `;
   });
@@ -18407,29 +19103,165 @@ function renderResultTable() {
 }
 
 
-function handleResultScoreChange(key, val) {
+let resultSummaryDebounceTimer = null;
+
+function updateResultSummaryFooterLive() {
+  const tfoot = document.getElementById('resultTableFoot');
+  if (!tfoot) return;
+  const currentMax = getResultExamMaxMarks(currentResultExam);
+  const examDateStr = getExamDate(currentResultExam);
+  let totalEligibleCount = 0;
+  let studentsWithMarksCount = 0;
+  let classTotalMarksSum = 0;
+  let passCount = 0;
+  let needSupportCount = 0;
+
+  (DB.students || []).forEach((std, origIdx) => {
+    if (!std || !std.studentName || !std.studentName.trim().length) return;
+    if (!isStudentActiveOnDate(std, examDateStr)) return;
+    totalEligibleCount++;
+    const scores = [
+      DB.resultScores[`res_${currentResultExam}_s_${origIdx}_hi`] || '',
+      DB.resultScores[`res_${currentResultExam}_s_${origIdx}_en`] || '',
+      DB.resultScores[`res_${currentResultExam}_s_${origIdx}_ma`] || '',
+      DB.resultScores[`res_${currentResultExam}_s_${origIdx}_evs`] || '',
+      DB.resultScores[`res_${currentResultExam}_s_${origIdx}_co`] || ''
+    ];
+    let rowTotal = 0, subjectsEntered = 0;
+    scores.forEach(v => {
+      if (v !== '' && !isNaN(v)) {
+        rowTotal += parseFloat(v);
+        subjectsEntered++;
+      }
+    });
+    if (subjectsEntered > 0) {
+      const maxPossible = subjectsEntered * currentMax;
+      const clampedPct = Math.min(100, Math.max(0, (rowTotal / maxPossible) * 100));
+      if (clampedPct >= 33) passCount++;
+      else needSupportCount++;
+      classTotalMarksSum += rowTotal;
+      studentsWithMarksCount++;
+    }
+  });
+
+  const classAvg = studentsWithMarksCount > 0 ? (classTotalMarksSum / studentsWithMarksCount).toFixed(1) : '-';
+  const passPct = studentsWithMarksCount > 0 ? ((passCount / studentsWithMarksCount) * 100).toFixed(1) + '%' : '-';
+
+  tfoot.innerHTML = `
+    <tr style="background:#e2e8f0; height:24px; font-weight:800;">
+      <td colspan="3" style="text-align:right; padding-right:12px; font-size:12px;">📊 परीक्षा सारांश (Exam Summary):</td>
+      <td colspan="10" style="text-align:left; padding-left:10px; font-size:11.5px; color:#1e293b;">
+        पात्र कुल छात्र: <strong>${totalEligibleCount}</strong> | 
+        मूल्यांकित: <strong>${studentsWithMarksCount}</strong> | 
+        उत्तीर्ण (Passed): <strong style="color:#15803d;">${passCount}</strong> (${passPct}) | 
+        उपचारात्मक (Need Support): <strong style="color:#dc2626;">${needSupportCount}</strong>
+      </td>
+      <td colspan="4" style="text-align:center; font-size:11.5px; background:#fef3c7; color:#92400e;">
+        कक्षा औसत प्राप्तांक: <strong>${classAvg}</strong>
+      </td>
+    </tr>
+  `;
+}
+
+function updateResultRowAndSummaryLive(origIdx) {
+  if (origIdx === undefined || origIdx === null || isNaN(origIdx)) return;
+  const currentMax = getResultExamMaxMarks(currentResultExam);
+  const subs = ['hi', 'en', 'ma', 'evs', 'co'];
+  let rowTotal = 0;
+  let subjectsEntered = 0;
+
+  subs.forEach(sub => {
+    const v = (DB.resultScores && DB.resultScores[`res_${currentResultExam}_s_${origIdx}_${sub}`]) || '';
+    const grEl = document.getElementById(`res_row_${origIdx}_gr_${sub}`);
+    if (grEl) grEl.textContent = calculateGrade(v, currentMax);
+    if (v !== '' && !isNaN(v)) {
+      rowTotal += parseFloat(v);
+      subjectsEntered++;
+    }
+  });
+
+  const totEl = document.getElementById(`res_row_${origIdx}_total`);
+  const pctEl = document.getElementById(`res_row_${origIdx}_pct`);
+  const ovEl = document.getElementById(`res_row_${origIdx}_ovgrade`);
+  const stEl = document.getElementById(`res_row_${origIdx}_status`);
+
+  if (subjectsEntered > 0) {
+    const maxPossible = subjectsEntered * currentMax;
+    const clampedPct = Math.min(100, Math.max(0, (rowTotal / maxPossible) * 100));
+    const pct = clampedPct.toFixed(1);
+    const pctStr = pct + '%';
+    const ovGrade = calculateGrade(Math.min(maxPossible, rowTotal), maxPossible);
+    const isPass = parseFloat(pct) >= 33;
+
+    if (totEl) totEl.textContent = String(rowTotal);
+    if (pctEl) {
+      pctEl.textContent = pctStr;
+      pctEl.style.background = '#fef3c7';
+      pctEl.style.color = '#92400e';
+      pctEl.style.border = 'none';
+    }
+    if (ovEl) ovEl.textContent = ovGrade;
+    if (stEl) {
+      stEl.textContent = isPass ? 'PASSED' : 'SUPPORT';
+      stEl.style.color = isPass ? '#15803d' : '#dc2626';
+    }
+  } else {
+    if (totEl) totEl.textContent = '';
+    if (pctEl) {
+      pctEl.textContent = '';
+      pctEl.style.background = '#fef3c7';
+      pctEl.style.color = '#92400e';
+      pctEl.style.border = 'none';
+    }
+    if (ovEl) ovEl.textContent = '';
+    if (stEl) {
+      stEl.textContent = '';
+      stEl.style.color = '#334155';
+    }
+  }
+
+  if (resultSummaryDebounceTimer) clearTimeout(resultSummaryDebounceTimer);
+  resultSummaryDebounceTimer = setTimeout(() => {
+    resultSummaryDebounceTimer = null;
+    updateResultSummaryFooterLive();
+  }, 120);
+}
+
+function handleResultScoreChange(key, val, origIdx, inputEl) {
   if (typeof isDeviceAuthorized === 'function' && !isDeviceAuthorized()) {
     openLoginModal();
     renderResultTable();
     return;
   }
   if (!DB.resultScores) DB.resultScores = {};
-  let clean = val.trim();
+  let clean = String(val == null ? '' : val).trim();
+  let wasClamped = false;
   if (clean !== '') {
     let num = parseFloat(clean);
     const currentMax = getResultExamMaxMarks(currentResultExam);
     if (isNaN(num) || num < 0) {
       clean = '0';
+      wasClamped = true;
     } else if (num > currentMax) {
       clean = String(currentMax);
+      wasClamped = true;
       if (typeof showToast === 'function') {
         showToast(`⚠️ प्राप्तांक कुल पूर्णांक (${currentMax}) से अधिक नहीं हो सकते! अधिकतम अंक ${currentMax} दर्ज किए गए।`, 'warning');
       }
     }
   }
+  if (wasClamped && inputEl) {
+    inputEl.value = clean;
+  }
   DB.resultScores[key] = clean;
-  saveDBDirect();
-  renderResultTable();
+
+  let resolvedIdx = origIdx;
+  if (resolvedIdx === undefined || resolvedIdx === null || isNaN(resolvedIdx)) {
+    const m = String(key || '').match(/^res_[^_]+_s_(\d+)_/);
+    if (m) resolvedIdx = parseInt(m[1], 10);
+  }
+  updateResultRowAndSummaryLive(resolvedIdx);
+  saveDB();
 }
 function _buildResultExcelCsv(examKey) {
   const key = examKey || currentResultExam || 'pt1';
@@ -18455,11 +19287,13 @@ function _buildResultExcelCsv(examKey) {
   ].map(_csvCellSafe).join(','));
 
   const totalStudentsCount = Math.max(60, (DB.students ? DB.students.length : 60));
+  const examDateRaw = getExamDate(key);
   let srNo = 0;
   for (let r = 0; r < totalStudentsCount; r++) {
     const std = (DB.students && DB.students[r]) ? DB.students[r] : null;
     const sName = (std && std.studentName) ? std.studentName.trim() : '';
     const admNo = (std && std.admissionNo) ? std.admissionNo.trim() : '';
+    if (std && sName && !isStudentActiveOnDate(std, examDateRaw)) continue;
     const sc = _getStudentExamScores(key, r);
     const val_h = sc.hi, val_e = sc.en, val_m = sc.ma, val_evs = sc.evs, val_co = sc.co;
     if (!sName && val_h === '' && val_e === '' && val_m === '' && val_evs === '' && val_co === '') continue;
@@ -18713,10 +19547,27 @@ function generateBulkClassBooklet() {
   // Helper to clone a rendered sheet with replaced text divs for print
   function buildPrintableSheetHtml(sheetElement) {
     const clone = sheetElement.cloneNode(true);
-    
+    const isCsOrSs = (sheetElement.id === 'sheet_cs' || sheetElement.id === 'sheet_ss');
+    const stPrefs = (typeof getCsSsStylePrefs === 'function' && isCsOrSs) ? getCsSsStylePrefs() : null;
+    if (stPrefs && isCsOrSs) {
+      if (clone.style && typeof clone.style.setProperty === 'function') {
+        clone.style.setProperty('--csss-font', stPrefs.fontFamily);
+        clone.style.setProperty('--csss-ink', stPrefs.inkColor);
+        clone.style.setProperty('--csss-ss-size', stPrefs.ssSize + 'px');
+        clone.style.setProperty('--csss-ss-offset', stPrefs.ssOffset + 'px');
+        clone.style.setProperty('--csss-overlay-x', stPrefs.overlayXMm + 'mm');
+        clone.style.setProperty('--csss-overlay-y', stPrefs.overlayYMm + 'mm');
+      }
+      if (clone.classList && typeof clone.classList.toggle === 'function') {
+        clone.classList.toggle('csss-handwriting', !!stPrefs.handwriting);
+        clone.classList.toggle('csss-overlay-mode', !!stPrefs.overlayMode);
+      }
+    }
+
     // Convert inputs to static text divs for sharp print
     const inputs = clone.querySelectorAll('.fld');
     inputs.forEach(inp => {
+      const csComp = window.getComputedStyle(inp);
       const span = document.createElement('div');
       span.textContent = inp.value || '';
       span.style.position = 'absolute';
@@ -18724,18 +19575,22 @@ function generateBulkClassBooklet() {
       span.style.top = inp.style.top;
       span.style.width = inp.style.width;
       span.style.height = inp.style.height;
-      span.style.fontSize = window.getComputedStyle(inp).fontSize;
+      span.style.fontSize = csComp.fontSize;
       span.style.fontWeight = inp.style.fontWeight || '800';
       span.style.textAlign = inp.style.textAlign || 'left';
-      span.style.color = inp.style.color || DB.inkColor || '#111111';
-      span.style.fontFamily = inp.classList.contains('fld-sess-digit') ? "'Times New Roman', 'Segoe UI', Arial, serif" : "'Segoe UI', 'Noto Sans Devanagari', Arial, sans-serif";
+      span.style.color = (stPrefs ? stPrefs.inkColor : (inp.style.color || DB.inkColor || '#111111'));
+      span.style.fontFamily = inp.classList.contains('fld-sess-digit')
+        ? "'Times New Roman', 'Segoe UI', Arial, serif"
+        : (stPrefs ? stPrefs.fontFamily : "'Segoe UI', 'Noto Sans Devanagari', Arial, sans-serif");
+      span.style.opacity = (stPrefs && stPrefs.handwriting) ? '0.91' : '1';
+      span.style.letterSpacing = (stPrefs && stPrefs.handwriting) ? '0.25px' : 'normal';
       span.style.whiteSpace = inp.tagName === 'TEXTAREA' ? 'pre-wrap' : 'nowrap';
-      span.style.overflow = 'hidden';
-      span.style.lineHeight = '1';
+      span.style.overflow = 'visible';
+      span.style.lineHeight = inp.tagName === 'TEXTAREA' ? '1.42' : '1.35';
       span.style.display = 'flex';
       span.style.alignItems = inp.tagName === 'TEXTAREA' ? 'flex-start' : 'center';
       if (inp.style.textAlign === 'center') span.style.justifyContent = 'center';
-      
+
       const overlay = clone.querySelector('.sheet-overlay');
       if (overlay) overlay.appendChild(span);
       inp.remove();
@@ -18922,6 +19777,10 @@ function copyFlnSheetForExcel() {
 
     dates.forEach((d, dIdx) => {
       const idx1 = dIdx + 1;
+      if (isFlnCellLockedForSlc(s, idx1, d.defaultDate || d.dateStr)) {
+        row.push('SLC', 'SLC', 'SLC');
+        return;
+      }
       const h = (DB.flnSheetScores && DB.flnSheetScores[`s_${r}_d_${idx1}_h`]) || '';
       const m = (DB.flnSheetScores && DB.flnSheetScores[`s_${r}_d_${idx1}_m`]) || '';
       const e = (DB.flnSheetScores && DB.flnSheetScores[`s_${r}_d_${idx1}_e`]) || '';
@@ -18969,6 +19828,10 @@ function exportFlnSheetToExcel() {
 
     dates.forEach((d, dIdx) => {
       const idx1 = dIdx + 1;
+      if (isFlnCellLockedForSlc(s, idx1, d.defaultDate || d.dateStr)) {
+        row.push('"SLC"', '"SLC"', '"SLC"');
+        return;
+      }
       const h = (DB.flnSheetScores && DB.flnSheetScores[`s_${r}_d_${idx1}_h`]) || '';
       const m = (DB.flnSheetScores && DB.flnSheetScores[`s_${r}_d_${idx1}_m`]) || '';
       const e = (DB.flnSheetScores && DB.flnSheetScores[`s_${r}_d_${idx1}_e`]) || '';
@@ -19006,10 +19869,12 @@ function copyExamResultForExcel() {
   let tsv = headers.join('\t') + '\n';
   let copiedCount = 0;
 
+  const examDateRawCopy = getExamDate(examKey);
   DB.students.forEach((s, r) => {
     if (!s || (!s.studentName && !s.admissionNo)) return;
+    if (s.studentName && s.studentName.trim() && !isStudentActiveOnDate(s, examDateRawCopy)) return;
     copiedCount++;
-    const rNo = s.status === 'slc' ? (s.frozenRollNo || s.rollNo || (r + 1)) : (s.rollNo || (r + 1));
+    const rNo = String(copiedCount);
     
     const sc = _getStudentExamScores(examKey, r);
     const hM = sc.hi;
@@ -19078,10 +19943,12 @@ function exportExamResultToExcel() {
   let csv = '\ufeff' + headers.map(h => `"${h}"`).join(',') + '\n';
   let count = 0;
 
+  const examDateRawExp = getExamDate(examKey);
   DB.students.forEach((s, r) => {
     if (!s || (!s.studentName && !s.admissionNo)) return;
+    if (s.studentName && s.studentName.trim() && !isStudentActiveOnDate(s, examDateRawExp)) return;
     count++;
-    const rNo = s.status === 'slc' ? (s.frozenRollNo || s.rollNo || (r + 1)) : (s.rollNo || (r + 1));
+    const rNo = String(count);
 
     const sc = _getStudentExamScores(examKey, r);
     const hM = sc.hi;
@@ -25695,7 +26562,7 @@ function _isSafeReadOnlyTarget(target) {
   if (target.closest('.dashboard-actions-row, .calm-dashboard-card .dash-link-btn, #dashPrimaryCtaBtn')) return true;
   if (target.closest('.cb-subtabs, .cb-subbtn, .att-month-tabs, .att-month-btn, .pv-subnav, .pv-subbtn, .fln-subnav, .fln-subbtn')) return true;
 
-  const safeIds = new Set(['rosterSearchInput', 'activeStudentSelect', 'cb5MonthSelect', 'flnAnalyticsDateSelect', 'btnCBP3Mid', 'btnCBP3Final', 'btnCBP4Mid', 'btnCBP4Final', 'btnPrevStudent', 'btnNextStudent', 'btnReportExportJpeg', 'btnReportExportPdf', 'btnReportPrint']);
+  const safeIds = new Set(['rosterSearchInput', 'activeStudentSelect', 'cb5MonthSelect', 'flnAnalyticsDateSelect', 'btnCBP3Mid', 'btnCBP3Final', 'btnCBP4Mid', 'btnCBP4Final', 'btnPrevStudent', 'btnNextStudent', 'btnReportExportJpeg', 'btnReportExportPdf', 'btnReportPrint', 'btnOpenCsSsStudio']);
   const idEl = target.closest('[id]');
   if (idEl && safeIds.has(idEl.id)) return true;
 
@@ -27289,7 +28156,1118 @@ function refreshSecuritySettingsUI() {
   }
 }
 
-const CURRENT_APP_BUILD_ID = '20261219224558';
+/* ================= ✨ CASE STUDY & SUCCESS STORY PRO STUDIO (ZERO-AI, ZERO-SIGNATURES) ================= */
+const CSSS_DEFAULT_STYLE_PREFS = {
+  fontFamily: "'Segoe UI', 'Nirmala UI', 'Noto Sans Devanagari', Arial, sans-serif",
+  inkColor: '#111111',
+  ssSize: 13,
+  ssOffset: 0,
+  handwriting: false,
+  photoZoom: 1,
+  photoX: 50,
+  photoY: 50,
+  overlayMode: false,
+  overlayXMm: 0,
+  overlayYMm: 0
+};
+
+let _csssVariationIdx = 0;
+
+const CSSS_SCENARIOS = [
+  {
+    en: {
+      field: 'Foundational Literacy & Numeracy (FLN)',
+      concern: 'Difficulty in Hindi matra recognition, 2-letter word blending, and reading fluency.',
+      prevEdu: 'same',
+      social: 'Nuclear family; first-generation learner with supportive parents speaking Hindi at home.',
+      health: 'Physically active with normal vision, hearing, and age-appropriate growth.',
+      disability: 'No clinically diagnosed learning disability.',
+      teacherObs: 'Initially hesitated to read aloud and copied from the board without comprehension. Needed guided phonics practice.',
+      splObs: 'Screened by Special Educator; normal cognition. Advised daily 15-min multisensory matra practice and front-row seating.',
+      strength: 'Polite, attentive during storytelling, neat copy work, and enjoys oral rhymes.',
+      parentFb: 'After PTM guidance, parents created a joyful 15-minute daily reading routine at home.',
+      efforts: { counselling: true, pedagogical: true, discussSubject: true, discussCounsellor: true },
+      effortsOther: 'Picture-word flashcards, matra-wheel games, buddy-learning partner, weekly PTM follow-up.',
+      result: 'Progressed from FLN Level 1 to Level 2 in Hindi & Maths; now reads short paragraphs fluently (45+ WPM).',
+      storyCore: (p) => `struggled to recognize Hindi matras and felt hesitant to read aloud in class. Recognizing ${p.his} love for stories, the teacher introduced daily 15-minute multisensory practice using picture flashcards, matra-wheel games, and a supportive buddy partner. Regular PTM meetings also encouraged ${p.his} parents to build a daily home reading routine. Within months, ${p.name} moved from FLN Level 1 to Level 2 in Hindi and Maths. Today, ${p.he} reads short storybooks confidently and helps classmates.`
+    },
+    hi: {
+      field: 'बुनियादी साक्षरता एवं संख्या ज्ञान (FLN)',
+      concern: 'हिन्दी मात्रा पहचान, शब्द जोड़ने तथा धाराप्रवाह पठन में कठिनाई।',
+      prevEdu: 'same',
+      social: 'एकल परिवार; पहली पीढ़ी के शिक्षार्थी हैं और घर पर हिन्दी बोली जाती है।',
+      health: 'शारीरिक रूप से स्वस्थ एवं सक्रिय; दृष्टि और श्रवण सामान्य हैं।',
+      disability: 'कोई चिकित्सकीय रूप से प्रमाणित अधिगम अक्षमता नहीं है।',
+      teacherObs: 'शुरुआत में जोर से पढ़ने में झिझक थी और बिना समझे श्यामपट्ट से नकल करते थे।',
+      splObs: 'विशेष शिक्षक द्वारा जांच में संज्ञानात्मक विकास सामान्य पाया गया। प्रतिदिन 15 मिनट ध्वनि व चित्र-कार्ड अभ्यास की सलाह दी गई।',
+      strength: 'विनम्र स्वभाव, कहानी सुनने में गहरी रुचि और सुंदर लिखावट।',
+      parentFb: 'पीटीएम मार्गदर्शन के बाद अभिभावकों ने घर पर रोज़ 15 मिनट पठन अभ्यास शुरू कराया।',
+      efforts: { counselling: true, pedagogical: true, discussSubject: true, discussCounsellor: true },
+      effortsOther: 'चित्र-शब्द फ्लैशकार्ड, मात्रा-चक्र खेल, बडी-लर्निंग और साप्ताहिक अभिभावक संवाद।',
+      result: 'हिन्दी व गणित में स्तर-1 से स्तर-2 पर पहुंचे; अब छोटे अनुच्छेद धाराप्रवाह पढ़ते हैं।',
+      storyCore: (p) => `को हिन्दी मात्राएँ पहचानने और जोर से पढ़ने में झिझक होती थी। कहानी सुनने में रुचि देख शिक्षक ने प्रतिदिन 15 मिनट चित्र-फ्लैशकार्ड, मात्रा-चक्र और बडी-पार्टनर से अभ्यास कराया। अभिभावकों के सहयोग से घर पर पढ़ने की आदत बनी। कुछ ही महीनों में ${p.name} FLN स्तर-1 से स्तर-2 पर पहुँच गए और आज बिना अटके कहानियाँ पढ़ते हैं।`
+    }
+  },
+  {
+    en: {
+      field: 'Foundational Numeracy & Maths Problem Solving',
+      concern: 'Confusion in place value (Tens/Ones) and 2-digit addition/subtraction.',
+      prevEdu: 'same',
+      social: 'Supportive family running a small neighborhood shop; child observes daily counting.',
+      health: 'Healthy, energetic, and maintains regular school attendance.',
+      disability: 'No clinically diagnosed learning disability.',
+      teacherObs: 'Counted up to 20 on fingers but reversed 2-digit numbers and felt anxious during Maths worksheets.',
+      splObs: 'Recommended Concrete-Pictorial-Abstract (CPA) method using Ganit Mala and stick bundles.',
+      strength: 'Curious mind, strong verbal memory, and quick in real-life coin counting.',
+      parentFb: 'Parents involved the child in counting coins and everyday items at home, boosting confidence.',
+      efforts: { counselling: false, pedagogical: true, discussSubject: true, discussCounsellor: true },
+      effortsOther: 'Ganit Mala, ice-cream stick bundles for Tens/Ones, floor number-line games.',
+      result: 'Mastered place value and solves 2-digit addition/subtraction independently; achieved NIPUN numeracy goals.',
+      storyCore: (p) => `loved stories but felt anxious whenever Maths worksheets appeared, often reversing 2-digit numbers. The teacher shifted from rote sums to hands-on learning using Ganit Mala, bundles of ten sticks, and floor number-line games. At home, ${p.his} parents encouraged counting coins and everyday items. Within five months, ${p.name} mastered place value, solved 2-digit sums independently, and achieved NIPUN numeracy goals.`
+    },
+    hi: {
+      field: 'बुनियादी संख्या ज्ञान एवं गणितीय कौशल',
+      concern: 'स्थानीय मान (दहाई/इकाई) और दो-अंकीय जोड़-घटाव में भ्रम।',
+      prevEdu: 'same',
+      social: 'सहयोगी परिवार; माता-पिता छोटा व्यवसाय चलाते हैं।',
+      health: 'पूर्णतः स्वस्थ, सक्रिय एवं नियमित उपस्थिति।',
+      disability: 'कोई चिकित्सकीय रूप से प्रमाणित अधिगम अक्षमता नहीं है।',
+      teacherObs: 'उंगलियों पर 20 तक गिनती कर लेते थे, परंतु स्थानीय मान में उलझन के कारण संख्याएँ उल्टी लिखते थे।',
+      splObs: 'मूर्त से अमूर्त (CPA) विधि—तीलियों के बंडल और गणित माला के प्रयोग का सुझाव दिया गया।',
+      strength: 'जिज्ञासु प्रवृत्ति, तेज स्मरण शक्ति और दैनिक लेन-देन की मौखिक समझ।',
+      parentFb: 'अभिभावकों ने घर पर छोटे सिक्के और वस्तुएँ गिनने के खेल में बच्चे को शामिल किया।',
+      efforts: { counselling: false, pedagogical: true, discussSubject: true, discussCounsellor: true },
+      effortsOther: 'गणित माला, दहाई-इकाई तीली बंडल और फर्श पर संख्या-रेखा खेल।',
+      result: 'स्थानीय मान की स्पष्ट समझ बनी तथा 2-अंकीय जोड़-घटाव सही हल करने लगे; निपुण गणित लक्ष्य प्राप्त।',
+      storyCore: (p) => `गणित के सवाल देखते ही घबरा जाते थे और दहाई-इकाई में उलझन के कारण संख्याएँ उल्टी लिख देते थे। शिक्षक ने रटने के बजाय गणित माला, तीलियों के बंडल और संख्या-रेखा खेलों का सहारा लिया। घर पर भी सिक्के गिनने का अभ्यास हुआ। पाँच महीनों में ${p.name} ने निपुण गणित लक्ष्य प्राप्त कर लिया।`
+    }
+  },
+  {
+    en: {
+      field: 'Attendance Turnaround & Academic Regularity',
+      concern: 'Chronic irregular attendance (below 50% in early months) causing learning gaps.',
+      prevEdu: 'same',
+      social: 'Parents work long shifts; earlier lack of morning routine caused frequent absences.',
+      health: 'Physically fit; maintains good hygiene and energy levels.',
+      disability: 'No clinically diagnosed learning disability.',
+      teacherObs: 'Frequent breaks caused missed lessons and weak peer bonding in the classroom.',
+      splObs: 'Counsellor advised warm morning welcome, attendance star chart, and supportive parent phone follow-ups.',
+      strength: 'Quick learner when present, helpful nature, and active in outdoor games.',
+      parentFb: 'Parents appreciated the warm phone calls and adjusted their morning routine for daily attendance.',
+      efforts: { counselling: true, pedagogical: true, discussSubject: false, discussCounsellor: true },
+      effortsOther: 'Weekly attendance star chart, classroom book-monitor role, regular parent phone calls.',
+      result: 'Attendance rose markedly to 90%+; caught up with foundational FLN benchmarks.',
+      storyCore: (p) => `was frequently absent in early months, attending less than half of the working days. Instead of scolding, the teacher and counsellor held a warm meeting with ${p.his} parents. In school, ${p.name} received a cheerful welcome, an attendance star chart, and the role of distributing storybooks. Soon ${p.his} attendance crossed 90%, ${p.his} reading improved steadily, and ${p.he} now attends happily daily.`
+    },
+    hi: {
+      field: 'नियमित उपस्थिति एवं शैक्षणिक प्रगति',
+      concern: 'शुरुआती महीनों में 50% से कम उपस्थिति के कारण सीखने की कड़ी टूटना।',
+      prevEdu: 'same',
+      social: 'माता-पिता के कार्य समय के कारण पहले सुबह विद्यालय भेजने में अनियमितता थी।',
+      health: 'शारीरिक रूप से स्वस्थ और ऊर्जावान; नियमित स्वच्छता की अच्छी आदत।',
+      disability: 'कोई चिकित्सकीय रूप से प्रमाणित अधिगम अक्षमता नहीं है।',
+      teacherObs: 'लगातार अनुपस्थिति के कारण पिछले पाठ भूल जाते थे और साथियों से जुड़ाव कम था।',
+      splObs: 'काउंसलर ने सकारात्मक स्वागत, उपस्थिति स्टार-चार्ट और साप्ताहिक फोन संपर्क की सलाह दी।',
+      strength: 'उपस्थित रहने पर जल्दी सीखते हैं, मिलनसार हैं और खेलकूद में सक्रिय रहते हैं।',
+      parentFb: 'शिक्षक के आत्मीय संवाद के बाद अभिभावकों ने सुबह की दिनचर्या सुधारी और रोज़ स्कूल भेजना शुरू किया।',
+      efforts: { counselling: true, pedagogical: true, discussSubject: false, discussCounsellor: true },
+      effortsOther: 'साप्ताहिक उपस्थिति स्टार-चार्ट, कक्षा-पुस्तक वितरण की जिम्मेदारी और अभिभावक फोन संपर्क।',
+      result: 'उपस्थिति बढ़कर 90% से अधिक हो गई और FLN लक्ष्यों में उल्लेखनीय सुधार हुआ।',
+      storyCore: (p) => `सत्र के शुरू में बहुत अनियमित रहते थे, जिससे वे पढ़ाई में पिछड़ने लगे। शिक्षक और काउंसलर ने संवेदनशीलता से अभिभावकों से बात की। विद्यालय में स्नेहपूर्ण स्वागत, उपस्थिति स्टार-चार्ट और किताबें बाँटने की जिम्मेदारी से स्कूल आना खुशी बन गया। अब उनकी उपस्थिति 90% से ऊपर है।`
+    }
+  },
+  {
+    en: {
+      field: 'Stage Confidence & Oral Communication',
+      concern: 'Extreme shyness, low self-confidence, and hesitation in speaking before the class.',
+      prevEdu: 'same',
+      social: 'Quiet home atmosphere; youngest child in the family with limited large-group exposure.',
+      health: 'Good physical health; clear speech and normal hearing.',
+      disability: 'No clinically diagnosed learning disability.',
+      teacherObs: 'Completed written work neatly but froze when asked to answer aloud or come to the blackboard.',
+      splObs: 'Counsellor advised gradual exposure: pair sharing, small-group recitation, then assembly stage.',
+      strength: 'Disciplined, empathetic, neat notebooks, and memorizes poems quickly.',
+      parentFb: 'Parents were delighted to see their shy child reciting poems loudly and joyfully at home.',
+      efforts: { counselling: true, pedagogical: true, discussSubject: false, discussCounsellor: true },
+      effortsOther: 'Small-group role play, blackboard helper turn, morning assembly poem practice.',
+      result: 'Transformed into a confident speaker; recited a poem independently in Morning Assembly.',
+      storyCore: (p) => `was bright and neat in notebooks, yet so shy that ${p.he} barely spoke above a whisper in class. With the counsellor's guidance, the teacher introduced gentle steps—pair-sharing, small-group storytelling, and praising every effort. Gradually, ${p.his} quiet smile grew into genuine self-belief. The proudest moment came when ${p.name} recited a poem clearly on the Morning Assembly stage.`
+    },
+    hi: {
+      field: 'मंच आत्मविश्वास एवं मौखिक अभिव्यक्ति',
+      concern: 'अत्यधिक संकोच, कम आत्मविश्वास और कक्षा या प्रार्थना सभा में बोलने में झिझक।',
+      prevEdu: 'same',
+      social: 'शांत पारिवारिक परिवेश; बड़े समूह में बोलने का अनुभव कम था।',
+      health: 'उत्तम स्वास्थ्य; सामान्य वाणी और श्रवण।',
+      disability: 'कोई चिकित्सकीय रूप से प्रमाणित अधिगम अक्षमता नहीं है।',
+      teacherObs: 'लिखित कार्य बहुत साफ करते थे, परंतु मौखिक उत्तर देने या श्यामपट्ट पर आने में घबराते थे।',
+      splObs: 'काउंसलर ने क्रमिक अभ्यास—जोड़ी में संवाद, छोटा समूह और फिर प्रार्थना सभा में सहभागिता का सुझाव दिया।',
+      strength: 'अनुशासित, संवेदनशील, स्वच्छ कॉपी कार्य और कविताएँ जल्दी याद करना।',
+      parentFb: 'अभिभावकों ने खुशी जताई कि अब बच्चा घर पर भी पूरे आत्मविश्वास से कविताएँ सुनाता है।',
+      efforts: { counselling: true, pedagogical: true, discussSubject: false, discussCounsellor: true },
+      effortsOther: 'छोटे समूह में रोल-प्ले, श्यामपट्ट सहयोगी भूमिका और प्रार्थना सभा कविता अभ्यास।',
+      result: 'आत्मविश्वासी वक्ता बने; प्रार्थना सभा में पूरे विद्यालय के सामने कविता सुनाई।',
+      storyCore: (p) => `का लिखित कार्य सुंदर था, लेकिन संकोच के कारण कक्षा में बोलने से कतराते थे। काउंसलर के मार्गदर्शन में पहले जोड़ी में संवाद और फिर छोटे समूह में कहानी सुनाने का अभ्यास कराया गया। धीरे-धीरे उनका डर समाप्त हुआ और ${p.name} ने प्रार्थना सभा में पूरे आत्मविश्वास से कविता सुनाकर सबका मन जीत लिया।`
+    }
+  },
+  {
+    en: {
+      field: 'Multilingual Bridge & Reading Fluency',
+      concern: 'Hesitation in standard Hindi/English due to home-school regional language gap.',
+      prevEdu: 'other',
+      social: 'Recently migrated family; home language differs from standard school Hindi initially.',
+      health: 'Good physical health, clear speech, normal vision and hearing.',
+      disability: 'No clinically diagnosed learning disability.',
+      teacherObs: 'Understood concepts orally but stayed silent during reading due to fear of pronunciation errors.',
+      splObs: 'Advised multilingual bridge valuing home words while introducing school Hindi.',
+      strength: 'Rich imagination, expressive storytelling in mother tongue, strong number sense.',
+      parentFb: 'Parents felt proud that their mother tongue was respected and practiced simple Hindi words at home.',
+      efforts: { counselling: true, pedagogical: true, discussSubject: true, discussCounsellor: false },
+      effortsOther: 'Bilingual picture-story cards, peer conversation circles, daily read-aloud corner.',
+      result: 'Overcame language hesitation; now speaks Hindi confidently and reads stories aloud.',
+      storyCore: (p) => `found standard school Hindi unfamiliar compared to ${p.his} regional home language. The teacher embraced ${p.his} mother tongue as a strength, using bilingual picture cards and storytelling circles to connect home words with school vocabulary. With classmates' support and daily read-aloud practice, ${p.name} shed ${p.his} hesitation and now reads stories with expression.`
+    },
+    hi: {
+      field: 'बहुभाषी सेतु एवं पठन प्रवाह',
+      concern: 'घर की क्षेत्रीय बोली और विद्यालय की मानक हिन्दी के अंतर के कारण बोलने व पढ़ने में संकोच।',
+      prevEdu: 'other',
+      social: 'हाल ही में दिल्ली आए परिवार से हैं; घर में क्षेत्रीय बोली प्रयुक्त होती है।',
+      health: 'उत्तम शारीरिक स्वास्थ्य, स्पष्ट वाणी एवं सामान्य दृष्टि-श्रवण।',
+      disability: 'कोई चिकित्सकीय रूप से प्रमाणित अधिगम अक्षमता नहीं है।',
+      teacherObs: 'अवधारणाएँ समझते थे, लेकिन उच्चारण की गलती के डर से कक्षा में चुप रहते थे।',
+      splObs: 'मातृभाषा को सम्मान देते हुए मानक हिन्दी से जोड़ने (बहुभाषी सेतु) का सुझाव दिया गया।',
+      strength: 'अद्भुत कल्पनाशक्ति, कहानी सुनाने की कला और मजबूत संख्या समझ।',
+      parentFb: 'अभिभावकों ने विद्यालय के संवेदनशील प्रयास की सराहना की और घर पर हिन्दी संवाद बढ़ाया।',
+      efforts: { counselling: true, pedagogical: true, discussSubject: true, discussCounsellor: false },
+      effortsOther: 'द्विभाषी चित्र-कथा कार्ड, सहपाठी संवाद मंडल और दैनिक पठन कोना।',
+      result: 'भाषा का संकोच दूर हुआ; अब आत्मविश्वास से हिन्दी बोलते, कहानियाँ पढ़ते और शुद्ध वाक्य लिखते हैं।',
+      storyCore: (p) => `के घर में क्षेत्रीय बोली होने के कारण विद्यालय की मानक हिन्दी उनके लिए नई थी। शिक्षक ने मातृभाषा को ताकत माना और द्विभाषी चित्र-कार्ड तथा कहानी-सत्र से घर के शब्दों को विद्यालय की भाषा से जोड़ा। साथियों के सहयोग से ${p.name} का संकोच दूर हुआ और आज वे आत्मविश्वास से कहानियाँ पढ़ते हैं।`
+    }
+  },
+  {
+    en: {
+      field: 'Self-Reliant Learning (First-Generation Learner)',
+      concern: 'No academic supervision at home leading to incomplete homework and slow revision.',
+      prevEdu: 'same',
+      social: 'First-generation learner; parents are hardworking daily-wage earners unable to read/write.',
+      health: 'Physically fit, active, and maintains good personal discipline.',
+      disability: 'No clinically diagnosed learning disability.',
+      teacherObs: 'Eager to learn in class but forgot concepts overnight due to lack of home revision support.',
+      splObs: 'Advised self-checking picture worksheets, school-time 15-min revision corner, and peer buddy support.',
+      strength: 'High determination, disciplined, respectful, and loves borrowing school library books.',
+      parentFb: 'Parents proudly sit beside the child for 15 minutes daily to listen to stories even without reading themselves.',
+      efforts: { counselling: true, pedagogical: true, discussSubject: true, discussCounsellor: false },
+      effortsOther: 'In-school revision corner, self-checking TLM cards, library book-bag routine.',
+      result: 'Developed strong self-study habits; completes work independently and achieved FLN Level 2.',
+      storyCore: (p) => `is a proud first-generation learner with no formal academic help at home. Because of this, ${p.he} struggled to revise daily lessons. The teacher designed a 15-minute in-school revision corner with self-checking cards and encouraged ${p.his} parents to listen to ${p.his} reading each evening. Through sheer determination, ${p.name} built independent study habits and achieved FLN Level 2.`
+    },
+    hi: {
+      field: 'स्वावलंबी अधिगम (प्रथम पीढ़ी शिक्षार्थी)',
+      concern: 'घर पर शैक्षणिक मार्गदर्शन के अभाव में गृहकार्य अधूरा रहना और पुनरावृत्ति में कठिनाई।',
+      prevEdu: 'same',
+      social: 'पहली पीढ़ी के शिक्षार्थी; मेहनती अभिभावक पढ़ाई के प्रति अत्यंत सकारात्मक हैं।',
+      health: 'शारीरिक रूप से स्वस्थ, सक्रिय और अनुशासित।',
+      disability: 'कोई चिकित्सकीय रूप से प्रमाणित अधिगम अक्षमता नहीं है।',
+      teacherObs: 'कक्षा में सीखने के प्रति उत्साही थे, परंतु घर पर अभ्यास न होने से पाठ भूल जाते थे।',
+      splObs: 'विद्यालय में 15 मिनट का पुनरावृत्ति कोना और स्व-जाँच चित्र कार्यपत्रक के उपयोग का सुझाव दिया गया।',
+      strength: 'दृढ़ इच्छाशक्ति, अनुशासन और विद्यालय पुस्तकालय की पुस्तकों में रुचि।',
+      parentFb: 'अभिभावक प्रतिदिन शाम को 15 मिनट बच्चे के पास बैठकर उसकी पढ़ी कहानियाँ सुनते हैं।',
+      efforts: { counselling: true, pedagogical: true, discussSubject: true, discussCounsellor: false },
+      effortsOther: 'विद्यालय पुनरावृत्ति कोना, स्व-जाँच TLM कार्ड और पुस्तकालय पुस्तक-बैग नियम।',
+      result: 'स्वाध्याय की मजबूत आदत विकसित हुई; स्वतंत्र रूप से कार्य पूरा करते हैं और FLN स्तर-2 प्राप्त किया।',
+      storyCore: (p) => `अपने परिवार के पहले शिक्षार्थी हैं और घर पर पढ़ाई में सहायता उपलब्ध नहीं थी। शिक्षक ने विद्यालय में 15 मिनट का पुनरावृत्ति कोना व स्व-जाँच कार्ड शुरू किए और माता-पिता को शाम को कहानी सुनने हेतु प्रेरित किया। अपनी लगन से ${p.name} ने स्वाध्याय की आदत बनाई और FLN स्तर-2 हासिल किया।`
+    }
+  },
+  {
+    en: {
+      field: 'Attention Span & Focused Learning',
+      concern: 'Short attention span, frequent distraction during class, and slow task completion.',
+      prevEdu: 'same',
+      social: 'Joint family with lively surroundings; child needed structured quiet focus time.',
+      health: 'Energetic and healthy; normal vision and hearing.',
+      disability: 'No clinically diagnosed learning disability.',
+      teacherObs: 'Easily distracted by surroundings and left written exercises halfway through.',
+      splObs: 'Recommended breaking tasks into 5-minute chunks, front-row seating, and visual timer/star rewards.',
+      strength: 'High energy, creative thinking, and quick in hands-on activity games.',
+      parentFb: 'Parents reduced screen time at home and introduced short 10-minute puzzle and reading breaks.',
+      efforts: { counselling: true, pedagogical: true, discussSubject: false, discussCounsellor: true },
+      effortsOther: 'Chunked 5-minute worksheets, front-row seating, visual star chart, mindfulness breathing.',
+      result: 'Attention span improved noticeably; now completes classwork on time with calm focus.',
+      storyCore: (p) => `was full of energy but found it hard to stay focused without getting distracted. With the Special Educator's advice, the teacher seated ${p.him} in the front row, broke exercises into 5-minute tasks, and started a calm 2-minute breathing routine. Parents reduced screen time at home. Gradually, ${p.name}'s focus blossomed and today ${p.he} finishes worksheets neatly on time.`
+    },
+    hi: {
+      field: 'एकाग्रता एवं केंद्रित अधिगम',
+      concern: 'ध्यान भटकना, कक्षा में अस्थिरता और लिखित कार्य अधूरा छोड़ना।',
+      prevEdu: 'same',
+      social: 'संयुक्त परिवार; घर में शांत अध्ययन समय की आवश्यकता थी।',
+      health: 'ऊर्जावान एवं स्वस्थ; दृष्टि व श्रवण सामान्य।',
+      disability: 'कोई चिकित्सकीय रूप से प्रमाणित अधिगम अक्षमता नहीं है।',
+      teacherObs: 'आस-पास की गतिविधियों से जल्दी ध्यान भटक जाता था और कॉपी का काम अधूरा रह जाता था।',
+      splObs: 'कार्य को 5-5 मिनट के छोटे हिस्सों में बाँटने, आगे बैठाने और स्टार-चार्ट के प्रयोग की सलाह दी गई।',
+      strength: 'उच्च ऊर्जा, रचनात्मक सोच और गतिविधि आधारित खेलों में तेज।',
+      parentFb: 'अभिभावकों ने घर पर मोबाइल स्क्रीन समय कम कर पहेली व पठन खेल शुरू किए।',
+      efforts: { counselling: true, pedagogical: true, discussSubject: false, discussCounsellor: true },
+      effortsOther: '5-मिनट के छोटे कार्यपत्रक, अगली पंक्ति में बैठक, स्टार-चार्ट और शांत श्वास अभ्यास।',
+      result: 'एकाग्रता में उल्लेखनीय सुधार; अब समय पर और शुद्धता से कक्षा कार्य पूरा करते हैं।',
+      storyCore: (p) => `ऊर्जा से भरपूर थे, लेकिन ध्यान भटकने से कक्षा कार्य अधूरा रह जाता था। विशेष शिक्षक की सलाह पर शिक्षक ने आगे बैठाया, काम को 5-मिनट के छोटे हिस्सों में बाँटा और सुबह शांत श्वास अभ्यास कराया। घर पर मोबाइल समय कम होने से लाभ मिला और आज ${p.name} शांत एकाग्रता से पूरा कार्य करते हैं।`
+    }
+  },
+  {
+    en: {
+      field: 'Handwriting, Fine Motor Skills & Neatness',
+      concern: 'Poor pencil grip, uneven letter formation, and lack of spacing in notebook writing.',
+      prevEdu: 'same',
+      social: 'Supportive nuclear family; child enjoyed oral learning more than writing.',
+      health: 'Healthy with age-appropriate physical growth.',
+      disability: 'No clinically diagnosed learning disability.',
+      teacherObs: 'Knew answers orally but avoided writing; letters went off lines without word spacing.',
+      splObs: 'Advised clay modeling, finger-grip exercises, tracing templates, and finger-space technique.',
+      strength: 'Sharp oral memory, good comprehension, and eager to improve.',
+      parentFb: 'Parents practiced clay play and 5 lines of neat guided writing at home daily.',
+      efforts: { counselling: false, pedagogical: true, discussSubject: true, discussCounsellor: true },
+      effortsOther: 'Clay grip strengthening, tracing sheets, finger-space rule, Best Notebook appreciation badge.',
+      result: 'Handwriting transformed dramatically; now maintains neat spacing and won Best Notebook star.',
+      storyCore: (p) => `knew answers orally but avoided writing because of an uneven pencil grip and spacing. To build finger strength joyfully, the teacher introduced clay modeling, sand-tray tracing, and the "one-finger space" rule. Daily encouragement and a "Best Notebook Star" motivated ${p.him} deeply. Within months, ${p.name}'s handwriting became one of the neatest in class.`
+    },
+    hi: {
+      field: 'सुंदर लेखन एवं सूक्ष्म गत्यात्मक कौशल',
+      concern: 'पेंसिल पकड़ में कठिनाई, अक्षरों की बनावट असमान होना और शब्दों के बीच जगह न छोड़ना।',
+      prevEdu: 'same',
+      social: 'सहयोगी परिवार; बच्चा मौखिक रूप से तेज था पर लिखने से कतराता था।',
+      health: 'स्वस्थ; आयु के अनुसार सामान्य विकास।',
+      disability: 'कोई चिकित्सकीय रूप से प्रमाणित अधिगम अक्षमता नहीं है।',
+      teacherObs: 'मौखिक उत्तर सही देते थे, परंतु कॉपी में अक्षर लाइन से बाहर जाते थे और अंतराल नहीं रहता था।',
+      splObs: 'क्ले-मॉडलिंग, उंगलियों का व्यायाम, ट्रेसिंग शीट और वन-फिंगर स्पेस तकनीक की सलाह दी गई।',
+      strength: 'तेज मौखिक स्मरण शक्ति, अच्छी समझ और सीखने की ललक।',
+      parentFb: 'अभिभावकों ने घर पर रोज़ 5 पंक्तियाँ साफ लिखने का अभ्यास कराया।',
+      efforts: { counselling: false, pedagogical: true, discussSubject: true, discussCounsellor: true },
+      effortsOther: 'क्ले द्वारा उंगली व्यायाम, ट्रेसिंग शीट, फिंगर-स्पेस नियम और श्रेष्ठ कॉपी स्टार।',
+      result: 'लिखावट में अभूतपूर्व सुधार; अब साफ-सुथरे अक्षर व उचित अंतराल के साथ श्रेष्ठ कॉपी पुरस्कार पाया।',
+      storyCore: (p) => `को मौखिक उत्तर याद रहते थे, लेकिन पेंसिल पकड़ कमजोर होने से लिखावट अस्पष्ट थी। शिक्षक ने क्ले-मॉडलिंग, रेत-ट्रेसिंग और शब्दों के बीच "एक उंगली की जगह" का नियम सिखाया। "श्रेष्ठ कॉपी स्टार" से उत्साह बढ़ा और कुछ ही महीनों में ${p.name} की कॉपी कक्षा की सबसे सुंदर कॉपियों में गिनी जाने लगी।`
+    }
+  },
+  {
+    en: {
+      field: 'Art, Drawing & Holistic Development',
+      concern: 'Low interest in routine textbook copying; needed creative engagement.',
+      prevEdu: 'same',
+      social: 'Warm, creative home environment; enjoys paper crafts and sketching.',
+      health: 'Physically fit with excellent hand-eye coordination.',
+      disability: 'No clinically diagnosed learning disability.',
+      teacherObs: 'Restless during routine copying but showed extraordinary focus during drawing and craft periods.',
+      splObs: 'Recommended NEP 2020 Art-Integrated Learning (AIL) to connect drawing with Hindi & Maths.',
+      strength: 'Exceptional drawing, color sense, clay modeling, and visual storytelling.',
+      parentFb: 'Parents felt proud when the child\'s artwork was displayed in school, boosting academic interest too.',
+      efforts: { counselling: false, pedagogical: true, discussSubject: true, discussCounsellor: false },
+      effortsOther: 'Art-Integrated worksheets, illustrated word-bank notebook, school drawing activity prep.',
+      result: 'Won appreciation in school drawing activity and achieved FLN Level 2 through illustrated learning.',
+      storyCore: (p) => `grew restless during routine copying, yet worked with magic whenever crayons appeared. Embracing NEP 2020 Art-Integrated Learning, the teacher invited ${p.name} to draw pictures for every new Hindi word and Maths problem. This creative bridge sparked ${p.his} love for academics too! Today, ${p.he} has earned special appreciation for artwork while achieving FLN Level 2.`
+    },
+    hi: {
+      field: 'कला, चित्रकला एवं समग्र विकास',
+      concern: 'पारंपरिक कॉपी-लेखन में कम रुचि; रचनात्मक जुड़ाव की आवश्यकता।',
+      prevEdu: 'same',
+      social: 'सकारात्मक पारिवारिक माहौल; कागज की कलाकृतियों में विशेष रुचि।',
+      health: 'पूर्णतः स्वस्थ; उत्कृष्ट हस्त-नेत्र समन्वय।',
+      disability: 'कोई चिकित्सकीय रूप से प्रमाणित अधिगम अक्षमता नहीं है।',
+      teacherObs: 'लंबे लेखन में ऊब जाते थे, परंतु चित्रकला और क्राफ्ट में अद्भुत एकाग्रता दिखाते थे।',
+      splObs: 'NEP 2020 के कला-समेकित अधिगम (AIL) द्वारा पढ़ाई से जोड़ने का सुझाव दिया गया।',
+      strength: 'उत्कृष्ट चित्रकला, रंगों की समझ और दृश्य कथावाचन।',
+      parentFb: 'विद्यालय में चित्र प्रदर्शित होने पर अभिभावक गौरवान्वित हुए और पढ़ाई में रुचि बढ़ी।',
+      efforts: { counselling: false, pedagogical: true, discussSubject: true, discussCounsellor: false },
+      effortsOther: 'कला-समेकित कार्यपत्रक, सचित्र शब्द-कोश कॉपी और चित्रकला गतिविधि तैयारी।',
+      result: 'विद्यालय चित्रकला गतिविधि में सराहना प्राप्त की तथा सचित्र कहानियों से FLN स्तर-2 हासिल किया।',
+      storyCore: (p) => `पारंपरिक लेखन में जल्दी ऊब जाते थे, पर रंग-कागज मिलते ही जीवंत चित्र बना देते थे। NEP 2020 के कला-समेकित अधिगम को अपनाकर शिक्षक ने नए शब्दों व सवालों को चित्रों से जोड़ा। इस रचनात्मक सेतु ने पढ़ाई को खेल बना दिया—आज ${p.name} ने चित्रकला में प्रशंसा के साथ FLN स्तर-2 हासिल किया।`
+    }
+  },
+  {
+    en: {
+      field: 'Peer Leadership & Buddy-Learning Helper',
+      concern: 'Needed constructive channel for high social energy and early task completion.',
+      prevEdu: 'same',
+      social: 'Friendly, cooperative family background; respectful towards elders and peers.',
+      health: 'Healthy, energetic, and regular in attendance.',
+      disability: 'No clinically diagnosed learning disability.',
+      teacherObs: 'Finished classwork quickly and started chatting; needed meaningful leadership responsibility.',
+      splObs: 'Advised assigning Buddy-Learning Mentor role to help shy or struggling classmates.',
+      strength: 'Empathetic, fluent reader, strong numeracy, and natural team motivator.',
+      parentFb: 'Parents shared that the child feels proud helping classmates and has become more responsible at home.',
+      efforts: { counselling: false, pedagogical: true, discussSubject: true, discussCounsellor: false },
+      effortsOther: 'Buddy-Learning mentor badge, reading-corner leader, group activity coordinator.',
+      result: 'Emerged as a compassionate peer leader; helped classmates improve reading and numeracy.',
+      storyCore: (p) => `finished classwork quickly and was eager to talk with friends. Seeing ${p.his} warm heart and strong FLN skills, the teacher appointed ${p.name} as a "Buddy-Learning Helper" to assist classmates with matras and counting. ${p.He} took this role with patience and kindness. Today, ${p.name} helps classmates grow and shines as a peer leader.`
+    },
+    hi: {
+      field: 'सहपाठी नेतृत्व एवं बडी-लर्निंग सहयोगी',
+      concern: 'शीघ्र कार्य पूर्ण करने के बाद अतिरिक्त ऊर्जा को सकारात्मक दिशा देने की आवश्यकता।',
+      prevEdu: 'same',
+      social: 'सहयोगी पारिवारिक परिवेश; बड़ों व साथियों के प्रति विनम्र व्यवहार।',
+      health: 'स्वस्थ, ऊर्जावान और नियमित उपस्थिति।',
+      disability: 'कोई चिकित्सकीय रूप से प्रमाणित अधिगम अक्षमता नहीं है।',
+      teacherObs: 'अपना काम जल्दी पूरा कर लेते थे; इन्हें रचनात्मक नेतृत्व जिम्मेदारी देने की आवश्यकता थी।',
+      splObs: 'कमजोर या संकोची सहपाठियों की मदद के लिए बडी-लर्निंग मेंटर बनाने का सुझाव दिया गया।',
+      strength: 'सहानुभूतिपूर्ण, धाराप्रवाह पठन, मजबूत गणित और स्वाभाविक टीम-लीडर।',
+      parentFb: 'अभिभावकों ने बताया कि दूसरों की मदद करने से बच्चा घर पर भी अधिक जिम्मेदार बना है।',
+      efforts: { counselling: false, pedagogical: true, discussSubject: true, discussCounsellor: false },
+      effortsOther: 'बडी-लर्निंग मेंटर बैज, पठन-कोना प्रमुख और समूह गतिविधि समन्वयक।',
+      result: 'संवेदनशील सहपाठी नेता के रूप में उभरे; सहपाठियों को स्तर-1 से स्तर-2 तक पहुँचाने में मदद की।',
+      storyCore: (p) => `कक्षा कार्य बहुत जल्दी पूरा कर लेते थे। मजबूत FLN समझ और मिलनसार स्वभाव को देख शिक्षक ने उन्हें "बडी-लर्निंग सहयोगी" बनाया। ${p.name} ने धैर्य और स्नेह से सहपाठियों को मात्राएँ और गिनती सिखाई। आज वे कक्षा में सहपाठी नेतृत्व की प्रेरणादायक मिसाल बन गए हैं।`
+    }
+  },
+  {
+    en: {
+      field: 'English Reading & Phonics Breakthrough',
+      concern: 'Difficulty recognizing English letter sounds (phonics) and reading CVC 3-letter words.',
+      prevEdu: 'same',
+      social: 'Non-English-speaking home environment; first exposure to English is at school.',
+      health: 'Healthy with normal vision, hearing, and clear articulation.',
+      disability: 'No clinically diagnosed learning disability.',
+      teacherObs: 'Could recite A–Z by rote but could not decode simple 3-letter words like cat, pen, or sun.',
+      splObs: 'Advised jolly-phonics sound songs, rhyming word families, and picture-word wall.',
+      strength: 'Good musical memory, enthusiastic in action rhymes, and strong Hindi literacy.',
+      parentFb: 'Parents proudly listen as the child reads English signboards and short picture words at home.',
+      efforts: { counselling: false, pedagogical: true, discussSubject: true, discussCounsellor: false },
+      effortsOther: 'Phonics sound cards, CVC word-family charts, English action rhymes, classroom word wall.',
+      result: 'Achieved English FLN Level 2; decodes 3-4 letter words and reads short sentences aloud.',
+      storyCore: (p) => `could recite A to Z from memory but could not read simple words like "cat" or "sun". The teacher introduced joyful phonics sound songs, word-family charts, and an interactive picture word wall. With daily 10-minute sound-blending games, English clicked! Today, ${p.name} decodes 3- and 4-letter words confidently and reads short English sentences aloud.`
+    },
+    hi: {
+      field: 'अंग्रेजी पठन एवं ध्वनि-ज्ञान (Phonics) प्रगति',
+      concern: 'अंग्रेजी अक्षरों की ध्वनि (Phonics) पहचानने और 3-अक्षर के शब्द पढ़ने में कठिनाई।',
+      prevEdu: 'same',
+      social: 'गैर-अंग्रेजी भाषी पारिवारिक परिवेश; अंग्रेजी से पहला परिचय विद्यालय में हुआ।',
+      health: 'स्वस्थ; सामान्य दृष्टि, श्रवण और स्पष्ट उच्चारण।',
+      disability: 'कोई चिकित्सकीय रूप से प्रमाणित अधिगम अक्षमता नहीं है।',
+      teacherObs: 'A से Z तक रटा हुआ था, परंतु cat, pen जैसे सरल 3-अक्षर शब्द जोड़कर नहीं पढ़ पाते थे।',
+      splObs: 'फोनिक्स ध्वनि गीत, तुकांत शब्द-परिवार चार्ट और चित्र-शब्द दीवार के प्रयोग की सलाह दी गई।',
+      strength: 'अच्छी संगीतमय स्मरण शक्ति, एक्शन-राइम्स में उत्साह और मजबूत हिन्दी आधार।',
+      parentFb: 'अभिभावक गर्व से बताते हैं कि अब बच्चा रास्ते के अंग्रेजी बोर्ड भी पढ़ने की कोशिश करता है।',
+      efforts: { counselling: false, pedagogical: true, discussSubject: true, discussCounsellor: false },
+      effortsOther: 'फोनिक्स ध्वनि कार्ड, CVC शब्द-परिवार चार्ट, अंग्रेजी एक्शन-राइम्स और वर्ड-वॉल।',
+      result: 'अंग्रेजी FLN स्तर-2 प्राप्त किया; अब 3-4 अक्षर के शब्द और छोटे अंग्रेजी वाक्य पढ़ लेते हैं।',
+      storyCore: (p) => `को A से Z तक याद था, लेकिन सरल अंग्रेजी शब्द पढ़ना कठिन लगता था। शिक्षक ने मजेदार फोनिक्स ध्वनि-गीत, शब्द-परिवार चार्ट और चित्र-दीवार से रोज़ 10 मिनट अभ्यास कराया। धीरे-धीरे ध्वनि जोड़ना आ गया और आज ${p.name} अंग्रेजी में छोटे वाक्य आत्मविश्वास से पढ़ लेते हैं।`
+    }
+  },
+  {
+    en: {
+      field: 'Positive Behaviour & Classroom Adjustment',
+      concern: 'Initial irritability, reluctance to share materials, and difficulty adjusting in group activities.',
+      prevEdu: 'no',
+      social: 'First formal school experience; needed gentle guidance on classroom rules and sharing.',
+      health: 'Physically healthy and active.',
+      disability: 'No clinically diagnosed learning disability.',
+      teacherObs: 'Got upset easily during group turns and preferred working alone in the first two months.',
+      splObs: 'Counsellor recommended empathy stories, calm-down corner, and positive reinforcement for sharing.',
+      strength: 'Honest, affectionate once comfortable, and very responsible when given a task.',
+      parentFb: 'Parents noticed calmer behavior, polite speech, and excitement about school friends at home.',
+      efforts: { counselling: true, pedagogical: true, discussSubject: false, discussCounsellor: true },
+      effortsOther: 'Empathy storytelling, sharing-star praise, classroom cleanliness helper role.',
+      result: 'Adjusted harmoniously in class; shares happily with peers and shows steady FLN growth.',
+      storyCore: (p) => `entered school with little prior experience and found it hard to share or adjust in groups. With patience and warmth, the teacher and counsellor introduced empathy stories, "Sharing Star" praise, and trusted ${p.him} as a classroom helper. Feeling valued changed everything. Today, ${p.name} smiles warmly, shares joyfully with friends, and progresses steadily.`
+    },
+    hi: {
+      field: 'सकारात्मक व्यवहार एवं कक्षा समायोजन',
+      concern: 'प्रारंभिक चिड़चिड़ापन, सामग्री साझा करने में झिझक और समूह गतिविधियों में समायोजन की कठिनाई।',
+      prevEdu: 'no',
+      social: 'पहला औपचारिक विद्यालय अनुभव; कक्षा नियमों और समूह सहयोग के मार्गदर्शन की आवश्यकता थी।',
+      health: 'शारीरिक रूप से स्वस्थ एवं सक्रिय।',
+      disability: 'कोई चिकित्सकीय रूप से प्रमाणित अधिगम अक्षमता नहीं है।',
+      teacherObs: 'शुरुआती दो महीनों में समूह गतिविधियों में जल्दी निराश हो जाते थे और अकेले बैठना पसंद करते थे।',
+      splObs: 'काउंसलर ने सहानुभूति कहानियाँ, शांत कोना और साझा करने पर सकारात्मक प्रशंसा की सलाह दी।',
+      strength: 'ईमानदार, स्नेही स्वभाव और जिम्मेदारी मिलने पर अत्यंत निष्ठावान।',
+      parentFb: 'अभिभावकों ने घर पर भी अधिक शांत व्यवहार, विनम्र भाषा और मित्रों के प्रति उत्साह देखा।',
+      efforts: { counselling: true, pedagogical: true, discussSubject: false, discussCounsellor: true },
+      effortsOther: 'सहानुभूति कहानियाँ, शेयरिंग-स्टार प्रशंसा और कक्षा स्वच्छता सहयोगी भूमिका।',
+      result: 'कक्षा में सुंदर समायोजन हुआ; साथियों के साथ मिलकर सीखते हैं और FLN में निरंतर प्रगति कर रहे हैं।',
+      storyCore: (p) => `का यह पहला औपचारिक विद्यालय अनुभव था, जिससे शुरुआत में समूह में घुल-मिल नहीं पाते थे। शिक्षक और काउंसलर ने स्नेहपूर्ण व्यवहार, सहानुभूति कहानियों और "शेयरिंग-स्टार" प्रशंसा के साथ उन्हें कक्षा सहयोगी बनाया। अपनत्व मिलने से बदलाव आया—आज ${p.name} हँसी-खुशी सबके साथ सीखते हैं।`
+    }
+  }
+];
+
+const CSSS_STORY_INTROS = {
+  en: [
+    (n) => `At the start of the session, ${n} `,
+    (n) => `Early in the academic year, ${n} `,
+    (n) => `When the session began, ${n} `
+  ],
+  hi: [
+    (n) => `सत्र की शुरुआत में ${n} `,
+    (n) => `शैक्षणिक सत्र के आरंभ में ${n} `,
+    (n) => `शुरुआती दिनों में ${n} `
+  ]
+};
+
+const CSSS_STORY_OUTROS = {
+  en: [
+    ' This journey inspires the school community.',
+    ' Consistent effort proves every child shines with support.',
+    ' Wishing a bright and joyful future ahead.'
+  ],
+  hi: [
+    ' यह यात्रा विद्यालय परिवार के लिए गर्व का विषय है।',
+    ' निरंतर मेहनत से हर बच्चा चमक सकता है।',
+    ' उनके उज्ज्वल भविष्य की शुभकामनाएँ।'
+  ]
+};
+
+const CSSS_BOX_META = [
+  { key: 'areaOfConcern', path: 'student.cs.areaOfConcern', label: '1. Area of Concern', en: ['Difficulty in Hindi matra recognition & blending.', 'Irregular attendance causing learning gaps.', 'Confusion in place value & 2-digit addition.', 'Extreme shyness in speaking aloud.', 'Home-school language barrier affecting fluency.', 'Short attention span & incomplete classwork.'], hi: ['हिन्दी मात्रा पहचान व शब्द जोड़ने में कठिनाई।', 'अनियमित उपस्थिति से सीखने में अंतराल।', 'दहाई-इकाई स्थानीय मान व 2-अंकीय जोड़ में भ्रम।', 'अत्यधिक संकोच और कक्षा में बोलने में झिझक।', 'घर की बोली और विद्यालयी हिन्दी में अंतर।', 'ध्यान भटकना और लिखित कार्य अधूरा रहना।'] },
+  { key: 'socialLinguistic', path: 'student.cs.socialLinguistic', label: '3. Social & Linguistic', en: ['Nuclear family; first-generation learner with supportive parents.', 'Recently migrated family; regional language spoken at home.', 'Joint family; Hindi spoken at home.', 'Supportive family running a small neighborhood shop.'], hi: ['एकल परिवार; पहली पीढ़ी के शिक्षार्थी व सहयोगी माता-पिता।', 'हाल ही में दिल्ली आए परिवार से; घर में क्षेत्रीय बोली प्रयुक्त।', 'संयुक्त परिवार; घर में हिन्दी बोली जाती है।', 'सहयोगी परिवार; माता-पिता छोटा व्यवसाय चलाते हैं।'] },
+  { key: 'physicalHealth', path: 'student.cs.physicalHealth', label: '4. Physical Health', en: ['Physically active with normal vision and hearing.', 'Healthy, energetic, and maintains good hygiene.', 'Age-appropriate physical growth; no chronic illness.'], hi: ['शारीरिक रूप से सक्रिय; सामान्य दृष्टि एवं श्रवण।', 'स्वस्थ, ऊर्जावान और स्वच्छता की अच्छी आदत।', 'आयु के अनुसार स्वस्थ विकास; कोई दीर्घकालिक बीमारी नहीं।'] },
+  { key: 'learningDisability', path: 'student.cs.learningDisability', label: '5. Learning Disability (Neutral)', en: ['No clinically diagnosed learning disability.', 'None reported by parents or Special Educator.'], hi: ['कोई चिकित्सकीय रूप से प्रमाणित अधिगम अक्षमता नहीं है।', 'अभिभावक या विशेष शिक्षक द्वारा कोई अक्षमता नहीं पाई गई।'] },
+  { key: 'obsTeacher', path: 'student.cs.obsTeacher', label: '6. Observation by Teacher', en: ['Copied from board without understanding meanings.', 'Knew oral answers well but hesitated in writing.', 'Frequent absences broke continuity in learning.', 'Showed high curiosity during stories and drawing.'], hi: ['बिना अर्थ समझे श्यामपट्ट से केवल नकल करते थे।', 'मौखिक उत्तर जानते थे पर लिखने में झिझकते थे।', 'लगातार अनुपस्थिति से पढ़ाई की कड़ी टूट रही थी।', 'कहानी सुनाने और चित्रकला में विशेष रुचि दिखाते थे।'] },
+  { key: 'obsFeedback', path: 'student.cs.obsFeedback', label: '7. Spl. Educator / Counsellor', en: ['Normal cognition; advised 15-min daily multisensory practice.', 'Recommended front-row seating and visual star chart.', 'Advised CPA method with Ganit Mala and stick bundles.', 'Suggested gradual confidence steps up to assembly stage.'], hi: ['संज्ञान सामान्य; प्रतिदिन 15 मिनट बहु-इंद्रिय अभ्यास की सलाह।', 'अगली पंक्ति में बैठक व स्टार-चार्ट का सुझाव।', 'गणित माला और तीली बंडल से CPA विधि की सलाह।', 'आत्मविश्वास हेतु क्रमिक संवाद अभ्यास का सुझाव।'] },
+  { key: 'areaOfStrength', path: 'student.cs.areaOfStrength', label: '8. Area of Strength', en: ['Polite nature, attentive in stories, neat writing.', 'Exceptional drawing and creative craft skills.', 'Quick in oral rhymes and mental counting.', 'Empathetic, helpful towards peers, disciplined.'], hi: ['विनम्र स्वभाव, कहानी सुनने में रुचि और सुंदर लिखावट।', 'उत्कृष्ट चित्रकला और रचनात्मक क्राफ्ट।', 'मौखिक कविताओं और गिनती में तेज।', 'संवेदनशील, सहपाठियों के प्रति सहयोगी और अनुशासित।'] },
+  { key: 'parentsFeedback', path: 'student.cs.parentsFeedback', label: '9. Parents Feedback', en: ['Parents now ensure 15 minutes daily reading at home.', 'Adjusted morning routine for regular attendance.', 'Delighted to see child reciting poems confidently.', 'Reduced mobile screen time and encouraged reading.'], hi: ['अभिभावक अब रोज़ 15 मिनट पठन अभ्यास कराते हैं।', 'नियमित उपस्थिति हेतु सुबह की दिनचर्या सुधारी।', 'बच्चे को आत्मविश्वास से कविताएँ सुनाते देख प्रसन्न हैं।', 'घर पर मोबाइल समय कम कर पठन खेल शुरू किए।'] },
+  { key: 'effortsOther', path: 'student.cs.efforts.other', label: '10. Efforts Done (Other)', en: ['Picture flashcards, buddy-learning, weekly PTM calls.', 'Ganit Mala, stick bundles, number-line games.', 'Attendance star chart, book-monitor role.', 'Art-Integrated worksheets and tracing sheets.'], hi: ['चित्र फ्लैशकार्ड, बडी-लर्निंग, साप्ताहिक अभिभावक संवाद।', 'गणित माला, तीली बंडल, संख्या-रेखा खेल।', 'उपस्थिति स्टार-चार्ट, पुस्तक-मॉनिटर भूमिका।', 'कला-समेकित कार्यपत्रक और ट्रेसिंग शीट।'] },
+  { key: 'resultOutcomes', path: 'student.cs.resultOutcomes', label: '11. Result / Outcomes', en: ['Progressed from FLN Level 1 to Level 2; reads fluently.', 'Attendance improved markedly to 90%+.', 'Mastered place value & 2-digit sums independently.', 'Recited a poem confidently in Morning Assembly.'], hi: ['FLN स्तर-1 से स्तर-2 पर पहुंचे; धाराप्रवाह पठन।', 'उपस्थिति बढ़कर 90%+ हुई।', 'स्थानीय मान व 2-अंकीय जोड़ में दक्ष।', 'प्रार्थना सभा में पूरे आत्मविश्वास से कविता सुनाई।'] }
+];
+
+const CSSS_EFFORT_CHIPS = {
+  en: ['TLM Flashcards', 'Buddy Learning', 'Daily 15-min Remedial', 'Home Visit', 'Weekly Phone Call', 'Picture Storybooks', 'Blackboard Practice', 'Positive Star Chart'],
+  hi: ['TLM फ्लैशकार्ड', 'बडी-लर्निंग', 'दैनिक 15-मिनट अभ्यास', 'गृह-भेंट', 'साप्ताहिक फोन कॉल', 'चित्र-कथा पुस्तकें', 'श्यामपट्ट अभ्यास', 'पॉजिटिव स्टार-चार्ट']
+};
+
+function getCsSsStylePrefs() {
+  if (!DB.classSettings) DB.classSettings = {};
+  if (!DB.classSettings.csSsStylePrefs || typeof DB.classSettings.csSsStylePrefs !== 'object') {
+    DB.classSettings.csSsStylePrefs = Object.assign({}, CSSS_DEFAULT_STYLE_PREFS);
+  }
+  return Object.assign({}, CSSS_DEFAULT_STYLE_PREFS, DB.classSettings.csSsStylePrefs);
+}
+
+function applyCsSsStylePrefs() {
+  const prefs = getCsSsStylePrefs();
+  ['sheet_cs', 'sheet_ss'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (el.style && typeof el.style.setProperty === 'function') {
+      el.style.setProperty('--csss-font', prefs.fontFamily);
+      el.style.setProperty('--csss-ink', prefs.inkColor);
+      el.style.setProperty('--csss-ss-size', prefs.ssSize + 'px');
+      el.style.setProperty('--csss-ss-offset', prefs.ssOffset + 'px');
+      el.style.setProperty('--csss-overlay-x', prefs.overlayXMm + 'mm');
+      el.style.setProperty('--csss-overlay-y', prefs.overlayYMm + 'mm');
+    }
+    if (el.classList && typeof el.classList.toggle === 'function') {
+      el.classList.toggle('csss-handwriting', !!prefs.handwriting);
+      el.classList.toggle('csss-overlay-mode', !!prefs.overlayMode);
+    }
+  });
+
+  const fSel = document.getElementById('csssFontSelect'); if (fSel) fSel.value = prefs.fontFamily;
+  const cInp = document.getElementById('csssCustomInk'); if (cInp) cInp.value = prefs.inkColor;
+  document.querySelectorAll('.csss-swatch').forEach(sw => {
+    sw.classList.toggle('active', sw.getAttribute('data-csss-color') === prefs.inkColor);
+  });
+  const sSz = document.getElementById('csssSsSizeSlider'); if (sSz) sSz.value = String(prefs.ssSize);
+  const sSzLbl = document.getElementById('csssLblSsSize'); if (sSzLbl) sSzLbl.textContent = prefs.ssSize + 'px';
+  const sOf = document.getElementById('csssSsOffsetSlider'); if (sOf) sOf.value = String(prefs.ssOffset);
+  const sOfLbl = document.getElementById('csssLblSsOffset'); if (sOfLbl) sOfLbl.textContent = prefs.ssOffset + 'px';
+  const hw = document.getElementById('csssHandwritingChk'); if (hw) hw.checked = !!prefs.handwriting;
+  const pz = document.getElementById('csssPhotoZoom'); if (pz) pz.value = String(prefs.photoZoom);
+  const px = document.getElementById('csssPhotoX'); if (px) px.value = String(prefs.photoX);
+  const py = document.getElementById('csssPhotoY'); if (py) py.value = String(prefs.photoY);
+  const ov = document.getElementById('csssOverlayModeChk'); if (ov) ov.checked = !!prefs.overlayMode;
+  const ox = document.getElementById('csssOverlayX'); if (ox) ox.value = String(prefs.overlayXMm);
+  const oy = document.getElementById('csssOverlayY'); if (oy) oy.value = String(prefs.overlayYMm);
+  const oxL = document.getElementById('csssLblOx'); if (oxL) oxL.textContent = prefs.overlayXMm + 'mm';
+  const oyL = document.getElementById('csssLblOy'); if (oyL) oyL.textContent = prefs.overlayYMm + 'mm';
+
+  const ssImg = document.querySelector('#slot_ss img');
+  if (ssImg) {
+    ssImg.style.objectPosition = `${prefs.photoX}% ${prefs.photoY}%`;
+    ssImg.style.transform = `scale(${prefs.photoZoom})`;
+    ssImg.style.transformOrigin = 'center center';
+  }
+}
+
+function updateCsSsStylePref(key, val) {
+  if (!DB.classSettings) DB.classSettings = {};
+  if (!DB.classSettings.csSsStylePrefs) DB.classSettings.csSsStylePrefs = Object.assign({}, CSSS_DEFAULT_STYLE_PREFS);
+  DB.classSettings.csSsStylePrefs[key] = val;
+  applyCsSsStylePrefs();
+  if (key === 'ssSize' || key === 'fontFamily') {
+    const ed = document.getElementById('csssSsStoryEditor');
+    if (ed) handleCsSsStoryEditorInput(ed.value, true);
+  }
+  const cid = (typeof getActiveClassId === 'function') ? getActiveClassId() : 'cls_default';
+  const isRO = (typeof isClassAccessBlocked === 'function') && isClassAccessBlocked(cid);
+  if (!isRO && typeof saveDB === 'function') saveDB();
+}
+
+function resetCsSsStylePrefs() {
+  if (!DB.classSettings) DB.classSettings = {};
+  DB.classSettings.csSsStylePrefs = Object.assign({}, CSSS_DEFAULT_STYLE_PREFS);
+  applyCsSsStylePrefs();
+  const cid = (typeof getActiveClassId === 'function') ? getActiveClassId() : 'cls_default';
+  if (!((typeof isClassAccessBlocked === 'function') && isClassAccessBlocked(cid)) && typeof saveDB === 'function') saveDB();
+  if (typeof showToast === 'function') showToast('↺ CS/SS स्टाइल डिफ़ॉल्ट पर रीसेट हो गई!', 'info');
+}
+
+function _isCsSsEditingBlocked() {
+  const cid = (typeof getActiveClassId === 'function') ? getActiveClassId() : 'cls_default';
+  if (typeof isClassAccessBlocked === 'function' && isClassAccessBlocked(cid)) {
+    if (typeof showToast === 'function') showToast('🔒 Read-Only मोड में बदलाव नहीं किया जा सकता (प्रिंट व ओवरले देख सकते हैं)।', 'warning');
+    return true;
+  }
+  const st = (typeof getActiveStudent === 'function') ? getActiveStudent() : null;
+  if (!st) {
+    if (typeof showToast === 'function') showToast('⚠️ पहले कोई सक्रिय विद्यार्थी चुनें।', 'warning');
+    return true;
+  }
+  if (st.isLocked) {
+    if (typeof showToast === 'function') showToast('🔒 यह विद्यार्थी लॉक है — पहले अनलॉक करें।', 'warning');
+    return true;
+  }
+  if (st.status === 'slc') {
+    if (typeof showToast === 'function') showToast('🚩 SLC छात्र पर Auto-Fill बंद है।', 'warning');
+    return true;
+  }
+  return false;
+}
+
+function _ensureCsSsObjects(st) {
+  if (!st.cs) st.cs = {};
+  if (!st.cs.prevEdu) st.cs.prevEdu = { same: false, no: false, other: false };
+  if (!st.cs.fln) st.cs.fln = { hindiL1:'', hindiL2:'', mathsL1:'', mathsL2:'', englishL1:'', englishL2:'' };
+  if (!st.cs.att) st.cs.att = { apr:'', may:'', june:'', july:'', aug:'', sept:'', oct:'', nov:'', dec:'', jan:'', feb:'', mar:'' };
+  if (!st.cs.efforts) st.cs.efforts = { counselling:false, pedagogical:false, discussSubject:false, discussCounsellor:false, other:'' };
+  if (!Array.isArray(st.cs.lockedBoxes)) st.cs.lockedBoxes = [];
+  if (!st.ss) st.ss = {};
+  if (!st.ss.storyLines || typeof st.ss.storyLines !== 'object') st.ss.storyLines = {};
+}
+
+function _isBoxLocked(st, key) {
+  return Boolean(st && st.cs && Array.isArray(st.cs.lockedBoxes) && st.cs.lockedBoxes.includes(key));
+}
+
+function toggleCsSsBoxLock(key) {
+  const st = (typeof getActiveStudent === 'function') ? getActiveStudent() : null;
+  if (!st) return;
+  const cid = (typeof getActiveClassId === 'function') ? getActiveClassId() : 'cls_default';
+  if (typeof isClassAccessBlocked === 'function' && isClassAccessBlocked(cid)) return;
+  _ensureCsSsObjects(st);
+  const idx = st.cs.lockedBoxes.indexOf(key);
+  if (idx === -1) st.cs.lockedBoxes.push(key);
+  else st.cs.lockedBoxes.splice(idx, 1);
+  syncCsSsLockButtons();
+  renderCsSsBoxBuilder();
+  if (typeof saveDB === 'function') saveDB();
+}
+
+function syncCsSsLockButtons() {
+  const st = (typeof getActiveStudent === 'function') ? getActiveStudent() : null;
+  const pairs = [
+    ['csssLockAttBtn', 'att'],
+    ['csssLockFlnBtn', 'fln'],
+    ['csssLockEffortsBtn', 'efforts'],
+    ['csssLockSsBtn', 'ss_story']
+  ];
+  pairs.forEach(([id, key]) => {
+    const btn = document.getElementById(id);
+    if (!btn) return;
+    const locked = _isBoxLocked(st, key);
+    btn.textContent = locked ? '🔒 Locked' : '🔓 Auto';
+    btn.classList.toggle('locked', locked);
+  });
+}
+
+function toggleCsSsStudio() {
+  const dr = document.getElementById('csSsStudioDrawer');
+  if (!dr) return;
+  if (dr.classList.contains('open')) closeCsSsStudio();
+  else openCsSsStudio();
+}
+
+function openCsSsStudio() {
+  const dr = document.getElementById('csSsStudioDrawer');
+  const bd = document.getElementById('csSsStudioBackdrop');
+  if (dr) dr.classList.add('open');
+  if (bd) bd.style.display = 'block';
+  applyCsSsStylePrefs();
+  syncCsSsStudioFromActiveStudent();
+  renderCsSsBoxBuilder();
+}
+
+function closeCsSsStudio() {
+  const dr = document.getElementById('csSsStudioDrawer');
+  const bd = document.getElementById('csSsStudioBackdrop');
+  if (dr) dr.classList.remove('open');
+  if (bd) bd.style.display = 'none';
+}
+
+function switchCsSsStudioTab(tabKey) {
+  document.querySelectorAll('.csss-tab-btn').forEach(b => {
+    b.classList.toggle('active', b.getAttribute('data-csss-tab') === tabKey);
+  });
+  document.querySelectorAll('.csss-pane').forEach(p => {
+    p.classList.toggle('active', p.id === 'csss_pane_' + tabKey);
+  });
+  if (tabKey === 'boxes') renderCsSsBoxBuilder();
+}
+
+function _refreshCsSsDomFields() {
+  document.querySelectorAll('#sheet_cs .fld, #sheet_ss .fld').forEach(inp => {
+    const p = inp.getAttribute('data-path');
+    if (p && typeof getByPath === 'function') inp.value = getByPath(DB, p) || '';
+  });
+  [
+    'student.cs.prevEdu.same', 'student.cs.prevEdu.no', 'student.cs.prevEdu.other',
+    'student.cs.efforts.counselling', 'student.cs.efforts.pedagogical',
+    'student.cs.efforts.discussSubject', 'student.cs.efforts.discussCounsellor'
+  ].forEach(path => {
+    if (typeof updateCheckboxView === 'function') updateCheckboxView(path, !!getByPath(DB, path));
+  });
+  if (typeof requestAnimationFrame === 'function') {
+    requestAnimationFrame(() => {
+      if (typeof autoFitAllFieldsInScope === 'function') {
+        const s1 = document.getElementById('sheet_cs'); if (s1) autoFitAllFieldsInScope(s1);
+        const s2 = document.getElementById('sheet_ss'); if (s2) autoFitAllFieldsInScope(s2);
+      }
+    });
+  }
+}
+
+function _getCsSsStoryLineWidthPx() {
+  const sample = document.querySelector('#sheet_ss .fld[data-path="student.ss.storyLines.0"]');
+  if (sample && sample.clientWidth > 120) return sample.clientWidth - 8;
+  return 670; // ~87% of A4 210mm at 96dpi
+}
+
+function wrapStoryTextToLines(text, maxWidthPx, fontCss, explicitSizePx) {
+  const clean = String(text || '').replace(/\r\n/g, '\n').replace(/\s+/g, ' ').trim();
+  if (!clean) return [];
+  const words = clean.split(' ');
+  let measure = null;
+  if (typeof document !== 'undefined' && document.createElement) {
+    try {
+      const c = document.createElement('canvas');
+      const ctx = c.getContext && c.getContext('2d');
+      if (ctx) {
+        ctx.font = fontCss || "600 13px 'Segoe UI', 'Nirmala UI', 'Noto Sans Devanagari', Arial, sans-serif";
+        measure = (s) => ctx.measureText(s).width;
+      }
+    } catch(_e) {}
+  }
+  const prefs = getCsSsStylePrefs();
+  const parsedPxMatch = String(fontCss || '').match(/(\d+(?:\.\d+)?)px/);
+  const activePx = explicitSizePx || (parsedPxMatch ? parseFloat(parsedPxMatch[1]) : (Number(prefs.ssSize) || 13));
+  const estCharPx = Math.max(4.5, activePx * 0.56);
+  const fits = (line) => measure ? measure(line) <= maxWidthPx : (line.length * estCharPx <= maxWidthPx);
+
+  const lines = [];
+  let cur = '';
+  for (let i = 0; i < words.length; i++) {
+    const w = words[i];
+    const candidate = cur ? (cur + ' ' + w) : w;
+    if (!cur || fits(candidate)) {
+      cur = candidate;
+    } else {
+      lines.push(cur);
+      cur = w;
+    }
+  }
+  if (cur) lines.push(cur);
+  return lines;
+}
+
+function updateCsSsStoryBadge(text, wrappedLines) {
+  const badge = document.getElementById('csssSsBadge');
+  if (!badge) return;
+  const trimmed = String(text || '').trim();
+  const words = trimmed ? trimmed.split(/\s+/).length : 0;
+  const count = Array.isArray(wrappedLines) ? wrappedLines.length : 0;
+  if (count > 10) {
+    badge.classList.add('overflow');
+    badge.textContent = `${words} शब्द • Over 10 lines (${count}/10)!`;
+  } else {
+    badge.classList.remove('overflow');
+    badge.textContent = `${words} शब्द • ${count} / 10 लाइन`;
+  }
+}
+
+function handleCsSsStoryEditorInput(rawText, skipSave) {
+  const st = (typeof getActiveStudent === 'function') ? getActiveStudent() : null;
+  if (!st) return;
+  const prefs = getCsSsStylePrefs();
+  const fontCss = `600 ${prefs.ssSize}px ${prefs.fontFamily}`;
+  const lines = wrapStoryTextToLines(rawText, _getCsSsStoryLineWidthPx(), fontCss);
+  updateCsSsStoryBadge(rawText, lines);
+  if (skipSave) return;
+  const cid = (typeof getActiveClassId === 'function') ? getActiveClassId() : 'cls_default';
+  if (typeof isClassAccessBlocked === 'function' && isClassAccessBlocked(cid)) return;
+  if (st.isLocked || st.status === 'slc') return;
+
+  _ensureCsSsObjects(st);
+  st.ss.fullStory = rawText;
+  for (let i = 0; i < 10; i++) {
+    if (i < 9) {
+      st.ss.storyLines[String(i)] = lines[i] || '';
+    } else {
+      // Never silently truncate words: overflow stays in line 10 + red badge warns teacher!
+      st.ss.storyLines['9'] = lines.length > 9 ? lines.slice(9).join(' ') : '';
+    }
+  }
+  _refreshCsSsDomFields();
+  if (typeof saveDB === 'function') saveDB();
+}
+
+function autoFitCsSsStoryTenLines() {
+  if (_isCsSsEditingBlocked()) return;
+  const st = getActiveStudent();
+  _ensureCsSsObjects(st);
+  const ed = document.getElementById('csssSsStoryEditor');
+  const fullText = (ed ? ed.value : '') || st.ss.fullStory || Object.keys(st.ss.storyLines).sort((a,b) => Number(a)-Number(b)).map(k => st.ss.storyLines[k] || '').join(' ').trim();
+  if (!fullText) return;
+
+  const prefs = getCsSsStylePrefs();
+  let size = Number(prefs.ssSize) || 13;
+  const wPx = _getCsSsStoryLineWidthPx();
+  let lines = wrapStoryTextToLines(fullText, wPx, `600 ${size}px ${prefs.fontFamily}`, size);
+  while (lines.length > 10 && size > 9) {
+    size = +(size - 0.5).toFixed(1);
+    lines = wrapStoryTextToLines(fullText, wPx, `600 ${size}px ${prefs.fontFamily}`, size);
+  }
+  DB.classSettings.csSsStylePrefs = Object.assign({}, prefs, { ssSize: size });
+  applyCsSsStylePrefs();
+  st.ss.fullStory = fullText;
+  for (let i = 0; i < 10; i++) {
+    st.ss.storyLines[String(i)] = (i < 9) ? (lines[i] || '') : (lines.length > 9 ? lines.slice(9).join(' ') : '');
+  }
+  _refreshCsSsDomFields();
+  updateCsSsStoryBadge(fullText, lines);
+  if (typeof saveDB === 'function') saveDB();
+  if (typeof showToast === 'function') {
+    showToast(lines.length <= 10 ? `✓ 10 लाइनों में Auto-Fit हो गया (${size}px)!` : `⚠️ टेक्स्ट बहुत लंबा है (${lines.length} लाइनें) — कृपया थोड़ा छोटा करें।`, lines.length <= 10 ? 'success' : 'warning');
+  }
+}
+
+function syncCsSsStudioFromActiveStudent() {
+  const st = (typeof getActiveStudent === 'function') ? getActiveStudent() : null;
+  const lbl = document.getElementById('csssActiveStudentLabel');
+  if (lbl) {
+    lbl.textContent = st ? (`Roll ${st.rollNo || '-'} : ${st.studentName || 'रिक्त विद्यार्थी'}`) : 'कोई विद्यार्थी नहीं';
+  }
+  const gSel = document.getElementById('csssGenderSelect');
+  if (gSel && st && st.gender) {
+    const g = String(st.gender).toLowerCase();
+    if (g.startsWith('g') || g.startsWith('f')) gSel.value = 'girl';
+    else if (g.startsWith('b') || g.startsWith('m')) gSel.value = 'boy';
+  }
+  const ed = document.getElementById('csssSsStoryEditor');
+  if (ed) {
+    let text = '';
+    if (st && st.ss) {
+      if (st.ss.fullStory) text = st.ss.fullStory;
+      else if (st.ss.storyLines) {
+        text = [];
+        for (let i = 0; i < 10; i++) {
+          if (st.ss.storyLines[String(i)]) text.push(st.ss.storyLines[String(i)]);
+        }
+        text = text.join(' ').trim();
+      }
+    }
+    ed.value = text;
+    const prefs = getCsSsStylePrefs();
+    const lines = wrapStoryTextToLines(text, _getCsSsStoryLineWidthPx(), `600 ${prefs.ssSize}px ${prefs.fontFamily}`);
+    updateCsSsStoryBadge(text, lines);
+  }
+  syncCsSsLockButtons();
+}
+
+function applyCsSsPreset() {
+  if (_isCsSsEditingBlocked()) return;
+  const st = getActiveStudent();
+  _ensureCsSsObjects(st);
+  const idx = parseInt((document.getElementById('csssPresetSelect') || {}).value, 10) || 0;
+  const lang = ((document.getElementById('csssLangSelect') || {}).value) || 'hi';
+  const gender = ((document.getElementById('csssGenderSelect') || {}).value) || 'boy';
+  const data = (CSSS_SCENARIOS[idx] && CSSS_SCENARIOS[idx][lang]) ? CSSS_SCENARIOS[idx][lang] : CSSS_SCENARIOS[0][lang];
+
+  const rawName = (st.studentName || '').trim();
+  const displayName = rawName || (lang === 'hi' ? 'विद्यार्थी' : 'the student');
+  const p = {
+    name: displayName,
+    He: gender === 'girl' ? 'She' : 'He',
+    he: gender === 'girl' ? 'she' : 'he',
+    his: gender === 'girl' ? 'her' : 'his',
+    him: gender === 'girl' ? 'her' : 'him'
+  };
+
+  pushHistory();
+  const setIf = (lockKey, field, val) => {
+    if (!_isBoxLocked(st, lockKey)) st.cs[field] = val;
+  };
+  setIf('areaOfConcern', 'areaOfConcern', data.concern);
+  setIf('socialLinguistic', 'socialLinguistic', data.social);
+  setIf('physicalHealth', 'physicalHealth', data.health);
+  setIf('learningDisability', 'learningDisability', data.disability);
+  setIf('obsTeacher', 'obsTeacher', data.teacherObs);
+  setIf('obsFeedback', 'obsFeedback', data.splObs);
+  setIf('areaOfStrength', 'areaOfStrength', data.strength);
+  setIf('parentsFeedback', 'parentsFeedback', data.parentFb);
+  setIf('resultOutcomes', 'resultOutcomes', data.result);
+
+  if (!_isBoxLocked(st, 'prevEdu')) {
+    st.cs.prevEdu = { same: data.prevEdu === 'same', no: data.prevEdu === 'no', other: data.prevEdu === 'other' };
+  }
+  if (!_isBoxLocked(st, 'efforts')) {
+    st.cs.efforts.counselling = !!data.efforts.counselling;
+    st.cs.efforts.pedagogical = !!data.efforts.pedagogical;
+    st.cs.efforts.discussSubject = !!data.efforts.discussSubject;
+    st.cs.efforts.discussCounsellor = !!data.efforts.discussCounsellor;
+  }
+  if (!_isBoxLocked(st, 'effortsOther')) {
+    st.cs.efforts.other = data.effortsOther;
+  }
+  if (!_isBoxLocked(st, 'ss_field')) {
+    st.ss.field = data.field;
+  }
+  if (!_isBoxLocked(st, 'ss_story')) {
+    const story = CSSS_STORY_INTROS[lang][_csssVariationIdx](displayName) + data.storyCore(p) + CSSS_STORY_OUTROS[lang][_csssVariationIdx];
+    const ed = document.getElementById('csssSsStoryEditor');
+    if (ed) ed.value = story;
+    handleCsSsStoryEditorInput(story);
+  }
+  _refreshCsSsDomFields();
+  syncCsSsStudioFromActiveStudent();
+  if (typeof saveDB === 'function') saveDB();
+  if (typeof showToast === 'function') showToast('✓ Case Study और Success Story प्रीसेट से भर गए! (लॉक बॉक्स सुरक्षित रहे)', 'success');
+}
+
+function shuffleCsSsPresetVariation() {
+  _csssVariationIdx = (_csssVariationIdx + 1) % 3;
+  const badge = document.getElementById('csssVarBadge');
+  if (badge) badge.textContent = `Var ${_csssVariationIdx + 1}/3`;
+  applyCsSsPreset();
+}
+
+function clearActiveCsSsForms() {
+  if (_isCsSsEditingBlocked()) return;
+  const st = getActiveStudent();
+  _ensureCsSsObjects(st);
+  pushHistory();
+  ['areaOfConcern','socialLinguistic','physicalHealth','learningDisability','obsTeacher','obsFeedback','areaOfStrength','parentsFeedback','resultOutcomes'].forEach(k => {
+    if (!_isBoxLocked(st, k)) st.cs[k] = '';
+  });
+  if (!_isBoxLocked(st, 'prevEdu')) st.cs.prevEdu = { same:false, no:false, other:false };
+  if (!_isBoxLocked(st, 'efforts')) {
+    st.cs.efforts.counselling = false;
+    st.cs.efforts.pedagogical = false;
+    st.cs.efforts.discussSubject = false;
+    st.cs.efforts.discussCounsellor = false;
+  }
+  if (!_isBoxLocked(st, 'effortsOther')) st.cs.efforts.other = '';
+  if (!_isBoxLocked(st, 'att')) {
+    ['apr','may','june','july','aug','sept','oct','nov','dec','jan','feb','mar'].forEach(m => { st.cs.att[m] = ''; });
+  }
+  if (!_isBoxLocked(st, 'fln')) {
+    st.cs.fln = { hindiL1:'', hindiL2:'', mathsL1:'', mathsL2:'', englishL1:'', englishL2:'' };
+  }
+  if (!_isBoxLocked(st, 'ss_field')) st.ss.field = '';
+  if (!_isBoxLocked(st, 'ss_story')) {
+    st.ss.fullStory = '';
+    st.ss.storyLines = {};
+  }
+  _refreshCsSsDomFields();
+  syncCsSsStudioFromActiveStudent();
+  if (typeof saveDB === 'function') saveDB();
+  if (typeof showToast === 'function') showToast('✓ अनलॉक CS/SS बॉक्स साफ़ हो गए!', 'info');
+}
+
+function applyCsSsFieldPreset(val) {
+  if (!val || _isCsSsEditingBlocked()) return;
+  const st = getActiveStudent();
+  _ensureCsSsObjects(st);
+  if (_isBoxLocked(st, 'ss_field')) return;
+  st.ss.field = val;
+  _refreshCsSsDomFields();
+  if (typeof saveDB === 'function') saveDB();
+}
+
+function pullRealAttendanceIntoCs() {
+  if (_isCsSsEditingBlocked()) return;
+  const st = getActiveStudent();
+  _ensureCsSsObjects(st);
+  if (_isBoxLocked(st, 'att')) {
+    if (typeof showToast === 'function') showToast('🔒 Attendance बॉक्स लॉक है — पहले अनलॉक करें।', 'warning');
+    return;
+  }
+  const rIdx = (DB.students || []).findIndex(s => s && s.id === st.id);
+  if (rIdx === -1) return;
+
+  const fmt = ((document.getElementById('csssAttFormatSelect') || {}).value) || 'ratio';
+  const blankFuture = Boolean((document.getElementById('csssAttBlankFutureChk') || { checked: true }).checked);
+  const now = new Date();
+  const curYM = now.getFullYear() * 12 + now.getMonth();
+  const months = ['apr','may','june','july','aug','sept','oct','nov','dec','jan','feb','mar'];
+  const fmtDays = (n) => (Math.abs(n - Math.round(n)) < 0.01 ? String(Math.round(n)) : n.toFixed(1));
+
+  pushHistory();
+  months.forEach(mKey => {
+    if (_isBoxLocked(st, 'att_' + mKey)) return;
+    const info = ATT_MONTH_INFO[mKey];
+    if (!info) return;
+    const mYM = info.year * 12 + info.monthIdx;
+    if (blankFuture && mYM > curYM) {
+      st.cs.att[mKey] = '';
+      return;
+    }
+    const stats = getStudentMonthlyAttendanceStats(st, rIdx, mKey);
+    // June / summer vacation / zero working days -> em dash, NEVER 0/0 or NaN%!
+    if (!stats || !stats.eligibleSessions || stats.eligibleSessions <= 0) {
+      st.cs.att[mKey] = '—';
+      return;
+    }
+    // Check if teacher has actually marked at least one attendance entry in this month for this student
+    const mAtt = (DB.attendance && DB.attendance[mKey]) ? DB.attendance[mKey] : {};
+    let hasEntry = false;
+    for (let d = 1; d <= (info.days || 30); d++) {
+      if (mAtt[`s_${rIdx}_d_${d}_1`] || mAtt[`s_${rIdx}_d_${d}_2`] || mAtt[`s_${rIdx}_d_${d}`]) {
+        hasEntry = true;
+        break;
+      }
+    }
+    if (!hasEntry) {
+      st.cs.att[mKey] = '';
+      return;
+    }
+    if (fmt === 'pct') {
+      const pct = Math.min(100, Math.max(0, Math.round(stats.pct)));
+      st.cs.att[mKey] = pct + '%';
+    } else if (fmt === 'days') {
+      st.cs.att[mKey] = fmtDays(stats.presentDays);
+    } else {
+      st.cs.att[mKey] = `${fmtDays(stats.presentDays)}/${fmtDays(stats.eligibleDays)}`;
+    }
+  });
+  _refreshCsSsDomFields();
+  if (typeof saveDB === 'function') saveDB();
+  if (typeof showToast === 'function') showToast('✓ असली Attendance रजिस्टर से डेटा भर गया! (जून = —, आने वाले महीने खाली)', 'success');
+}
+
+function pullRealFlnIntoCs() {
+  if (_isCsSsEditingBlocked()) return;
+  const st = getActiveStudent();
+  _ensureCsSsObjects(st);
+  if (_isBoxLocked(st, 'fln')) {
+    if (typeof showToast === 'function') showToast('🔒 FLN बॉक्स लॉक है — पहले अनलॉक करें।', 'warning');
+    return;
+  }
+  const rIdx = (DB.students || []).findIndex(s => s && s.id === st.id);
+  if (rIdx === -1) return;
+
+  const scores = DB.flnSheetScores || {};
+  const dates = DB.flnSheetDates || [];
+  const subjMap = [
+    { code: 'h', l1: 'hindiL1', l2: 'hindiL2' },
+    { code: 'm', l1: 'mathsL1', l2: 'mathsL2' },
+    { code: 'e', l1: 'englishL1', l2: 'englishL2' }
+  ];
+
+  pushHistory();
+  let foundAny = false;
+  subjMap.forEach(sm => {
+    let firstLvl = null, lastLvl = null;
+    for (let dIdx = 1; dIdx <= 20; dIdx++) {
+      const dObj = dates[dIdx - 1];
+      if (typeof isFlnCellLockedForSlc === 'function' && isFlnCellLockedForSlc(st, dIdx, dObj && dObj.defaultDate)) continue;
+      const raw = String(scores[`s_${rIdx}_d_${dIdx}_${sm.code}`] || '').trim().toUpperCase().replace(/^L/, '');
+      const num = parseInt(raw, 10);
+      if (num >= 1 && num <= 5) {
+        if (firstLvl === null) firstLvl = num;
+        lastLvl = num;
+        foundAny = true;
+      }
+    }
+    if (lastLvl === null) {
+      st.cs.fln[sm.l1] = '';
+      st.cs.fln[sm.l2] = '';
+    } else if (firstLvl === 1 && lastLvl >= 2) {
+      st.cs.fln[sm.l1] = '';
+      st.cs.fln[sm.l2] = 'L1→L2';
+    } else if (lastLvl === 1) {
+      st.cs.fln[sm.l1] = '✓';
+      st.cs.fln[sm.l2] = '';
+    } else {
+      st.cs.fln[sm.l1] = '';
+      st.cs.fln[sm.l2] = '✓';
+    }
+  });
+  _refreshCsSsDomFields();
+  if (typeof saveDB === 'function') saveDB();
+  if (typeof showToast === 'function') {
+    showToast(foundAny ? '✓ असली FLN शीट से स्तर (L1/L2/L1→L2) भर गए!' : 'ℹ️ FLN शीट में इस विद्यार्थी के कोई स्तर दर्ज नहीं मिले।', foundAny ? 'success' : 'info');
+  }
+}
+
+function renderCsSsBoxBuilder() {
+  const st = (typeof getActiveStudent === 'function') ? getActiveStudent() : null;
+  const lang = ((document.getElementById('csssLangSelect') || {}).value) || 'hi';
+
+  const chipsEl = document.getElementById('csssEffortChips');
+  if (chipsEl) {
+    chipsEl.innerHTML = '';
+    (CSSS_EFFORT_CHIPS[lang] || CSSS_EFFORT_CHIPS.hi).forEach(txt => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'csss-chip';
+      b.textContent = '+ ' + txt;
+      b.onclick = () => {
+        if (_isCsSsEditingBlocked()) return;
+        const curSt = getActiveStudent(); _ensureCsSsObjects(curSt);
+        if (_isBoxLocked(curSt, 'effortsOther')) return;
+        curSt.cs.efforts.other = curSt.cs.efforts.other ? (curSt.cs.efforts.other + ', ' + txt) : txt;
+        _refreshCsSsDomFields();
+        if (typeof saveDB === 'function') saveDB();
+      };
+      chipsEl.appendChild(b);
+    });
+  }
+
+  const listEl = document.getElementById('csssBoxBuilderList');
+  if (!listEl) return;
+  listEl.innerHTML = '';
+  CSSS_BOX_META.forEach(item => {
+    const locked = _isBoxLocked(st, item.key);
+    const card = document.createElement('div');
+    card.className = 'csss-card';
+    card.style.padding = '8px';
+    const opts = (item[lang] || item.hi).map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('');
+    card.innerHTML = `
+      <div class="csss-card-title">
+        <span>${escapeHtml(item.label)}</span>
+        <button type="button" class="csss-lock-btn ${locked ? 'locked' : ''}" data-lock="${item.key}">${locked ? '🔒 Locked' : '🔓 Auto'}</button>
+      </div>
+      <div class="csss-row">
+        <select class="csss-select" style="flex:1; font-size:11px;">${opts}</select>
+        <button type="button" class="csss-btn csss-btn-primary" style="padding:4px 8px; font-size:10.5px;" data-act="set">Set</button>
+        <button type="button" class="csss-btn csss-btn-soft" style="padding:4px 8px; font-size:10.5px;" data-act="add">+Add</button>
+      </div>
+    `;
+    card.querySelector('[data-lock]').onclick = () => toggleCsSsBoxLock(item.key);
+    const setOrAdd = (isAdd) => {
+      if (_isCsSsEditingBlocked()) return;
+      const curSt = getActiveStudent(); _ensureCsSsObjects(curSt);
+      if (_isBoxLocked(curSt, item.key)) {
+        if (typeof showToast === 'function') showToast('🔒 यह बॉक्स लॉक है — पहले अनलॉक करें।', 'warning');
+        return;
+      }
+      const val = card.querySelector('select').value;
+      const prev = (typeof getByPath === 'function' ? getByPath(DB, item.path) : '') || '';
+      const next = (isAdd && prev.trim()) ? (prev.trim() + ' ' + val) : val;
+      if (typeof setByPath === 'function') setByPath(DB, item.path, next);
+      _refreshCsSsDomFields();
+      if (typeof saveDB === 'function') saveDB();
+    };
+    card.querySelector('[data-act="set"]').onclick = () => setOrAdd(false);
+    card.querySelector('[data-act="add"]').onclick = () => setOrAdd(true);
+    listEl.appendChild(card);
+  });
+}
+
+const CURRENT_APP_BUILD_ID = '20261226201841';
 let _pendingUpdateBuildId = '';
 let _lastUpdateCheckTs = 0;
 
