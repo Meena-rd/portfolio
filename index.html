@@ -2,7 +2,7 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="app-build-id" content="20261226201841">
+<meta name="app-build-id" content="20261226213706">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
 <!-- 📱 iOS & Android Progressive Web App (PWA) Capabilities -->
 <meta name="mobile-web-app-capable" content="yes">
@@ -1331,6 +1331,9 @@
       box-shadow: none !important;
       border-radius: 0 !important;
       width: 100% !important;
+      height: 297mm !important;
+      max-height: 297mm !important;
+      overflow: hidden !important;
       page-break-after: always !important;
       page-break-inside: avoid !important;
       margin: 0 !important;
@@ -1339,8 +1342,10 @@
       overflow: visible !important;
     }
     .sheet-bg {
+      display: block !important;
       width: 100% !important;
-      height: 100vh !important;
+      height: 297mm !important;
+      max-height: 297mm !important;
       -webkit-print-color-adjust: exact !important;
       print-color-adjust: exact !important;
     }
@@ -1606,6 +1611,12 @@
   }
   #sheet_cs .fld:not(.fld-sess-digit), #sheet_ss .fld:not(.fld-sess-digit) {
     transform-origin: left center;
+  }
+  #sheet_cs .fld[data-path^="student.cs.att."] {
+    font-size: 8.5px !important;
+    padding: 0 1px !important;
+    letter-spacing: -0.2px !important;
+    text-align: center !important;
   }
   #sheet_ss .fld[data-path^="student.ss.storyLines."] {
     font-size: var(--csss-ss-size) !important;
@@ -2782,7 +2793,8 @@
   }
   body.auth-gate-locked #workspace,
   body.auth-gate-locked .top-toolbar,
-  body.auth-gate-locked #aiAssistantFab {
+  body.auth-gate-locked #aiAssistantFab,
+  body.auth-gate-locked #csSsStudioDrawer {
     visibility: hidden !important;
     pointer-events: none !important;
   }
@@ -3528,18 +3540,18 @@
           <input class="fld" style="left:58.4%; top:34.1%; width:7.0%; height:1.4%; font-size:12.5px; font-weight:700; text-align:center;" data-path="student.cs.fln.mathsL2">
           <input class="fld" style="left:51.9%; top:35.4%; width:6.3%; height:1.4%; font-size:12.5px; font-weight:700; text-align:center;" data-path="student.cs.fln.englishL1">
           <input class="fld" style="left:58.4%; top:35.4%; width:7.0%; height:1.4%; font-size:12.5px; font-weight:700; text-align:center;" data-path="student.cs.fln.englishL2">
-          <input class="fld" style="left:72.1%; top:31.6%; width:3.2%; height:1.4%; font-size:11.5px; font-weight:700; text-align:center;" data-path="student.cs.att.apr">
-          <input class="fld" style="left:80.4%; top:31.6%; width:3.2%; height:1.4%; font-size:11.5px; font-weight:700; text-align:center;" data-path="student.cs.att.aug">
-          <input class="fld" style="left:89.5%; top:31.6%; width:3.2%; height:1.4%; font-size:11.5px; font-weight:700; text-align:center;" data-path="student.cs.att.dec">
-          <input class="fld" style="left:72.1%; top:32.9%; width:3.2%; height:1.4%; font-size:11.5px; font-weight:700; text-align:center;" data-path="student.cs.att.may">
-          <input class="fld" style="left:80.4%; top:32.9%; width:3.2%; height:1.4%; font-size:11.5px; font-weight:700; text-align:center;" data-path="student.cs.att.sept">
-          <input class="fld" style="left:89.5%; top:32.9%; width:3.2%; height:1.4%; font-size:11.5px; font-weight:700; text-align:center;" data-path="student.cs.att.jan">
-          <input class="fld" style="left:72.1%; top:34.1%; width:3.2%; height:1.4%; font-size:11.5px; font-weight:700; text-align:center;" data-path="student.cs.att.june">
-          <input class="fld" style="left:80.4%; top:34.1%; width:3.2%; height:1.4%; font-size:11.5px; font-weight:700; text-align:center;" data-path="student.cs.att.oct">
-          <input class="fld" style="left:89.5%; top:34.1%; width:3.2%; height:1.4%; font-size:11.5px; font-weight:700; text-align:center;" data-path="student.cs.att.feb">
-          <input class="fld" style="left:72.1%; top:35.4%; width:3.2%; height:1.4%; font-size:11.5px; font-weight:700; text-align:center;" data-path="student.cs.att.july">
-          <input class="fld" style="left:80.4%; top:35.4%; width:3.2%; height:1.4%; font-size:11.5px; font-weight:700; text-align:center;" data-path="student.cs.att.nov">
-          <input class="fld" style="left:89.5%; top:35.4%; width:3.2%; height:1.4%; font-size:11.5px; font-weight:700; text-align:center;" data-path="student.cs.att.mar">
+          <input class="fld" style="left:71.8%; top:31.6%; width:3.8%; height:1.4%; font-size:8.5px; font-weight:700; text-align:center;" data-path="student.cs.att.apr">
+          <input class="fld" style="left:80.1%; top:31.6%; width:3.8%; height:1.4%; font-size:8.5px; font-weight:700; text-align:center;" data-path="student.cs.att.aug">
+          <input class="fld" style="left:89.2%; top:31.6%; width:3.8%; height:1.4%; font-size:8.5px; font-weight:700; text-align:center;" data-path="student.cs.att.dec">
+          <input class="fld" style="left:71.8%; top:32.9%; width:3.8%; height:1.4%; font-size:8.5px; font-weight:700; text-align:center;" data-path="student.cs.att.may">
+          <input class="fld" style="left:80.1%; top:32.9%; width:3.8%; height:1.4%; font-size:8.5px; font-weight:700; text-align:center;" data-path="student.cs.att.sept">
+          <input class="fld" style="left:89.2%; top:32.9%; width:3.8%; height:1.4%; font-size:8.5px; font-weight:700; text-align:center;" data-path="student.cs.att.jan">
+          <input class="fld" style="left:71.8%; top:34.1%; width:3.8%; height:1.4%; font-size:8.5px; font-weight:700; text-align:center;" data-path="student.cs.att.june">
+          <input class="fld" style="left:80.1%; top:34.1%; width:3.8%; height:1.4%; font-size:8.5px; font-weight:700; text-align:center;" data-path="student.cs.att.oct">
+          <input class="fld" style="left:89.2%; top:34.1%; width:3.8%; height:1.4%; font-size:8.5px; font-weight:700; text-align:center;" data-path="student.cs.att.feb">
+          <input class="fld" style="left:71.8%; top:35.4%; width:3.8%; height:1.4%; font-size:8.5px; font-weight:700; text-align:center;" data-path="student.cs.att.july">
+          <input class="fld" style="left:80.1%; top:35.4%; width:3.8%; height:1.4%; font-size:8.5px; font-weight:700; text-align:center;" data-path="student.cs.att.nov">
+          <input class="fld" style="left:89.2%; top:35.4%; width:3.8%; height:1.4%; font-size:8.5px; font-weight:700; text-align:center;" data-path="student.cs.att.mar">
           <textarea class="fld" style="left:5.0%; top:40.0%; width:44.0%; height:4.2%; font-size:13.5px;" data-path="student.cs.socialLinguistic"></textarea>
           <textarea class="fld" style="left:52.0%; top:40.0%; width:44.5%; height:4.2%; font-size:13.5px;" data-path="student.cs.physicalHealth"></textarea>
           <textarea class="fld" style="left:5.0%; top:47.0%; width:91.5%; height:4.2%; font-size:13.5px;" data-path="student.cs.learningDisability"></textarea>
@@ -5290,6 +5302,21 @@
                   <button type="button" onclick="closeStorageModal(); openFirebaseAuthModal();" style="background:#15803d; color:#fff; border:none; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:800; cursor:pointer;">🔥 Gmail लॉगिन / Sync</button>
                   <button type="button" onclick="closeStorageModal(); openFirebaseSetupModal();" style="background:#fff; color:#15803d; border:1.5px solid #22c55e; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:800; cursor:pointer;">⚙️ Firebase Config</button>
                 </div>
+              </div>
+            </div>
+
+            <div style="background:#fff7ed; border:1.5px solid #fb923c; border-radius:8px; padding:12px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                <div>
+                  <div style="font-weight:800; font-size:13.5px; color:#9a3412;">⏱️ ऑटो-लॉगआउट व साझा कंप्यूटर सुरक्षा</div>
+                  <div id="secAutoLogoutStatusDesc" style="font-size:11.5px; color:#c2410c; margin-top:2px;">15 मिनट निष्क्रिय रहने, ब्राउज़र बंद करने या नया दिन शुरू होने पर अपने आप लॉगआउट होगा।</div>
+                </div>
+                <select id="secAutoLogoutSelect" onchange="setAutoLogoutMinutes(this.value)" style="padding:6px 10px; border:1.5px solid #f97316; border-radius:6px; font-size:12px; font-weight:800; background:#fff; color:#9a3412; cursor:pointer;">
+                  <option value="5">5 मिनट</option>
+                  <option value="10">10 मिनट</option>
+                  <option value="15" selected>15 मिनट (अनुशंसित)</option>
+                  <option value="30">30 मिनट</option>
+                </select>
               </div>
             </div>
           </div>
@@ -13637,6 +13664,7 @@ function switchFlnSheetPart(partNum) {
   if (bAll) { bAll.style.background = (partNum === 0) ? '#0f766e' : '#64748b'; }
 
   renderFlnAssessmentSheet();
+  if (typeof _applyReadOnlyGuardToWorkspaceInputs === 'function') _applyReadOnlyGuardToWorkspaceInputs();
 }
 
 function renderFlnAssessmentSheet() {
@@ -14923,6 +14951,7 @@ const ATT_MONTH_INFO = new Proxy({}, {
 function changeAttendanceMonth(monthKey) {
   currentAttendanceMonth = monthKey;
   renderAttendanceRegister();
+  if (typeof _applyReadOnlyGuardToWorkspaceInputs === 'function') _applyReadOnlyGuardToWorkspaceInputs();
 }
 
 function isScientificNotationVal(val) {
@@ -18806,6 +18835,7 @@ function switchResultExam(examKey) {
   }
 
   renderResultTable();
+  if (typeof _applyReadOnlyGuardToWorkspaceInputs === 'function') _applyReadOnlyGuardToWorkspaceInputs();
 }
 
 function updateResultMaxMarks(val) {
@@ -18816,6 +18846,7 @@ function updateResultMaxMarks(val) {
   DB.classSettings.resultMaxMarks[currentResultExam] = max;
   saveDBDirect();
   renderResultTable();
+  if (typeof _applyReadOnlyGuardToWorkspaceInputs === 'function') _applyReadOnlyGuardToWorkspaceInputs();
 }
 
 function calculateGrade(marks, maxMarks) {
@@ -26008,8 +26039,8 @@ function connectGoogleDrive() {
       </div>
       <button type="button" id="btnOpenGateLogin" onclick="openFirebaseAuthModal()" style="width:100%; padding:11px 16px; background:#15803d; color:#ffffff; border:none; border-radius:8px; font-size:14px; font-weight:900; cursor:pointer; box-shadow:0 4px 12px rgba(21,128,61,0.3);">🔥 अपनी Gmail से लॉगिन करें / साइन-अप करें</button>
       <div style="margin-top:12px; font-size:11px; color:#64748b; text-align:left; background:#f8fafc; padding:8px 10px; border-radius:7px; border:1px solid #e2e8f0; line-height:1.45;">
-        💡 <strong>स्कूल कंप्यूटर पर:</strong> अपना काम खत्म होते ही ऊपर से <strong>लॉगआउट</strong> ज़रूर करें ताकि अगला शिक्षक अपनी Gmail से लॉगिन कर सके।<br>
-        📱 <strong>पर्सनल मोबाइल पर:</strong> एक बार लॉगिन के बाद आपका डेटा मोबाइल व क्लाउड दोनों में सिंक रहेगा।
+        🔒 <strong>ऑटो-लॉगआउट सुरक्षा सक्रिय:</strong> काम न करने पर (<span id="gateTimeoutLabel">15</span> मिनट), ब्राउज़र बंद करने पर या अगले दिन ऐप अपने आप लॉगआउट हो जाता है।<br>
+        💡 <strong>स्कूल कंप्यूटर पर:</strong> काम खत्म होते ही ऊपर <strong>🚪</strong> बटन दबाकर तुरंत लॉगआउट करें।
       </div>
     </div>
   </div>
@@ -26047,9 +26078,9 @@ function connectGoogleDrive() {
           </div>
         </div>
         <label style="display:block; font-size:11.5px; font-weight:800; color:#334155; margin-bottom:3px;">अपनी निजी Gmail (Personal Email)</label>
-        <input type="email" autocomplete="off" name="mcd_fb_email_nocache" id="fbEmailInput" placeholder="teacher@gmail.com" style="width:100%; padding:7px 10px; border:1.5px solid #cbd5e1; border-radius:6px; margin-bottom:8px; box-sizing:border-box; font-size:13px;">
+        <input type="email" autocomplete="off" data-lpignore="true" data-form-type="other" spellcheck="false" autocapitalize="off" readonly onpointerdown="this.removeAttribute('readonly')" onfocus="this.removeAttribute('readonly')" name="mcd_fb_email_nocache" id="fbEmailInput" placeholder="teacher@gmail.com" style="width:100%; padding:7px 10px; border:1.5px solid #cbd5e1; border-radius:6px; margin-bottom:8px; box-sizing:border-box; font-size:13px;">
         <label style="display:block; font-size:11.5px; font-weight:800; color:#334155; margin-bottom:3px;">पासवर्ड (कम से कम 6 अक्षर)</label>
-        <input type="password" autocomplete="new-password" name="mcd_fb_pass_nocache" id="fbPasswordInput" placeholder="••••••••" style="width:100%; padding:7px 10px; border:1.5px solid #cbd5e1; border-radius:6px; margin-bottom:8px; box-sizing:border-box; font-size:13px;" onkeydown="if(event.key==='Enter') submitFirebaseAuthForm()">
+        <input type="password" autocomplete="new-password" data-lpignore="true" data-form-type="other" spellcheck="false" autocapitalize="off" readonly onpointerdown="this.removeAttribute('readonly')" onfocus="this.removeAttribute('readonly')" name="mcd_fb_pass_nocache" id="fbPasswordInput" placeholder="••••••••" style="width:100%; padding:7px 10px; border:1.5px solid #cbd5e1; border-radius:6px; margin-bottom:8px; box-sizing:border-box; font-size:13px;" onkeydown="if(event.key==='Enter') submitFirebaseAuthForm()">
         <div id="fbAuthMsgBox" style="display:none; font-size:11.5px; font-weight:700; padding:7px 10px; border-radius:6px; margin-bottom:8px;"></div>
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
           <button type="button" onclick="sendFirebaseForgotPassword()" style="background:transparent; border:none; color:#0284c7; font-size:11.5px; font-weight:800; cursor:pointer; text-decoration:underline; padding:0;">🔑 पासवर्ड भूल गए? (Gmail Reset)</button>
@@ -26063,11 +26094,20 @@ function connectGoogleDrive() {
           <div id="fbCurrentUserEmail" style="font-size:13px; font-weight:900; color:#0f172a; margin-top:2px;">-</div>
           <div id="fbCloudSyncInfo" style="font-size:11px; color:#475569; margin-top:4px;">क्लाउड से केवल आपकी अपनी कक्षाएँ दिखेंगी व सुरक्षित रहेंगी।</div>
         </div>
+        <div style="background:#fff7ed; border:1px solid #fdba74; border-radius:8px; padding:8px 10px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <span style="font-size:11px; font-weight:800; color:#9a3412;">⏱️ ऑटो-लॉगआउट समय:</span>
+          <select id="fbModalAutoLogoutSelect" onchange="setAutoLogoutMinutes(this.value)" style="padding:4px 8px; border:1px solid #f97316; border-radius:5px; font-size:11.5px; font-weight:800; background:#fff; color:#9a3412; cursor:pointer;">
+            <option value="5">5 मिनट</option>
+            <option value="10">10 मिनट</option>
+            <option value="15" selected>15 मिनट</option>
+            <option value="30">30 मिनट</option>
+          </select>
+        </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
           <button type="button" onclick="syncActiveClassToFirebaseNow()" style="flex:1; padding:7px 10px; background:#0284c7; color:#ffffff; border:none; border-radius:6px; font-size:12px; font-weight:800; cursor:pointer;">☁️ अभी क्लाउड पर सेव करें</button>
           <button type="button" onclick="loadMyClassesFromFirebase()" style="flex:1; padding:7px 10px; background:#7c3aed; color:#ffffff; border:none; border-radius:6px; font-size:12px; font-weight:800; cursor:pointer;">📥 कक्षाएँ लोड करें</button>
         </div>
-        <button type="button" onclick="firebaseLogout()" style="width:100%; padding:8px; background:#fee2e2; color:#dc2626; border:1px solid #fca5a5; border-radius:7px; font-size:12.5px; font-weight:800; cursor:pointer;">🚪 लॉगआउट करें (साझा कंप्यूटर से बाहर निकलें)</button>
+        <button type="button" onclick="firebaseLogout('manual')" style="width:100%; padding:8px; background:#fee2e2; color:#dc2626; border:1px solid #fca5a5; border-radius:7px; font-size:12.5px; font-weight:800; cursor:pointer;">🚪 लॉगआउट करें (साझा कंप्यूटर से बाहर निकलें)</button>
       </div>
     </div>
   </div>
@@ -26433,8 +26473,19 @@ async function renderRestoreHubContent() {
 /* ================= 🔐 OFFLINE PER-CLASS TEACHER PIN, RECOVERY & ADMIN ARCHIVE ================= */
 const CLASS_LOCKS_KEY = 'mcd_class_locks';
 const ADMIN_MASTER_PIN_KEY = 'mcd_admin_master_pin_hash';
+const AUTH_IDLE_TIMEOUT_KEY = 'mcd_auth_idle_timeout_min';
+const AUTH_LAST_ACTIVITY_KEY = 'mcd_auth_last_activity_ts';
+const AUTH_LOGIN_DAY_KEY = 'mcd_auth_login_day';
+const AUTH_LOGOUT_BROADCAST_KEY = 'mcd_auth_logout_broadcast';
+const AUTH_WARNING_WINDOW_MS = 60 * 1000;
 const _unlockedClassSessions = {};
 let _idleLockTimer = null;
+let _idleTickInterval = null;
+let _authLastActivityTs = 0;
+let _authLastActivityPersistTs = 0;
+let _authWarningVisible = false;
+let _autoLogoutInFlight = false;
+let _idleListenersInstalled = false;
 let _pendingUnlockClassId = null;
 
 async function _hashSecret(val) {
@@ -26499,6 +26550,17 @@ function handleViewIconUnlockClick() {
   _requireActiveClassUnlocked('बदलाव करने');
 }
 
+function _isPrincipalViewingSchoolClass(classId) {
+  try {
+    if (typeof isCurrentUserPrincipal === 'function' && isCurrentUserPrincipal()) return true;
+    const cid = classId || (typeof getActiveClassId === 'function' ? getActiveClassId() : 'cls_default');
+    if (String(cid || '').startsWith('school_')) return true;
+    const reg = (typeof getClassRegistry === 'function') ? getClassRegistry() : [];
+    const meta = reg.find(c => c.id === cid);
+    return !!(meta && meta.isSchoolViewOnly);
+  } catch(e) { return false; }
+}
+
 function _requireActiveClassUnlocked(actionLabel) {
   const cid = (typeof getActiveClassId === 'function') ? getActiveClassId() : 'cls_default';
   const blk = getClassBlockReason(cid);
@@ -26506,6 +26568,8 @@ function _requireActiveClassUnlocked(actionLabel) {
   if (blk.reason === 'pin') {
     if (typeof promptUnlockClassPin === 'function') promptUnlockClassPin(cid);
     if (typeof showToast === 'function') showToast('🔒 बदलाव के लिए PIN / Gmail लॉगिन करें!', 'warning');
+  } else if (_isPrincipalViewingSchoolClass(cid)) {
+    if (typeof showToast === 'function') showToast('🏫 Principal View-Only मोड: आप सभी डेटा देख, डाउनलोड व प्रिंट कर सकते हैं — बदलाव केवल कक्षा शिक्षक कर सकते हैं।', 'info');
   } else {
     if (typeof openFirebaseAuthModal === 'function') openFirebaseAuthModal();
     const hint = blk.ownerEmail ? ' (' + _maskEmailForPrivacy(blk.ownerEmail) + ')' : '';
@@ -26514,18 +26578,9 @@ function _requireActiveClassUnlocked(actionLabel) {
   return false;
 }
 
-function enforceActiveClassLockState() {
+function _applyReadOnlyGuardToWorkspaceInputs() {
   const cid = (typeof getActiveClassId === 'function') ? getActiveClassId() : 'cls_default';
-  const shield = document.getElementById('classLockShield');
-  if (shield) shield.style.display = 'none';
-
-  // Big yellow banner stays hidden — compact '👁️ View' icon in header handles View-Only mode cleanly
-  const roBanner = document.getElementById('readOnlyLockBanner');
-  if (roBanner) roBanner.style.display = 'none';
-
   const blk = getClassBlockReason(cid);
-
-  // Toggle safe readOnly protection on workspace inputs (preserving native readonly controls)
   try {
     const ws = document.getElementById('workspace');
     if (ws) {
@@ -26544,16 +26599,41 @@ function enforceActiveClassLockState() {
       });
     }
   } catch(e){}
+}
+
+function enforceActiveClassLockState() {
+  const cid = (typeof getActiveClassId === 'function') ? getActiveClassId() : 'cls_default';
+  const shield = document.getElementById('classLockShield');
+  if (shield) shield.style.display = 'none';
+
+  // Big yellow banner stays hidden — compact '👁️ View' icon in header handles View-Only mode cleanly
+  const roBanner = document.getElementById('readOnlyLockBanner');
+  if (roBanner) roBanner.style.display = 'none';
+
+  _applyReadOnlyGuardToWorkspaceInputs();
 
   if (typeof renderHeaderAuthAndLockPill === 'function') renderHeaderAuthAndLockPill();
 }
 
 let _lastRoPromptTs = 0;
+let _lastRoToastTs = 0;
 function _promptUnlockThrottled(actionLabel) {
   const now = Date.now();
   if (now - _lastRoPromptTs < 350) return;
   _lastRoPromptTs = now;
   _requireActiveClassUnlocked(actionLabel || 'बदलाव करने');
+}
+
+function _notifyReadOnlyScrollSafeToast(cid) {
+  const now = Date.now();
+  if (now - _lastRoToastTs < 4000) return;
+  _lastRoToastTs = now;
+  if (typeof showToast === 'function') {
+    const msg = _isPrincipalViewingSchoolClass(cid)
+      ? '🏫 Principal View-Only मोड: आप सभी डेटा देख, डाउनलोड व प्रिंट कर सकते हैं।'
+      : '👁️ View-Only मोड: केवल देखने के लिए — बदलाव हेतु ऊपर 👁️ View दबाएँ।';
+    showToast(msg, 'info');
+  }
 }
 
 function _isSafeReadOnlyTarget(target) {
@@ -26562,18 +26642,49 @@ function _isSafeReadOnlyTarget(target) {
   if (target.closest('.dashboard-actions-row, .calm-dashboard-card .dash-link-btn, #dashPrimaryCtaBtn')) return true;
   if (target.closest('.cb-subtabs, .cb-subbtn, .att-month-tabs, .att-month-btn, .pv-subnav, .pv-subbtn, .fln-subnav, .fln-subbtn')) return true;
 
-  const safeIds = new Set(['rosterSearchInput', 'activeStudentSelect', 'cb5MonthSelect', 'flnAnalyticsDateSelect', 'btnCBP3Mid', 'btnCBP3Final', 'btnCBP4Mid', 'btnCBP4Final', 'btnPrevStudent', 'btnNextStudent', 'btnReportExportJpeg', 'btnReportExportPdf', 'btnReportPrint', 'btnOpenCsSsStudio']);
+  const safeIds = new Set([
+    'rosterSearchInput', 'activeStudentSelect', 'cb5MonthSelect', 'attMonthSelect',
+    'cbFlnDateSelect', 'flnAnalyticsDateSelect', 'shareStudentSelect',
+    'btnCBP3Mid', 'btnCBP3Final', 'btnCBP4Mid', 'btnCBP4Final',
+    'btnPrevStudent', 'btnNextStudent',
+    'btnPart1', 'btnPart2', 'btnPart3', 'btnPartAll',
+    'btnExam_pt1', 'btnExam_pt2', 'btnExam_mid', 'btnExam_pt3', 'btnExam_pt4', 'btnExam_final', 'btnExam_consolidated',
+    'btnRosterActive', 'btnRosterSlc',
+    'btnReportExportJpeg', 'btnReportExportPdf', 'btnReportPrint', 'btnOpenCsSsStudio', 'btnResultPrint'
+  ]);
   const idEl = target.closest('[id]');
   if (idEl && safeIds.has(idEl.id)) return true;
 
-  // Allow non-mutating buttons (view PDF, print, filter, accordion, switch, analytics)
+  // Allow non-mutating buttons (view PDF, download, copy, print, filter, switch, analytics, booklet, history)
   const btn = target.closest('button, a');
   if (btn) {
     const oc = (btn.getAttribute('onclick') || '').toLowerCase();
     const txt = (btn.textContent || '').toLowerCase();
-    const safePrefixes = ['switch', 'select', 'view', 'preview', 'openpdf', 'openflnanalytics', 'openpeerprintmodal', 'executepeerprint', 'executepeerexport', 'print', 'close', 'filter', 'search', 'navigate', 'prev', 'next', 'toggleexamaccordion', 'export', 'saveactivepage', 'copyresult', 'copypeergroups'];
+
+    // Explicit allowlist checked BEFORE substring blocklist (prevents 'saveActivePage' matching 'save')
+    const explicitSafeOnclick = [
+      'saveactivepage', 'downloadplannerpdf', 'downloaddiarypdf', 'downloadflntoolpdf',
+      'downloadmodulepdf', 'downloadworksheetpdf', 'downloadunitpdf', 'downloadtimetablepdf',
+      'downloadperiodicpdf', 'copyattendanceforexcel', 'copyflnsheetforexcel', 'copymasterrosterforexcel',
+      'copyresultforexcel', 'copypeergroupsforexcel', 'openbulkbookletmodal', 'setbulkbookletpreset',
+      'openpeerclasshistorymodal', 'gotoquestionpapersvault', 'jumptostudentfromanalytics',
+      'sharedocaction', 'exportresultasjpeg', 'exportresultaspdf', 'printresultsheet',
+      'exportattendancetoexcel', 'exportflnsheettoexcel', 'exportresulttoexcel', 'exportpeergroups'
+    ];
+    if (explicitSafeOnclick.some(k => oc.includes(k))) return true;
+
+    const safePrefixes = [
+      'switch', 'select', 'view', 'preview', 'openpdf', 'openflnanalytics', 'openpeerprintmodal',
+      'executepeerprint', 'executepeerexport', 'print', 'close', 'filter', 'search', 'navigate',
+      'prev', 'next', 'toggleexamaccordion', 'export', 'download', 'copy', 'share'
+    ];
+    const mutatingTokens = [
+      'delete', 'remove', 'clear', 'upload', 'add', 'edit', 'save', 'restore', 'apply',
+      'import', 'sync', 'push', 'markall', 'slc', 'lock', 'rename', 'override', 'swap',
+      'reset', 'insert', 'move'
+    ];
     if (safePrefixes.some(p => oc.includes(p)) || txt.includes('👁') || txt.includes('प्रिंट') || txt.includes('print') || txt.includes('देखें')) {
-      if (!oc.includes('delete') && !oc.includes('remove') && !oc.includes('clear') && !oc.includes('upload') && !oc.includes('add') && !oc.includes('edit') && !oc.includes('save')) {
+      if (!mutatingTokens.some(b => oc.includes(b))) {
         return true;
       }
     }
@@ -26597,6 +26708,16 @@ function _initReadOnlyEditInterceptor() {
     if (!isClassAccessBlocked(cid)) return;
     if (_isSafeReadOnlyTarget(e.target)) return;
     if (e.type === 'keydown' && ['Tab', 'Escape', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'PageUp', 'PageDown'].includes(e.key)) return;
+
+    // Allow passive tap/scroll on readOnly text/number inputs without hijacking the screen with a Login popup
+    const roField = (e.target && typeof e.target.closest === 'function') ? e.target.closest('input, textarea') : null;
+    const roType = (roField && roField.type) ? String(roField.type).toLowerCase() : 'text';
+    const isPassiveTextField = roField && !['checkbox', 'radio', 'file', 'button', 'submit', 'range', 'color'].includes(roType);
+    if (isPassiveTextField && (e.type === 'pointerdown' || e.type === 'mousedown' || e.type === 'click')) {
+      if (e.type === 'click') _notifyReadOnlyScrollSafeToast(cid);
+      return;
+    }
+
     e.preventDefault();
     if (e.stopImmediatePropagation) e.stopImmediatePropagation();
     else e.stopPropagation();
@@ -26617,19 +26738,281 @@ function lockCurrentClassSession() {
   if (typeof showToast === 'function') showToast('🔒 कक्षा सुरक्षित लॉक कर दी गई है!', 'info');
 }
 
-function _resetIdleAutoLock() {
-  clearTimeout(_idleLockTimer);
-  _idleLockTimer = setTimeout(() => {
-    const cid = (typeof getActiveClassId === 'function') ? getActiveClassId() : 'cls_default';
-    if (hasClassPin(cid) && isClassPinUnlocked(cid)) {
-      delete _unlockedClassSessions[cid];
-      enforceActiveClassLockState();
-    }
-  }, 15 * 60 * 1000);
+function _getTodayLocalYmd() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return y + '-' + m + '-' + day;
 }
-['click', 'keydown', 'touchstart'].forEach(evt => {
-  try { document.addEventListener(evt, _resetIdleAutoLock, { passive: true }); } catch(e){}
-});
+
+function getAutoLogoutMinutes() {
+  try {
+    const raw = Number(localStorage.getItem(AUTH_IDLE_TIMEOUT_KEY));
+    if ([5, 10, 15, 30].includes(raw)) return raw;
+  } catch(e) {}
+  return 15;
+}
+
+function _syncAutoLogoutDropdownUI() {
+  const min = getAutoLogoutMinutes();
+  ['secAutoLogoutSelect', 'fbModalAutoLogoutSelect'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = String(min);
+  });
+  const lbl = document.getElementById('gateTimeoutLabel');
+  if (lbl) lbl.textContent = String(min);
+  const desc = document.getElementById('secAutoLogoutStatusDesc');
+  if (desc) {
+    desc.textContent = min + ' मिनट निष्क्रिय रहने, ब्राउज़र बंद करने या नया दिन शुरू होने पर अपने आप लॉगआउट होगा।';
+  }
+}
+
+function setAutoLogoutMinutes(val) {
+  const num = Number(val);
+  const safeMin = [5, 10, 15, 30].includes(num) ? num : 15;
+  try { localStorage.setItem(AUTH_IDLE_TIMEOUT_KEY, String(safeMin)); } catch(e) {}
+  _syncAutoLogoutDropdownUI();
+  _resetIdleAutoLock(true);
+  if (typeof showToast === 'function') {
+    showToast('⏱️ ऑटो-लॉगआउट समय ' + safeMin + ' मिनट सेट हो गया।', 'info');
+  }
+}
+
+function _hideIdleLogoutWarning() {
+  _authWarningVisible = false;
+  const el = document.getElementById('idleLogoutWarningBanner');
+  if (el) el.style.display = 'none';
+}
+
+function _showIdleLogoutWarning(secRemaining) {
+  const sec = Math.max(1, Math.ceil(Number(secRemaining) || 1));
+  const el = document.getElementById('idleLogoutWarningBanner');
+  const secEl = document.getElementById('idleLogoutCountdownSec');
+  if (secEl) secEl.textContent = String(sec);
+  if (el) el.style.display = 'flex';
+  _authWarningVisible = true;
+}
+
+function _markFreshAuthLoginSession() {
+  const now = Date.now();
+  _authLastActivityTs = now;
+  _authLastActivityPersistTs = now;
+  try {
+    localStorage.setItem(AUTH_LAST_ACTIVITY_KEY, String(now));
+    localStorage.setItem(AUTH_LOGIN_DAY_KEY, _getTodayLocalYmd());
+  } catch(e) {}
+  _hideIdleLogoutWarning();
+}
+
+function _clearAuthSessionTracking() {
+  _authLastActivityTs = 0;
+  _authLastActivityPersistTs = 0;
+  try {
+    localStorage.removeItem(AUTH_LAST_ACTIVITY_KEY);
+    localStorage.removeItem(AUTH_LOGIN_DAY_KEY);
+  } catch(e) {}
+  _hideIdleLogoutWarning();
+}
+
+function _readLastActivityTs() {
+  let stored = 0;
+  try { stored = Number(localStorage.getItem(AUTH_LAST_ACTIVITY_KEY)) || 0; } catch(e) {}
+  return Math.max(_authLastActivityTs || 0, stored);
+}
+
+function _checkAuthExpiryOnResumeOrOpen() {
+  const min = getAutoLogoutMinutes();
+  const timeoutMs = min * 60 * 1000;
+  let loginDay = '';
+  let storedTs = 0;
+  try {
+    loginDay = String(localStorage.getItem(AUTH_LOGIN_DAY_KEY) || '');
+    storedTs = Number(localStorage.getItem(AUTH_LAST_ACTIVITY_KEY)) || 0;
+  } catch(e) {}
+  const lastTs = Math.max(_authLastActivityTs || 0, storedTs);
+  if (!loginDay || !lastTs) {
+    return {
+      expired: true,
+      reason: 'auto_new_day',
+      message: '🔒 सुरक्षा के लिए कृपया अपनी अधिकृत Gmail से दोबारा लॉगिन करें।'
+    };
+  }
+  if (loginDay !== _getTodayLocalYmd()) {
+    return {
+      expired: true,
+      reason: 'auto_new_day',
+      message: '🌅 नया दिन शुरू होने के कारण पिछला लॉगिन सुरक्षा के लिए हटा दिया गया है। कृपया अपनी Gmail से दोबारा लॉगिन करें।'
+    };
+  }
+  if (Date.now() - lastTs >= timeoutMs) {
+    return {
+      expired: true,
+      reason: 'auto_idle',
+      message: '⏱️ ' + min + ' मिनट तक कोई गतिविधि न होने के कारण ऑटो-लॉगआउट कर दिया गया है। दोबारा खोलने के लिए अपनी Gmail से लॉगिन करें।'
+    };
+  }
+  return { expired: false, remainingMs: timeoutMs - (Date.now() - lastTs) };
+}
+
+function _flushLocalPendingEditsSync() {
+  try {
+    if (typeof flnSyncDebounceTimer !== 'undefined' && flnSyncDebounceTimer) {
+      clearTimeout(flnSyncDebounceTimer);
+      flnSyncDebounceTimer = null;
+      if (typeof syncAllFlnAssessmentData === 'function') syncAllFlnAssessmentData();
+      if (typeof saveToIndexedDB === 'function') saveToIndexedDB(DB);
+      if (typeof syncCurrentClassProfileOnSave === 'function') syncCurrentClassProfileOnSave(true);
+    }
+  } catch(e) {}
+  try {
+    if (typeof saveTimer !== 'undefined' && saveTimer) {
+      clearTimeout(saveTimer);
+      saveTimer = null;
+      if (typeof saveDBDirect === 'function') saveDBDirect();
+    }
+  } catch(e) {}
+  try {
+    if (typeof resultSummaryDebounceTimer !== 'undefined' && resultSummaryDebounceTimer) {
+      clearTimeout(resultSummaryDebounceTimer);
+      resultSummaryDebounceTimer = null;
+    }
+  } catch(e) {}
+}
+
+async function _flushAllEditsBeforeAutoLogout() {
+  _flushLocalPendingEditsSync();
+  const isOnline = (typeof navigator === 'undefined') ? true : (navigator.onLine !== false);
+  if (isOnline && _fbDb && _fbAuth && _fbAuth.currentUser && typeof window !== 'undefined' && window._fbPendingCloudSync && typeof syncActiveClassToFirebaseNow === 'function') {
+    try {
+      clearTimeout(_fbSyncTimer);
+      await Promise.race([
+        syncActiveClassToFirebaseNow(true),
+        new Promise(resolve => setTimeout(resolve, 3500))
+      ]);
+    } catch(e) {}
+  }
+}
+
+async function _performAutoIdleLogout(reason) {
+  if (_autoLogoutInFlight) return;
+  _autoLogoutInFlight = true;
+  try {
+    _hideIdleLogoutWarning();
+    await _flushAllEditsBeforeAutoLogout();
+    await firebaseLogout(reason || 'auto_idle');
+  } finally {
+    _autoLogoutInFlight = false;
+  }
+}
+
+function extendActiveAuthSession() {
+  _resetIdleAutoLock(true);
+  if (typeof showToast === 'function') showToast('✅ आपका सेशन सक्रिय रखा गया है।', 'success');
+}
+
+function _checkIdleAutoLogoutTick() {
+  if (_autoLogoutInFlight) return;
+  const hasFbUser = !!(_fbAuth && _fbAuth.currentUser && _fbAllowlistVerifiedUid);
+  const cid = (typeof getActiveClassId === 'function') ? getActiveClassId() : 'cls_default';
+  const hasPinSession = !!(hasClassPin(cid) && isClassPinUnlocked(cid));
+  if (!hasFbUser && !hasPinSession) {
+    if (_authWarningVisible) _hideIdleLogoutWarning();
+    return;
+  }
+  const min = getAutoLogoutMinutes();
+  const timeoutMs = min * 60 * 1000;
+  if (hasFbUser) {
+    const expiry = _checkAuthExpiryOnResumeOrOpen();
+    if (expiry.expired) {
+      _performAutoIdleLogout(expiry.reason);
+      return;
+    }
+    if (expiry.remainingMs <= AUTH_WARNING_WINDOW_MS) {
+      _showIdleLogoutWarning(expiry.remainingMs / 1000);
+    } else if (_authWarningVisible) {
+      _hideIdleLogoutWarning();
+    }
+    return;
+  }
+  // Offline PIN-only session auto-lock
+  const lastTs = _readLastActivityTs();
+  if (!lastTs) {
+    _authLastActivityTs = Date.now();
+    return;
+  }
+  const remainingMs = timeoutMs - (Date.now() - lastTs);
+  if (remainingMs <= 0) {
+    _hideIdleLogoutWarning();
+    delete _unlockedClassSessions[cid];
+    enforceActiveClassLockState();
+    if (typeof showToast === 'function') showToast('🔒 निष्क्रियता के कारण कक्षा ऑटो-लॉक कर दी गई है!', 'info');
+  } else if (remainingMs <= AUTH_WARNING_WINDOW_MS) {
+    _showIdleLogoutWarning(remainingMs / 1000);
+  } else if (_authWarningVisible) {
+    _hideIdleLogoutWarning();
+  }
+}
+
+function _resetIdleAutoLock(forceReset) {
+  if (_authWarningVisible && !forceReset) return;
+  const now = Date.now();
+  _authLastActivityTs = now;
+  if (_authWarningVisible && forceReset) _hideIdleLogoutWarning();
+  if (forceReset || now - _authLastActivityPersistTs >= 5000) {
+    _authLastActivityPersistTs = now;
+    try {
+      const hasFbUser = !!(_fbAuth && _fbAuth.currentUser && _fbAllowlistVerifiedUid);
+      if (hasFbUser || forceReset) {
+        localStorage.setItem(AUTH_LAST_ACTIVITY_KEY, String(now));
+      }
+    } catch(e) {}
+  }
+  clearTimeout(_idleLockTimer);
+  _idleLockTimer = setTimeout(() => { _checkIdleAutoLogoutTick(); }, getAutoLogoutMinutes() * 60 * 1000 + 200);
+  if (_idleLockTimer && typeof _idleLockTimer.unref === 'function') _idleLockTimer.unref();
+}
+
+function _initIdleAutoLogoutWatchers() {
+  if (_idleListenersInstalled) return;
+  _idleListenersInstalled = true;
+  _syncAutoLogoutDropdownUI();
+  ['pointerdown', 'mousedown', 'touchstart', 'scroll', 'wheel', 'mousemove'].forEach(evt => {
+    try { document.addEventListener(evt, () => _resetIdleAutoLock(false), { passive: true }); } catch(e) {}
+  });
+  try {
+    document.addEventListener('keydown', () => _resetIdleAutoLock(true), { passive: true });
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') _checkIdleAutoLogoutTick();
+    });
+  } catch(e) {}
+  if (typeof window !== 'undefined' && window.addEventListener) {
+    window.addEventListener('focus', () => _checkIdleAutoLogoutTick());
+    window.addEventListener('pageshow', () => _checkIdleAutoLogoutTick());
+    window.addEventListener('storage', (e) => {
+      if (!e || !e.key) return;
+      if (e.key === AUTH_LOGOUT_BROADCAST_KEY && e.newValue) {
+        if (_fbAuth && _fbAuth.currentUser) {
+          firebaseLogout('remote_tab');
+        }
+      } else if (e.key === AUTH_LAST_ACTIVITY_KEY && e.newValue) {
+        const ts = Number(e.newValue) || 0;
+        if (ts > _authLastActivityTs) {
+          _authLastActivityTs = ts;
+          if (_authWarningVisible) _hideIdleLogoutWarning();
+        }
+      } else if (e.key === AUTH_IDLE_TIMEOUT_KEY) {
+        _syncAutoLogoutDropdownUI();
+        _checkIdleAutoLogoutTick();
+      }
+    });
+  }
+  if (_idleTickInterval) clearInterval(_idleTickInterval);
+  if (typeof setInterval === 'function') {
+    _idleTickInterval = setInterval(_checkIdleAutoLogoutTick, 1000);
+    if (_idleTickInterval && typeof _idleTickInterval.unref === 'function') _idleTickInterval.unref();
+  }
+}
 
 function _generateRecoveryCode() {
   const a = Math.floor(1000 + Math.random() * 9000);
@@ -27201,15 +27584,41 @@ async function initFirebaseSDKIfConfigured() {
       _fbApp = firebase.apps.length ? firebase.app() : firebase.initializeApp(cfg);
       _fbAuth = firebase.auth();
       _fbDb = firebase.firestore();
+      try {
+        if (_fbAuth && typeof _fbAuth.setPersistence === 'function' && firebase.auth && firebase.auth.Auth && firebase.auth.Auth.Persistence && firebase.auth.Auth.Persistence.SESSION) {
+          await _fbAuth.setPersistence(firebase.auth.Auth.Persistence.SESSION);
+        }
+      } catch(_pErr) {
+        console.warn('Auth session persistence notice:', _pErr);
+      }
       _fbAuth.onAuthStateChanged(async user => {
         if (user) {
+          if (!_fbExplicitAuthSubmitInFlight) {
+            const expiry = _checkAuthExpiryOnResumeOrOpen();
+            if (expiry.expired) {
+              try { await _fbAuth.signOut(); } catch(e){}
+              _clearAuthSessionTracking();
+              _fbAllowlistVerifiedUid = null;
+              _fbCurrentUserProfile = null;
+              _setCachedAllowlistUser(null);
+              clearFirebaseAuthInputs();
+              enforceCompulsoryLoginGate(expiry.message, false);
+              renderHeaderAuthAndLockPill();
+              refreshFirebaseModalPane();
+              enforceActiveClassLockState();
+              if (typeof updateClassSwitcherUI === 'function') updateClassSwitcherUI();
+              return;
+            }
+          }
           const chk = await verifyUserInAllowlist(user);
           if (!chk.allowed) {
             try { await _fbAuth.signOut(); } catch(e){}
+            _clearAuthSessionTracking();
             clearFirebaseAuthInputs();
             enforceCompulsoryLoginGate(chk.message, true);
             _showFbMsg(chk.message, false);
           } else {
+            _resetIdleAutoLock(true);
             enforceCompulsoryLoginGate();
             if (!_fbExplicitAuthSubmitInFlight) {
               const loadRes = await loadMyClassesFromFirebase(true);
@@ -27219,6 +27628,7 @@ async function initFirebaseSDKIfConfigured() {
             }
           }
         } else {
+          _clearAuthSessionTracking();
           _fbAllowlistVerifiedUid = null;
           _fbCurrentUserProfile = null;
           enforceCompulsoryLoginGate('आगे बढ़ने के लिए अपनी अधिकृत (Allowed) Personal Gmail से लॉगिन करें।', false);
@@ -27296,9 +27706,17 @@ function copyRecommendedFirestoreRules() {
 }
 
 function clearFirebaseAuthInputs() {
+  const nonce = String(Date.now()) + '_' + Math.floor(Math.random() * 1000);
   ['fbEmailInput', 'fbPasswordInput', 'fbTeacherNameInput', 'fbSignupClassInput'].forEach(id => {
     const el = document.getElementById(id);
-    if (el) el.value = '';
+    if (!el) return;
+    el.value = '';
+    if (id === 'fbEmailInput' || id === 'fbPasswordInput') {
+      if (typeof el.setAttribute === 'function') {
+        el.setAttribute('name', 'mcd_nocache_' + id + '_' + nonce);
+        el.setAttribute('readonly', 'readonly');
+      }
+    }
   });
 }
 
@@ -27311,7 +27729,9 @@ async function openFirebaseAuthModal() {
   if (msg) { msg.style.display = 'none'; msg.textContent = ''; }
   if (getSavedFirebaseConfig()) await initFirebaseSDKIfConfigured();
   refreshFirebaseModalPane();
+  _syncAutoLogoutDropdownUI();
   setTimeout(clearFirebaseAuthInputs, 60);
+  setTimeout(clearFirebaseAuthInputs, 260);
 }
 function closeFirebaseAuthModal() {
   clearFirebaseAuthInputs();
@@ -27482,6 +27902,12 @@ async function submitFirebaseAuthForm() {
   }
   _fbExplicitAuthSubmitInFlight = true;
   try {
+    try {
+      if (_fbAuth && typeof _fbAuth.setPersistence === 'function' && typeof firebase !== 'undefined' && firebase.auth && firebase.auth.Auth && firebase.auth.Auth.Persistence && firebase.auth.Auth.Persistence.SESSION) {
+        await _fbAuth.setPersistence(firebase.auth.Auth.Persistence.SESSION);
+      }
+    } catch(_pErr) {}
+    _markFreshAuthLoginSession();
     let signedUser = null;
     if (wasSignup) {
       try {
@@ -27511,6 +27937,7 @@ async function submitFirebaseAuthForm() {
     clearFirebaseAuthInputs();
     if (!chk.allowed) {
       try { await _fbAuth.signOut(); } catch(e){}
+      _clearAuthSessionTracking();
       _fbAllowlistVerifiedUid = null;
       _fbCurrentUserProfile = null;
       enforceCompulsoryLoginGate(chk.message, true);
@@ -27519,6 +27946,7 @@ async function submitFirebaseAuthForm() {
       renderHeaderAuthAndLockPill();
       return;
     }
+    _markFreshAuthLoginSession();
     enforceCompulsoryLoginGate();
     const loadRes = (typeof loadMyClassesFromFirebase === 'function') ? await loadMyClassesFromFirebase(true) : { ok: false, ownedCount: 0, schoolCount: 0 };
     if (wasSignup && signupCls) {
@@ -27567,13 +27995,17 @@ async function sendFirebaseForgotPassword() {
   }
 }
 
-async function firebaseLogout() {
+async function firebaseLogout(reason) {
+  const logoutReason = String(reason || 'manual');
+  if (logoutReason === 'manual') _flushLocalPendingEditsSync();
   if (_fbAuth) {
     try { await _fbAuth.signOut(); } catch(e){}
   }
+  _clearAuthSessionTracking();
   _fbAllowlistVerifiedUid = null;
   _fbCurrentUserProfile = null;
   clearTimeout(_fbSyncTimer);
+  const keepPendingForOwner = Boolean(typeof window !== 'undefined' && window._fbPendingCloudSync);
   if (typeof window !== 'undefined') {
     window._fbPendingCloudSync = false;
     window._mcdDirtyFlnKeys = {};
@@ -27583,21 +28015,47 @@ async function firebaseLogout() {
       window._mcdRealtimeUnsub = null;
     }
   }
-  try { localStorage.removeItem('mcd_pending_cloud_sync'); } catch(_e) {}
+  if (!keepPendingForOwner) {
+    try { localStorage.removeItem('mcd_pending_cloud_sync'); } catch(_e) {}
+  }
+  if (logoutReason !== 'remote_tab') {
+    try { localStorage.setItem(AUTH_LOGOUT_BROADCAST_KEY, String(Date.now())); } catch(_e) {}
+  }
   _setCachedAllowlistUser(null);
   clearFirebaseAuthInputs();
+  setTimeout(clearFirebaseAuthInputs, 80);
   const onbM = document.getElementById('onboardingClassModal');
   if (onbM) onbM.style.display = 'none';
+  const setupM = document.getElementById('firebaseSetupModal');
+  if (setupM) setupM.style.display = 'none';
+  if (typeof closeCsSsStudio === 'function') {
+    try { closeCsSsStudio(); } catch(_e) {}
+  }
   if (typeof _unlockedClassSessions === 'object' && _unlockedClassSessions) {
     Object.keys(_unlockedClassSessions).forEach(k => delete _unlockedClassSessions[k]);
   }
   enforceActiveClassLockState();
-  enforceCompulsoryLoginGate('आप सुरक्षित लॉगआउट हो चुके हैं। दोबारा खोलने के लिए अधिकृत Gmail से लॉगिन करें।', false);
+  const min = getAutoLogoutMinutes();
+  const gateMsg = (logoutReason === 'auto_idle')
+    ? '⏱️ ' + min + ' मिनट तक कोई गतिविधि न होने के कारण ऑटो-लॉगआउट कर दिया गया है। दोबारा खोलने के लिए अपनी Gmail से लॉगिन करें।'
+    : (logoutReason === 'auto_new_day')
+      ? '🌅 नया दिन शुरू होने के कारण पिछला लॉगिन सुरक्षा के लिए हटा दिया गया है। कृपया अपनी Gmail से दोबारा लॉगिन करें।'
+      : (logoutReason === 'remote_tab')
+        ? '🔒 दूसरे टैब से लॉगआउट होने के कारण यह टैब भी सुरक्षित लॉक कर दिया गया है।'
+        : 'आप सुरक्षित लॉगआउट हो चुके हैं। दोबारा खोलने के लिए अधिकृत Gmail से लॉगिन करें।';
+  enforceCompulsoryLoginGate(gateMsg, false);
   if (typeof updateClassSwitcherUI === 'function') updateClassSwitcherUI();
   refreshFirebaseModalPane();
   renderHeaderAuthAndLockPill();
   closeFirebaseAuthModal();
-  if (typeof showToast === 'function') showToast('🚪 आप सुरक्षित लॉगआउट हो गए! स्क्रीन लॉक व Gmail/पासवर्ड साफ़ कर दिया गया है।', 'info');
+  if (typeof showToast === 'function') {
+    const toastMsg = (logoutReason === 'auto_idle')
+      ? '⏱️ ' + min + ' मिनट निष्क्रिय रहने पर ऑटो-लॉगआउट हो गया!'
+      : (logoutReason === 'auto_new_day')
+        ? '🌅 नया दिन: सुरक्षा के लिए पिछला लॉगिन साफ़ कर दिया गया!'
+        : '🚪 आप सुरक्षित लॉगआउट हो गए! स्क्रीन लॉक व Gmail/पासवर्ड साफ़ कर दिया गया है।';
+    showToast(toastMsg, 'info');
+  }
 }
 
 const FB_CHUNK_SIZE = 600000;
@@ -28125,7 +28583,8 @@ function renderHeaderAuthAndLockPill() {
   }
   if (user) {
     const shortEmail = (user.email || 'Cloud').split('@')[0].slice(0, 10);
-    html += `<button type="button" class="tool-btn" onclick="openFirebaseAuthModal()" title="${_escHtml(user.email || '')}" style="background:#dcfce7; color:#15803d; border:1px solid #4ade80; padding:4px 8px; border-radius:5px; font-weight:800; cursor:pointer;">☁️ ${_escHtml(shortEmail)}</button>`;
+    html += `<button type="button" class="tool-btn" onclick="openFirebaseAuthModal()" title="${_escHtml(user.email || '')}" style="background:#dcfce7; color:#15803d; border:1px solid #4ade80; padding:4px 8px; border-radius:5px; font-weight:800; cursor:pointer; margin-right:3px;">☁️ ${_escHtml(shortEmail)}</button>`;
+    html += `<button type="button" id="headerQuickLogoutBtn" class="tool-btn" onclick="firebaseLogout('manual')" title="तुरंत सुरक्षित लॉगआउट करें (साझा कंप्यूटर)" style="background:#fee2e2; color:#dc2626; border:1px solid #fca5a5; padding:4px 7px; border-radius:5px; font-weight:800; cursor:pointer;">🚪</button>`;
   } else if (getSavedFirebaseConfig()) {
     html += '<button type="button" class="tool-btn" onclick="openFirebaseAuthModal()" style="background:#eff6ff; color:#1d4ed8; border:1px solid #93c5fd; padding:4px 8px; border-radius:5px; font-weight:800; cursor:pointer;">🔥 लॉगिन</button>';
   }
@@ -28154,6 +28613,7 @@ function refreshSecuritySettingsUI() {
     else if (user) fbDesc.textContent = '✅ लॉगिन सक्रिय: ' + user.email;
     else fbDesc.textContent = '⚠️ Firebase जुड़ा है — कृपया अपनी Personal Gmail से लॉगिन करें।';
   }
+  _syncAutoLogoutDropdownUI();
 }
 
 /* ================= ✨ CASE STUDY & SUCCESS STORY PRO STUDIO (ZERO-AI, ZERO-SIGNATURES) ================= */
@@ -29267,7 +29727,7 @@ function renderCsSsBoxBuilder() {
   });
 }
 
-const CURRENT_APP_BUILD_ID = '20261226201841';
+const CURRENT_APP_BUILD_ID = '20261226213706';
 let _pendingUpdateBuildId = '';
 let _lastUpdateCheckTs = 0;
 
@@ -29391,6 +29851,7 @@ function initSecurityAndFirebaseModules() {
   try { enforceCompulsoryLoginGate('🔄 सुरक्षित शिक्षक लॉगिन स्थिति जांची जा रही है...', false); } catch(e){}
   try { _initReadOnlyEditInterceptor(); } catch(e){}
   try { enforceActiveClassLockState(); } catch(e){}
+  try { _initIdleAutoLogoutWatchers(); } catch(e){}
   try { initFirebaseSDKIfConfigured(); } catch(e){}
   try { renderHeaderAuthAndLockPill(); } catch(e){}
   try {
@@ -29411,6 +29872,18 @@ function initSecurityAndFirebaseModules() {
   } catch(e){}
 }
 </script>
+
+  <!-- ⏱️ Idle Auto-Logout 60s Warning Banner -->
+  <div id="idleLogoutWarningBanner" class="no-print" style="display:none; position:fixed; bottom:18px; left:50%; transform:translateX(-50%); z-index:999995; background:#7c2d12; color:#ffffff; padding:12px 16px; border-radius:12px; box-shadow:0 16px 36px rgba(0,0,0,0.45); border:2px solid #fb923c; align-items:center; gap:12px; flex-wrap:wrap; justify-content:center; max-width:94vw; font-family:'Mukta','Segoe UI',Arial,sans-serif;">
+    <div style="font-size:13px; font-weight:800; line-height:1.35; text-align:center;">
+      ⏳ सुरक्षा चेतावनी: <span id="idleLogoutCountdownSec" style="background:#fff; color:#9a3412; padding:1px 7px; border-radius:5px; font-weight:900;">60</span> सेकंड में ऑटो-लॉगआउट होगा
+      <div style="font-size:11px; font-weight:600; color:#fed7aa;">आपका काम पहले सुरक्षित सेव कर दिया जाएगा।</div>
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button type="button" onclick="extendActiveAuthSession()" style="padding:7px 12px; background:#22c55e; color:#0f172a; border:none; border-radius:7px; font-weight:900; font-size:12px; cursor:pointer; white-space:nowrap;">✅ काम जारी रखें</button>
+      <button type="button" onclick="firebaseLogout('manual')" style="padding:7px 12px; background:#fee2e2; color:#b91c1c; border:1px solid #fca5a5; border-radius:7px; font-weight:900; font-size:12px; cursor:pointer; white-space:nowrap;">🚪 अभी लॉगआउट</button>
+    </div>
+  </div>
 
   <!-- 🆕 Smart 1-KB Auto-Update Banner (Top-anchored so mobile keyboard never hides it) -->
   <div id="appUpdateReadyBanner" class="no-print" style="display:none; position:fixed; top:14px; left:50%; transform:translateX(-50%); z-index:999999; background:#0f172a; color:#ffffff; padding:10px 14px; border-radius:10px; box-shadow:0 12px 30px rgba(0,0,0,0.35); border:1.5px solid #22c55e; align-items:center; gap:10px; max-width:92vw; font-family:'Mukta','Segoe UI',Arial,sans-serif; font-size:12.5px; font-weight:700;">
